@@ -61,7 +61,7 @@ test('separately reviewed town and zone notices share only the verified whole-to
 
 test('both simulation modes place blocks within the residential sites marked on the inspection drawings',()=>{
   const root=new URL('../moatown-data/plans/scenes/',import.meta.url);
-  for(const suffix of ['020','039','048','069','074','076','078']){
+  for(const suffix of ['009','020','039','048','069','074','075','076','078']){
     const scene=JSON.parse(readFileSync(new URL('mt-202603-public-'+suffix+'.json',root)));
     const sites=Object.values(scene.zones).map(record=>record.residential_site.geometry);
     for(const [mode,result] of Object.entries(scene.modes)){

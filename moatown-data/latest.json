@@ -12,7 +12,7 @@
     "official_cancellations_reviewed": 11,
     "baseline_rows_removed_by_confirmed_cancellation": 1,
     "zone_records": 340,
-    "boundary_features": 367,
+    "boundary_features": 379,
     "representative_points": 143,
     "limitations": [
       "2026-03-31 명부와 확인된 취소 자료에 근거한 초기 자료이며, 현재 전체 명부가 아닙니다.",
@@ -25,7 +25,7 @@
       "representative_parcel_interior": 43
     },
     "town_reference_boundaries": 143,
-    "zone_reference_boundaries": 224,
+    "zone_reference_boundaries": 236,
     "legal_boundary_features": 0,
     "zone_records_with_plan_numbers": 311,
     "towns_with_management_plan_notices": 89,
@@ -46,7 +46,7 @@
     "zones_with_planned_units_per_owner": 127,
     "zones_with_member_general_rental": 2,
     "zone_representative_points": 293,
-    "zone_point_only": 111,
+    "zone_point_only": 99,
     "towns_with_permit_legal_dong_notice": 81,
     "towns_with_permit_record": 135,
     "towns_with_plan_zoning": 37,
@@ -81,8 +81,8 @@
   },
   "files": {
     "towns": "snapshots/2026-11-30/four-town-projects/towns.json",
-    "zones": "snapshots/2026-11-30/four-town-projects/zones.json",
-    "boundaries": "snapshots/2026-11-30/four-town-projects/boundaries.geojson",
+    "zones": "snapshots/2026-11-30/twelve-zone-boundaries/zones.json",
+    "boundaries": "snapshots/2026-11-30/twelve-zone-boundaries/boundaries.geojson",
     "excluded": "snapshots/2026-11-27/citywide-links/excluded.json",
     "parcel_index": "addresses/index.json",
     "buildings": "buildings/index.json",
@@ -105,7 +105,7 @@
     "sinwol_design": "plans/sinwol/design-evidence.json",
     "sinwol_layout": "plans/sinwol/a3-layout.geojson",
     "pilot_plans": "snapshots/2026-11-25/pilot-plans.json",
-    "review": "snapshots/2026-11-30/four-town-projects/review.json",
+    "review": "snapshots/2026-11-30/twelve-zone-boundaries/review.json",
     "registry_heights": "buildings/registry-heights.json",
     "unplaced_programs": "plans/unplaced-programs.json",
     "beon_public_space": "plans/beon/public-space.geojson",
@@ -671,13 +671,13 @@
     ],
     "hashes": {
       "towns": "f16579a2ec85249cd5fa95af64c4eb4be2eda92e8f107b769177fe5fa8405075",
-      "zones": "678e9d3f52056a70dba40f2c7190028bf29942d0a26ba332b70355366edd8d80",
-      "boundaries": "14373112a19e5eb32fba73f024bbd0c3f4705d6b2a87e32ca3fb2804ac720273",
-      "buildings": "bf78c019af1ce600a8eea0506a37ef32ce0247f9fe25faa39f39af86127a0c6c",
+      "zones": "44953ab19a49cdc0d81303cd34a50bd38942e195274622bbdd498e50a8ffa192",
+      "boundaries": "f8a7f4ad65c6b0811ec9c08143d2f5065f1cdeba4f6624b5da631b9e2fec6e45",
+      "buildings": "de25f12b29ef14956df73ff3cf774af5d15b141eae6c83f37bc7a2237d10a5bc",
       "pilot_plans": "356e909dd659cc5046716573b8e5ef30ee1a1f14fa5b1d1297245d6389d2c633",
       "building_height_review": "293fdcbb2f089f9e331330fdd19c3d89e50d25e1ba506333fefa68197ea287d4",
       "registry_heights": "8a682c9f625e80dfc837fbf64390d583daae4a57ad8a735b13702e351829245c",
-      "unplaced_programs": "1d1c33a74d55848d9638cf99713b777b835288e884510820f06a46477ce22e5b",
+      "unplaced_programs": "a6c7d7814523923d6f4b0cc19038e5c6ae5644bed841573e9603606451e37dbb",
       "beon_design": "5021c7f9a009d4e1d24d70faa334a827402e900ad21ae312acff5bb74c873f91",
       "myeonmok_design": "f6ce114c85fc8e6e56282cd14a0a0b756db4730c5498acbc6d9da578241a0231",
       "sinwol_design": "66e8e6c28451472105e64bb292299fbd4afe815900d3cdced928e2057a192bfa",
@@ -1234,11 +1234,17 @@
       },
       "mt-202603-public-009": {
         "path": "plans/scenes/mt-202603-public-009.json",
-        "sha256": "e8ef3248d267aa16dfff3820c150032cf136a6e721f1b0dc4fec6b281d6f7ffb",
+        "sha256": "5ad1e02191fc765ccc5f7e13b2e5b55f4d613bd02ccf9b4bee7b8457e77c3e11",
         "modes": [
-          "town"
+          "town",
+          "zones"
         ],
-        "zone_ids": []
+        "zone_ids": [
+          "mz-plan-614147-project-1",
+          "mz-plan-614147-project-2",
+          "mz-plan-614147-project-3",
+          "mz-plan-614147-project-4"
+        ]
       },
       "mt-202603-public-011": {
         "path": "plans/scenes/mt-202603-public-011.json",
@@ -1380,12 +1386,15 @@
       },
       "mt-202603-public-021": {
         "path": "plans/scenes/mt-202603-public-021.json",
-        "sha256": "3236325dc410203d27587e94b2d33adaf7943146c6ac4d1a22322f7d0e9a2e91",
+        "sha256": "0185f04e61ccaaea1b899cf8dc8b354b52f9d6a52fcde347f44a1081820c3420",
         "modes": [
           "town",
           "zones"
         ],
         "zone_ids": [
+          "mz-notice-public-021-1",
+          "mz-notice-public-021-2",
+          "mz-notice-public-021-3",
           "mz-notice-public-021-4"
         ]
       },
@@ -1577,14 +1586,18 @@
       },
       "mt-202603-public-036": {
         "path": "plans/scenes/mt-202603-public-036.json",
-        "sha256": "146ece31d0b3ba1c5f76416b984c0f6f8de565930190f3d81eebab87ad51050e",
+        "sha256": "c53ac66e8984b21a89d64596808092a98fb89ce846afa0f591ac4940fea9e152",
         "modes": [
           "town",
           "zones"
         ],
         "zone_ids": [
+          "mz-notice-public-036-a1",
           "mz-notice-public-036-a2",
-          "mz-notice-public-036-a3"
+          "mz-notice-public-036-a3",
+          "mz-notice-public-036-a4",
+          "mz-notice-public-036-a5",
+          "mz-notice-public-036-a6"
         ]
       },
       "mt-202603-public-037": {
@@ -2040,7 +2053,7 @@
       },
       "mt-202603-public-075": {
         "path": "plans/scenes/mt-202603-public-075.json",
-        "sha256": "55b48e1d4a2f4904a28ab5efb888b9b3b8922d9a9346959cff6d6df4f1ef4211",
+        "sha256": "c7afe298f0f37c2957e2908a71d401ac6eb33c67713b482d2889c3e56930562f",
         "modes": [
           "town",
           "zones"
@@ -2049,6 +2062,7 @@
           "mz-notice-public-075-1-1",
           "mz-notice-public-075-1-2",
           "mz-notice-public-075-1-3",
+          "mz-notice-public-075-1-4",
           "mz-notice-public-075-1-5"
         ]
       },

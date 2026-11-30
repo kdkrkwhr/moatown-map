@@ -8,6 +8,39 @@ const read=file=>JSON.parse(readFileSync(new URL('../moatown-data/'+file,import.
 const {files,coverage}=read('latest.json');
 const towns=read(files.towns),zones=read(files.zones),index=read(files.parcel_index);
 
+test('each of the twelve former pins has a sourced map outline and a residential site for 3D',()=>{
+  const dir='snapshots/2026-11-30/twelve-zone-boundaries/';
+  const audit=read(dir+'review.json').twelve_zone_boundary_review;
+  const baseline=read(audit.baseline_zones);
+  const oldShapes=new Set(read(audit.baseline_boundaries).features.map(f=>f.properties.entity_id));
+  const added=baseline.filter(z=>audit.town_ids.includes(z.town_id) && z.representative_point && !oldShapes.has(z.id));
+  const released=new Map(read(dir+'zones.json').map(z=>[z.id,z]));
+  const shapes=new Map(read(dir+'boundaries.geojson').features.map(f=>[f.properties.entity_id,f]));
+  assert.equal(added.length,12);
+  assert.deepEqual(audit.results.map(r=>r.zone_id).sort(),added.map(z=>z.id).sort());
+  for(const townId of audit.town_ids){
+    const scene=read('plans/scenes/'+townId+'.json');
+    for(const original of added.filter(z=>z.town_id===townId)){
+      const z=released.get(original.id),boundary=shapes.get(z.id),site=scene.zones[z.id].residential_site;
+      assert.deepEqual(z.representative_point,original.representative_point);
+      assert.equal(boundary.properties.source_url,z.boundary_evidence.source_url);
+      assert.equal(positionInGeometry(boundary.properties.label_point.coordinates,boundary.geometry,0),'inside');
+      assert.ok(site.source_url && site.source_as_of && site.source_area_m2>0);
+      assert.equal(site.source_area_m2,z.housing_site_area_m2);
+      assert.ok(scene.modes.zones.summaries[z.id].blocks>0,z.id);
+    }
+  }
+  const junghwa=released.get('mz-notice-public-021-2');
+  assert.equal(junghwa.project_area_m2,21439.4);
+  assert.equal(junghwa.housing_site_area_m2,19657.6);
+  assert.equal(released.get('mz-plan-614147-project-4').drawing_code,'A4');
+  const spaces=read('plans/public-spaces/mt-202603-public-021.geojson').features;
+  const paths=spaces.filter(f=>f.properties.kind==='walkway' && f.properties.zone_id===junghwa.id);
+  assert.equal(paths.length,2);
+  assert.ok(paths.every(f=>f.properties.width_m===4 && f.geometry.type==='Polygon'));
+  assert.equal(shapes.get('mz-notice-public-075-1-4').geometry.type,'MultiPolygon');
+});
+
 test('the November 30 release links each of the sixteen original pins to a mapped housing site and a 3D scene',()=>{
   const dir='snapshots/2026-11-30/four-town-projects/';
   const audit=read(dir+'review.json').four_town_project_boundary_review;

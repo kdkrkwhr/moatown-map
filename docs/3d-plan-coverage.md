@@ -2,7 +2,7 @@
 
 계획 자료 대조일 2026-11-30. 143개 대상지 중 117곳에서 건축 후 3D를 제공한다. 시범 대상지 3곳과 확장 대상지 114곳을 포함한다.
 
-구역별 계획 모형은 80개 대상지의 207개 세부구역에 있다. 대상지 전체 예시를 제공하는 곳은 100곳이다. 한 가지 이상의 보기에서 층수 기본 가정을 사용하는 대상지는 66곳이다.
+구역별 계획 모형은 81개 대상지의 219개 세부구역에 있다. 대상지 전체 예시를 제공하는 곳은 100곳이다. 한 가지 이상의 보기에서 층수 기본 가정을 사용하는 대상지는 65곳이다.
 
 건축 후 3D를 보류한 26곳 중 0곳은 참고 외곽을 기다리고 있다. 나머지는 공개 규모나 그 수치에 맞는 사업 범위의 확인이 필요하다.
 
@@ -24,7 +24,7 @@
 | [강서구 화곡6동 1130-7](https://moatownmap.com/?town=mt-202603-public-006&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 6 | 12 | 예 |
 | [강서구 방화동 592-1](https://moatownmap.com/?town=mt-202603-public-007&view=3d&mode=after) | 구역별 / 대상지 전체 | 3 | 10 | 24 | 예 |
 | [강서구 공항동 55-327](https://moatownmap.com/?town=mt-202603-public-008&view=3d&mode=after) | 구역별 / 대상지 전체 | 5 | 30 | 30 | 아니오 |
-| [강서구 화곡6동 957](https://moatownmap.com/?town=mt-202603-public-009&view=3d&mode=after) | 대상지 전체 | 0 | — | 28 | 아니오 |
+| [강서구 화곡6동 957](https://moatownmap.com/?town=mt-202603-public-009&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 27 | 28 | 아니오 |
 | [중랑구 (시범2호)면목동 86-3](https://moatownmap.com/?town=mt-202603-public-010&view=3d&mode=after) | 도면·계획 기반 구역별 배치 | 4 | 19 | — | 아니오 |
 | [중랑구 면목3·8동 44-6](https://moatownmap.com/?town=mt-202603-public-011&view=3d&mode=after) | 대상지 전체 | 0 | — | 11 | 아니오 |
 | [중랑구 면목본동 297-28](https://moatownmap.com/?town=mt-202603-public-012&view=3d&mode=after) | 공개 배치도 (면목본동 2구역 가로주택정비사업 · 면목본동 3구역 가로주택정비사업 · 면목본동 5구역 가로주택정비사업, 10동) / 구역별 / 대상지 전체 | 5 | 19 | 18 | 예 |
@@ -36,7 +36,7 @@
 | [중랑구 중화동 329-38](https://moatownmap.com/?town=mt-202603-public-018&view=3d&mode=after) | 공개 배치도 (중화역 2의1구역 가로주택정비사업, 7동) / 구역별 / 대상지 전체 | 1 | 6 | 21 | 아니오 |
 | [중랑구 망우3동 474-29](https://moatownmap.com/?town=mt-202603-public-019&view=3d&mode=after) | 공개 배치도 (대상지 통합, 27동) / 대상지 전체 | 0 | — | 29 | 예 |
 | [중랑구 묵2동 243-7](https://moatownmap.com/?town=mt-202603-public-020&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 18 | 17 | 아니오 |
-| [중랑구 중화2동 299-8](https://moatownmap.com/?town=mt-202603-public-021&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 2 | 23 | 예 |
+| [중랑구 중화2동 299-8](https://moatownmap.com/?town=mt-202603-public-021&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 23 | 23 | 예 |
 | [중랑구 면목2동 139-52](https://moatownmap.com/?town=mt-202603-public-022&view=3d&mode=after) | 공개 배치도 (면목역 2의1구역 가로주택정비사업, 4동) / 구역별 | 1 | 4 | — | 아니오 |
 | [중랑구 면목3·8동 453-1](https://moatownmap.com/?town=mt-202603-public-023&view=3d&mode=after) | 공개 배치도 (대상지 통합, 31동) / 구역별 / 대상지 전체 | 5 | 31 | 21 | 예 |
 | [금천구 시흥3동 1005](https://moatownmap.com/?town=mt-202603-public-024&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 6 | 36 | 아니오 |
@@ -51,7 +51,7 @@
 | [마포구 중동 78](https://moatownmap.com/?town=mt-202603-public-033&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 4 | 4 | 아니오 |
 | [강북구 번동 429-114](https://moatownmap.com/?town=mt-202603-public-034&view=3d&mode=after) | 도면·계획 기반 구역별 배치 | 5 | 13 | — | 아니오 |
 | [강북구 번동 454-61](https://moatownmap.com/?town=mt-202603-public-035&view=3d&mode=after) | 공개 배치도 (번동2-1구역 가로주택정비사업 · 번동2-2구역 가로주택정비사업 · 번동2-3구역 가로주택정비사업, 14동) / 구역별 / 대상지 전체 | 3 | 14 | 18 | 예 |
-| [강북구 번동 411](https://moatownmap.com/?town=mt-202603-public-036&view=3d&mode=after) | 구역별 / 대상지 전체 | 2 | 10 | 20 | 예 |
+| [강북구 번동 411](https://moatownmap.com/?town=mt-202603-public-036&view=3d&mode=after) | 구역별 / 대상지 전체 | 6 | 21 | 20 | 아니오 |
 | [강북구 수유동 52-1](https://moatownmap.com/?town=mt-202603-public-037&view=3d&mode=after) | 공개 배치도 (대상지 통합, 16동) / 대상지 전체 | 0 | — | 9 | 아니오 |
 | [강북구 수유동 392-9](https://moatownmap.com/?town=mt-202603-public-038&view=3d&mode=after) | 구역별 / 대상지 전체 | 5 | 33 | 22 | 예 |
 | [강북구 수유동 141](https://moatownmap.com/?town=mt-202603-public-039&view=3d&mode=after) | 구역별 / 대상지 전체 | 6 | 34 | 31 | 예 |
@@ -90,7 +90,7 @@
 | [은평구 대조동 89](https://moatownmap.com/?town=mt-202603-public-072&view=3d&mode=after) | 공개 배치도 (대조동 A2구역 · 대조동 A3구역, 14동) / 구역별 / 대상지 전체 | 2 | 9 | 11 | 예 |
 | [관악구 청룡동 1535](https://moatownmap.com/?town=mt-202603-public-073&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 6 | 7 | 예 |
 | [관악구 성현동 1021](https://moatownmap.com/?town=mt-202603-public-074&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 22 | 21 | 아니오 |
-| [관악구 은천동 635-540](https://moatownmap.com/?town=mt-202603-public-075&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 29 | 32 | 예 |
+| [관악구 은천동 635-540](https://moatownmap.com/?town=mt-202603-public-075&view=3d&mode=after) | 구역별 / 대상지 전체 | 5 | 33 | 32 | 예 |
 | [관악구 은천동 938-5](https://moatownmap.com/?town=mt-202603-public-076&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 31 | 30 | 예 |
 | [관악구 난곡동 697-20](https://moatownmap.com/?town=mt-202603-public-077&view=3d&mode=after) | 대상지 전체 | 0 | — | 14 | 예 |
 | [광진구 자양1동 799](https://moatownmap.com/?town=mt-202603-public-078&view=3d&mode=after) | 구역별 / 대상지 전체 | 4 | 27 | 24 | 예 |
@@ -170,7 +170,7 @@
 
 ## 세부구역 3D 배치를 보류한 공개 계획
 
-아래 127곳의 수치와 원문은 지도 상세 화면의 사업성·규제 탭에서 열 수 있다.
+아래 115곳의 수치와 원문은 지도 상세 화면의 사업성·규제 탭에서 열 수 있다.
 
 | 대상지 | 세부구역 | 공개 세대수 | 공개 최고 층수 | 보류 사유 | 원문 |
 | --- | --- | ---: | ---: | --- | --- |
@@ -256,10 +256,6 @@
 | 중랑구 중화동 329-38 | 중화역 2-2구역 | 580 | 35 | 세부구역 참고 경계 미수록 | [출처](https://www.seoul.go.kr/news/news_report.do?nttNo=470317) |
 | 중랑구 중화동 329-38 | 중화역 2-3구역 | 667 | 35 | 세부구역 참고 경계 미수록 | [출처](https://www.seoul.go.kr/news/news_report.do?nttNo=470317) |
 | 중랑구 중화동 329-38 | 중화역 2-5구역 | 553 | 29 | 세부구역 참고 경계 미수록 | [출처](https://www.seoul.go.kr/news/news_report.do?nttNo=470317) |
-| 강서구 화곡6동 957 | 화곡6동 사업가능구역1 | 510 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=614147) |
-| 강서구 화곡6동 957 | 화곡6동 사업가능구역2 | 196 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=614147) |
-| 강서구 화곡6동 957 | 화곡6동 사업가능구역3 | 376 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=614147) |
-| 강서구 화곡6동 957 | 화곡6동 사업가능구역4 | 437 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=614147) |
 | 중랑구 망우3동 427-5 | 면목3.8동 사업추진구역 A4 | 365 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584263) |
 | 중랑구 망우3동 427-5 | 면목3.8동 사업추진구역 A5 | 275 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584263) |
 | 중랑구 망우3동 427-5 | 면목3.8동 사업추진구역 A6 | 201 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584263) |
@@ -281,13 +277,6 @@
 | 강서구 화곡6동 1130-7 | 화곡동 A-4구역 | 59 | — | 세부구역 참고 경계 미수록 | [출처](https://news.seoul.go.kr/citybuild/archives/542643#:~:text=2026-1628) |
 | 중랑구 면목3·8동 44-6 | 면목동 A1구역 | 403 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20250115172613_99070.pdf#page=39) |
 | 강동구 천호동 338번지 | 천호동 A1구역 | 586 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20260624163152_83531.pdf#page=84) |
-| 중랑구 중화2동 299-8 | 중화동 1구역 | 580 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260910094304_20028.pdf#page=70) |
-| 중랑구 중화2동 299-8 | 중화동 2구역 | 630 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260910094304_20028.pdf#page=70) |
-| 중랑구 중화2동 299-8 | 중화동 3구역 | 349 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260910094304_20028.pdf#page=70) |
-| 강북구 번동 411 | 번동 A1구역 | 532 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=597544) |
-| 강북구 번동 411 | 번동 A4구역 | 410 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=597544) |
-| 강북구 번동 411 | 번동 A5구역 | 248 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=597544) |
-| 강북구 번동 411 | 번동 A6구역 | 328 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=597544) |
 | 강동구 천호동 113-2 | 천호동 A구역 | 554 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260624163152_83531.pdf#page=71) |
 | 강동구 천호동 113-2 | 천호동 C구역 | 417 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260624163152_83531.pdf#page=71) |
 | 송파구 거여동 555 | 거여동 A-1구역 | 235 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584607) |
@@ -296,7 +285,6 @@
 | 성북구 정릉동 226-1 | 정릉동 A-2구역 | 205 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260325161105_54413.pdf#page=74) |
 | 양천구 목4동 724-1 | 목동 A1구역 | 427 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=625604) |
 | 양천구 목4동 724-1 | 목동 A2구역 | 345 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=625604) |
-| 관악구 은천동 635-540 | 봉천동 1-4구역 | 346 | — | 세부구역 참고 경계 미수록 | [출처](https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260422155953_77596.pdf#page=75) |
 | 동대문구 답십리동 489 | 답십리동 A-1구역 | 227 | — | 세부구역 참고 경계 미수록 | [출처](https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11230NTC202609170020/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2026-288%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf#page=8) |
 | 동대문구 답십리동 489 | 답십리동 A-2구역 | 365 | — | 세부구역 참고 경계 미수록 | [출처](https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11230NTC202609170020/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2026-288%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf#page=8) |
 | 동대문구 답십리동 489 | 답십리동 A-3구역 | 387 | — | 세부구역 참고 경계 미수록 | [출처](https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11230NTC202609170020/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2026-288%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf#page=8) |
