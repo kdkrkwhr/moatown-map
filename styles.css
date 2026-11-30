@@ -348,6 +348,8 @@ a.town-item { color: inherit; text-decoration: none; }
 .qa-reader > header { margin-bottom: 24px; }
 .qa-reader h1 { font-size: clamp(27px, 5vw, 38px); }
 .qa-reader header p { margin-top: 8px; color: var(--sub); font-size: 16px; line-height: 1.65; }
+.qa-topics { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+.qa-topics a { display: inline-flex; align-items: center; min-height: 44px; color: #195d50; font-weight: 650; text-underline-offset: 3px; }
 .qa-group { margin: 30px 0 10px; font-size: 20px; }
 .qa-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; margin: 14px 0; }
 .qa-flow > div { padding: 14px 16px; border-radius: 9px; background: var(--wash); }
