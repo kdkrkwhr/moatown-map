@@ -81,7 +81,7 @@
   },
   "files": {
     "towns": "snapshots/2026-11-30/four-town-projects/towns.json",
-    "zones": "snapshots/2026-11-30/twelve-zone-boundaries/zones.json",
+    "zones": "snapshots/2026-11-30/project-updates/zones.json",
     "boundaries": "snapshots/2026-11-30/twelve-zone-boundaries/boundaries.geojson",
     "excluded": "snapshots/2026-11-27/citywide-links/excluded.json",
     "parcel_index": "addresses/index.json",
@@ -671,13 +671,13 @@
     ],
     "hashes": {
       "towns": "f16579a2ec85249cd5fa95af64c4eb4be2eda92e8f107b769177fe5fa8405075",
-      "zones": "44953ab19a49cdc0d81303cd34a50bd38942e195274622bbdd498e50a8ffa192",
+      "zones": "b88e417c1616add2e54cb805eb05750176c6faf6ac15b268937daaa7a81d91ce",
       "boundaries": "f8a7f4ad65c6b0811ec9c08143d2f5065f1cdeba4f6624b5da631b9e2fec6e45",
       "buildings": "de25f12b29ef14956df73ff3cf774af5d15b141eae6c83f37bc7a2237d10a5bc",
       "pilot_plans": "356e909dd659cc5046716573b8e5ef30ee1a1f14fa5b1d1297245d6389d2c633",
       "building_height_review": "293fdcbb2f089f9e331330fdd19c3d89e50d25e1ba506333fefa68197ea287d4",
       "registry_heights": "8a682c9f625e80dfc837fbf64390d583daae4a57ad8a735b13702e351829245c",
-      "unplaced_programs": "a6c7d7814523923d6f4b0cc19038e5c6ae5644bed841573e9603606451e37dbb",
+      "unplaced_programs": "7d81bebbcaa19c210da33f77d09a9c5037b563715efda6fa8e40257aa76fff33",
       "beon_design": "5021c7f9a009d4e1d24d70faa334a827402e900ad21ae312acff5bb74c873f91",
       "myeonmok_design": "f6ce114c85fc8e6e56282cd14a0a0b756db4730c5498acbc6d9da578241a0231",
       "sinwol_design": "66e8e6c28451472105e64bb292299fbd4afe815900d3cdced928e2057a192bfa",
@@ -1679,7 +1679,7 @@
       },
       "mt-202603-public-044": {
         "path": "plans/scenes/mt-202603-public-044.json",
-        "sha256": "36b0bf92c767bae3a2977563125d1bffd844733c52a1dba35ae048ddeb95c09f",
+        "sha256": "f23232ef35665c061a3e01192af458a354624e647837ee0459d836a31d74237d",
         "modes": [
           "association",
           "town",

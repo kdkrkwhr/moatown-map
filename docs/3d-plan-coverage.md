@@ -59,7 +59,7 @@
 | [강북구 수유동 31-10](https://moatownmap.com/?town=mt-202603-public-041&view=3d&mode=after) | 구역별 | 1 | 3 | — | 예 |
 | [성동구 마장동 457](https://moatownmap.com/?town=mt-202603-public-042&view=3d&mode=after) | 구역별 / 대상지 전체 | 6 | 22 | 20 | 예 |
 | [성동구 응봉동 265](https://moatownmap.com/?town=mt-202603-public-043&view=3d&mode=after) | 대상지 전체 | 0 | — | 18 | 예 |
-| [구로구 고척동 241](https://moatownmap.com/?town=mt-202603-public-044&view=3d&mode=after) | 공개 배치도 (대상지 통합, 30동) / 구역별 / 대상지 전체 | 8 | 33 | 23 | 예 |
+| [구로구 고척동 241](https://moatownmap.com/?town=mt-202603-public-044&view=3d&mode=after) | 공개 배치도 (대상지 통합, 30동) / 구역별 / 대상지 전체 | 8 | 35 | 23 | 예 |
 | [구로구 구로동 728](https://moatownmap.com/?town=mt-202603-public-045&view=3d&mode=after) | 공개 배치도 (대상지 통합, 17동) / 구역별 / 대상지 전체 | 1 | 9 | 13 | 예 |
 | [구로구 개봉동 270-38](https://moatownmap.com/?town=mt-202603-public-046&view=3d&mode=after) | 구역별 / 대상지 전체 | 2 | 9 | 9 | 아니오 |
 | [구로구 구로동 511](https://moatownmap.com/?town=mt-202603-public-047&view=3d&mode=after) | 공개 배치도 (구로동 511번지 일원 가로주택정비사업, 3동) / 구역별 / 대상지 전체 | 1 | 3 | 12 | 아니오 |
@@ -203,8 +203,8 @@
 | 금천구 시흥1동 864 | 시흥동 A-4구역 | 367 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=601822) |
 | 구로구 고척동 241 | 고척동 A-1구역 | 295 | 20 | 공개 계획과 수록 도형의 사업 범위가 다름 | [출처](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260917800214) |
 | 구로구 고척동 241 | 고척동 A-2구역 | 374 | 20 | 공개 계획과 수록 도형의 사업 범위가 다름 | [출처](https://kind.krx.co.kr/external/2026/02/25/001091/20260225002184/91370.htm) |
-| 구로구 고척동 241 | 고척동 A-5구역 | 216 | 15 | 공개 계획과 수록 도형의 사업 범위가 다름 | [출처](https://cleanup.seoul.go.kr/cafe/mastr-cleanup-bsnsSumry/execute.do?cafeId=530900001157K30&stepSeCode=102&div=sumry) |
-| 구로구 고척동 241 | 고척동 A-6구역 | 210 | 15 | 공개 계획과 수록 도형의 사업 범위가 다름 | [출처](https://cleanup.seoul.go.kr/cafe/mastr-cleanup-bsnsSumry/execute.do?cafeId=530900001208X14&stepSeCode=102&div=sumry) |
+| 구로구 고척동 241 | 고척동 A-5구역 | 192 | 22 | 공개 계획과 수록 도형의 사업 범위가 다름 | [출처](https://www.seoul.go.kr/news/news_report.do?nttNo=471154) |
+| 구로구 고척동 241 | 고척동 A-6구역 | 208 | 25 | 공개 계획과 수록 도형의 사업 범위가 다름 | [출처](https://www.seoul.go.kr/news/news_report.do?nttNo=471154) |
 | 구로구 구로동 728 | 구로동 A-1구역 | 463 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=602403) |
 | 구로구 구로동 728 | 구로동 A-2구역 | 574 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=602403) |
 | 서대문구 천연동 89-16 | 천연동 A-1구역 | 506 | 22 | 세부구역 참고 경계 미수록 | [출처](https://cleanup.seoul.go.kr/cafe/mastr-cleanup-bsnsSumry/execute.do?cafeId=410900001351X74&stepSeCode=102&div=sumry) |

@@ -1,7 +1,7 @@
-import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=92185b3203c1';
-import {projectUrl} from './project-url.mjs?v=92185b3203c1';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=92185b3203c1';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=92185b3203c1';
+import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=43b59a511cdc';
+import {projectUrl} from './project-url.mjs?v=43b59a511cdc';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=43b59a511cdc';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=43b59a511cdc';
 export {projectUrl};
 
 const pending='미고시';
@@ -315,6 +315,9 @@ function metrics(panel,r,children){
   if(Number.isFinite(r.housing_site_area_m2) && r.housing_site_area_m2!==area){
     areaField('공동주택용지 면적',r.housing_site_area_m2,e.housing_site_area_m2);
   }
+  if(Number.isFinite(r.gross_floor_area_m2)){
+    areaField('계획 연면적',r.gross_floor_area_m2,e.gross_floor_area_m2);
+  }
   if(r.project_name)citedField(grid,'등록 사업장명',r.project_name,e.project_name);
   field(grid,'필지 수',formatValue(m.parcel_count??r.parcel_count,'필지'));
   citedField(grid,'기존 세대수',formatValue(existing,'세대'),e['metrics.existing_units']);
@@ -354,6 +357,14 @@ function metrics(panel,r,children){
   const contract=e.selected_contractor??{};
   const contractLabel=contract.contract_date?'시공사 계약일':contract.source_as_of?'시공사 자료 기준일':'시공사 자료 확인일';
   field(grid,contractLabel,date(contract.contract_date??contract.source_as_of??contract.checked_on??e.contractor_review?.checked_on??r.contractor_projects?.[0]?.field_evidence?.selected_contractor?.checked_on));
+  const signed=r.construction_contract;
+  if(Number.isFinite(signed?.amount_krw)){
+    const tax=signed.vat_included===false?' (부가세 별도)':signed.vat_included===true?' (부가세 포함)':'';
+    citedField(grid,'공사 계약금액',formatValue(signed.amount_krw,'원')+tax,e.construction_contract);
+  }
+  if(Number.isFinite(signed?.months_from_commencement)){
+    citedField(grid,'계약상 공사기간','실착공일부터 '+formatValue(signed.months_from_commencement,'개월'),e.construction_contract);
+  }
   field(grid,'계획 자료 기준일',date(e.plan?.source_as_of));
   if(r.previous_plan){
     const previous=r.previous_plan,when=previous.evidence?.source_as_of;

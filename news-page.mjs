@@ -1,4 +1,4 @@
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=92185b3203c1';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=43b59a511cdc';
 
 const get=id=>document.getElementById(id);
 async function catalog(){

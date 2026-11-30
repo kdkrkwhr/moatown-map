@@ -1,8 +1,92 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-11-25",
+  "collected_on": "2026-11-30",
   "items": [
+    {
+      "id": "media-ab7c8d5f7e4899e8",
+      "title": "한신공영, 시흥1동1·2구역 모아타운 계약 체결",
+      "source": "한국주택경제신문",
+      "published_on": "2026-11-30",
+      "url": "https://www.arunews.com/news/articleView.html?idxno=70153",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-027",
+          "zone_id": "mz-plan-601822-a-1",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-027",
+          "zone_id": "mz-plan-601822-a-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-11-30"
+    },
+    {
+      "id": "media-a5fa3e93199fff84",
+      "title": "구의역 일대 정비사업 현황과 구의3동 모아타운",
+      "source": "시사저널e",
+      "published_on": "2026-11-30",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425398",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-008",
+          "zone_id": null,
+          "match_basis": "exact_borough_dong_lot"
+        },
+        {
+          "town_id": "mt-202603-resident-043",
+          "zone_id": null,
+          "match_basis": "exact_borough_dong_lot"
+        }
+      ],
+      "verified_on": "2026-11-30"
+    },
+    {
+      "id": "media-6ad1f015400b79c4",
+      "title": "면목본동1구역 가로주택정비, 조합설립인가",
+      "source": "한국주택경제신문",
+      "published_on": "2026-11-27",
+      "url": "https://www.arunews.com/news/articleView.html?idxno=70122",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-012",
+          "zone_id": "mz-seoul-11000uq120ps202505310446",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-11-30"
+    },
+    {
+      "id": "media-90a7780094dc1283",
+      "title": "고척동 모아주택 세 구역 통합심의 통과",
+      "source": "조선비즈",
+      "published_on": "2026-11-27",
+      "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/11/27/E4E2NEOMF5GWPNTT5WP2DHMRMA/",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-044",
+          "zone_id": "mz-plan-601972-a-4",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-044",
+          "zone_id": "mz-plan-601972-a-5",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-044",
+          "zone_id": "mz-plan-601972-a-6",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-11-30"
+    },
     {
       "id": "media-8cab7c2f1e846fd3",
       "title": "서울시, 개봉동·목2동·수유동·하월곡동에 모아타운 조성… 6319가구 공급",
