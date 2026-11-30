@@ -1,4 +1,4 @@
-import {projectParams,setProjectPath} from './project-url.mjs?v=6610769607e5';
+import {projectParams,setProjectPath} from './project-url.mjs?v=92185b3203c1';
 
 const collection=features=>({type:'FeatureCollection',features});
 const count=value=>value.toLocaleString('ko-KR');
@@ -128,7 +128,7 @@ export function hasPublicLayout(input,townId,zoneId){
 export function preferredPlacement(input,zoneId,requested,townId){
   const covered=hasPublicLayout(input,townId,zoneId);
   const modes=input?.modes??(input?.design?['design','spaced']:['spaced']);
-  if(modes.includes(requested)&&(requested!=='association'||covered))return requested;
+  if(modes.includes(requested)&&!(zoneId && requested==='town')&&(requested!=='association'||covered))return requested;
   if(covered)return 'association';
   return ['zones','design','town','spaced'].find(k=>modes.includes(k))??'association';
 }
@@ -735,14 +735,19 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
   function changeMode(mode){
     const session=active;
     if(!session)return;
+    const url=new URL(location.href);
     if(mode==='plan'){
       session.building=null;
       session.placement=preferredPlacement(config.simulation_inputs?.[session.town.id],session.zoneId,session.explicitPlacement,session.town.id);
       if(session.data&&!session.data.placements.includes(session.placement))session.placement=session.fallbackPlacement;
+      if(session.placement==='town' && session.zoneId){
+        session.zoneId=null;
+        setProjectPath(url,session.town,null);
+      }
+      if(url.searchParams.has('layout'))url.searchParams.set('layout',session.placement);
     }
     session.mode=mode;
     updateScene();
-    const url=new URL(location.href);
     if(mode==='current')url.searchParams.delete('mode');
     else url.searchParams.set('mode',mode==='plan'?'after':'visual');
     if(url.href!==location.href)history.replaceState(history.state,'',url);
@@ -755,10 +760,16 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
     if(zoneId===active.town.id)zoneId=null;
     active.zoneId=zoneId||null;active.building=null;choice.value=zoneId||'';
     const url=new URL(location.href);
+    const switchFromTown=Boolean(zoneId && active.placement==='town');
+    if(switchFromTown){
+      active.explicitPlacement=null;
+      url.searchParams.delete('layout');
+    }
     setProjectPath(url,active.town,zoneId?{id:zoneId}:null);
     history.replaceState(history.state,'',url);
     active.towerId=null;active.spaceId=null;active.layoutFrame=null;
-    if(associationView(active)){updateScene();renderMode();}
+    if(switchFromTown && active.mode==='plan'){changeMode('plan');}
+    else if(associationView(active)){updateScene();renderMode();}
     else{active.scene?.selectZone(active.zoneId);renderMode();}
   }
   function updateScene(){
@@ -804,7 +815,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
       const indexUrl=new URL(manifest.files.buildings,base),planUrl=new URL(manifest.files.pilot_plans,base);
       const inputsForTown=config.simulation_inputs?.[town.id];
       const [index,planBook,{createPilotScene},expanded,pilotAssociations]=await Promise.all([fetchJson(indexUrl,signal,config.hashes.buildings),
-        session.hasPlan && !inputsForTown?.path?fetchJson(planUrl,signal,config.hashes.pilot_plans):null,import('./pilot-scene.mjs?v=6610769607e5'),
+        session.hasPlan && !inputsForTown?.path?fetchJson(planUrl,signal,config.hashes.pilot_plans):null,import('./pilot-scene.mjs?v=92185b3203c1'),
         inputsForTown?.path?fetchJson(new URL(inputsForTown.path,base),signal,inputsForTown.sha256):null,
         inputsForTown?.association_path?fetchJson(new URL(inputsForTown.association_path,base),signal,inputsForTown.association_sha256):null]);
       if(expanded && expanded.town_id!==town.id)throw Error('예상 배치의 대상지 ID가 다릅니다.');
@@ -847,7 +858,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
         session.simulate=key=>expanded.modes[key];
       }else if(session.canSimulate){
         const modelAreas=areas.filter(a=>inputsForTown.zone_ids.includes(a.properties.entity_id));
-        const [module,inputs]=await Promise.all([import('./pilot-simulation.mjs?v=6610769607e5'),
+        const [module,inputs]=await Promise.all([import('./pilot-simulation.mjs?v=92185b3203c1'),
           Promise.all([inputsForTown.design,inputsForTown.public_space,inputsForTown.layout].map(key=>key?fetchInput(key):null)).catch(error=>{designError=error;return null;})]);
         if(active!==session)return;
         const layout=inputs?.[2];
@@ -937,7 +948,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
   function restore(current){
     if(active){
       const same=active.background===location.href;
-      const changed=same && active.mapTarget && active.mapTarget!==location.href;
+      const changed=active.mapTarget && active.mapTarget!==location.href;
       if(changed)history.replaceState(null,'',active.mapTarget);
       close();return same && !changed;
     }

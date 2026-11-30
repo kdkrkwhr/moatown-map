@@ -52,7 +52,10 @@ test('drawings stand alone without a simulated program and deep links preserve e
   assert.equal(preferredPlacement(input,null),'association');
   assert.equal(preferredPlacement(input,'z'),'association');
   assert.equal(preferredPlacement(input,'other'),'zones');
-  assert.equal(preferredPlacement(input,'z','town'),'town');
+  assert.equal(preferredPlacement(input,null,'town'),'town');
+  assert.equal(preferredPlacement(input,'z','town'),'association');
+  assert.equal(preferredPlacement(input,'other','town'),'zones');
+  assert.equal(preferredPlacement({modes:['town']},'other','town'),'town');
   assert.equal(preferredPlacement(input,'other','association'),'zones');
   assert.equal(preferredPlacement({design:'key'},'z'),'design');
 });
