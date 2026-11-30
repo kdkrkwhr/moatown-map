@@ -1,4 +1,4 @@
-import {projectParams,setProjectPath} from './project-url.mjs?v=7df21894a3a0';
+import {projectParams,setProjectPath} from './project-url.mjs?v=40ee7d50ad67';
 
 const collection=features=>({type:'FeatureCollection',features});
 const count=value=>value.toLocaleString('ko-KR');
@@ -236,6 +236,8 @@ function showExpandedPlan(panel,session){
     if(record.height_m>0)row.append(el('p','원문 최고 높이 '+record.height_m+'m','pilot-meta'));
     if(s.dimensions?.length)row.append(el('p','예시 동 크기와 간격 · '+s.dimensions.join(' / '),'pilot-meta'));
     row.append(planRecordLink(record));
+    const site=record.residential_site;
+    if(site?.source_url)row.append(el('br'),source(site.source_url,'공동주택용지 도면'+(site.source_page?' · PDF '+site.source_page+'쪽':'')+' ↗'));
     if(record.layout_url)row.append(el('br'),source(record.layout_url,'원문 배치도 ↗'));
     if(record.location_map_url)row.append(el('br'),source(record.location_map_url,'원문 위치도 ↗'));
     if(record.scope_evidence_url && record.scope_evidence_url!==record.source_url)
@@ -415,7 +417,7 @@ async function fetchJson(url,signal,hash){
   return JSON.parse(text);
 }
 
-export function mountPilotViewer({manifest,boundaries,townById,groups}){
+export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnToMap}){
   const get=id=>document.getElementById(id),dialog=get('pilot-viewer'),sceneBox=get('pilot-scene');
   const inspector=get('pilot-inspector'),choice=get('pilot-zone'),status=get('pilot-loading');
   const modes=[...dialog.querySelectorAll('[data-pilot-mode]')],retry=status.querySelector('button');
@@ -653,7 +655,9 @@ export function mountPilotViewer({manifest,boundaries,townById,groups}){
     dialog.dataset.ready=String(ready);dialog.dataset.mode=mode;
     for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.pilotMode===mode));
     notice.hidden=mode!=='plan'||!canSimulate;
-    const summaries=Object.values(active.data?.simulation?.summaries??{});
+    const allSummaries=active.data?.simulation?.summaries??{};
+    const summaries=active.zoneId && active.placement==='zones'
+      ?[allSummaries[active.zoneId]].filter(Boolean):Object.values(allSummaries);
     const drawn=active.placement==='design' && summaries.length>0 && summaries.every(s=>s.sourceLayout);
     const expanded=active.data?.expanded;
     const earlier=expanded&&(active.placement==='town'?expanded.plan?.previous_geometry:
@@ -661,12 +665,22 @@ export function mountPilotViewer({manifest,boundaries,townById,groups}){
     const displayedPrograms=expanded && active.placement!=='town'?
       (active.zoneId?[expanded.zones?.[active.zoneId]]:Object.values(expanded.zones??{})):[];
     const inspection=displayedPrograms.find(record=>record?.kind==='historical_public_inspection');
-    const site=Object.values(expanded?.zones??{}).find(record=>record.residential_site)?.residential_site;
+    const selectedSite=active.placement==='zones' && active.zoneId
+      ?expanded?.zones?.[active.zoneId]?.residential_site:null;
+    const someSites=Object.values(expanded?.zones??{}).some(record=>record.residential_site);
+    let siteNote='';
+    if(selectedSite){
+      siteNote=' 배치 범위는 '+date(selectedSite.source_as_of)+' 자료에 표시된 공동주택용지입니다.';
+    }else if(someSites){
+      siteNote=active.placement==='zones' && active.zoneId
+        ?' 이 구역은 공동주택용지 경계가 별도로 수록되지 않았습니다.'
+        :' 공동주택용지가 확인된 곳은 해당 용지에, 나머지는 사업구역 경계 안에 배치했습니다.';
+    }
     const association=associationView(active);
     notice.textContent=association?(association.layout.zone_id===active.town.id?'대상지 전체 통합 배치도':'공개 배치도에서 확인한 주거동')+
       (association.frame==='drawing'?' · 원본 도면의 픽셀 좌표이며 높이는 참고용입니다.':' · 지도에 맞춘 외곽이며 높이는 참고용입니다.'):
       expanded?(active.placement==='town'?'대상지 전체':'세부구역')+' 참고 경계 안의 가상 배치입니다. 동 위치·높이·외관은 예시입니다.'+
-      (site?' 주거동 배치 범위는 '+date(site.source_as_of)+' 공람도의 공동주택용지입니다.':'')+
+      siteNote+
       (inspection?' 세대수는 '+date(inspection.source_as_of)+' 공람안 기준이며 심의 후 구역별 배분은 미확인입니다.':'')+
       (earlier?' 범위가 변경된 곳은 수록 경계에 맞는 이전 공개안을 표시합니다.':'')+
       (summaries.some(s=>s.capSource==='default')?' 공개 층수가 없는 곳은 20층 상한을 가정했습니다.':''):
@@ -743,7 +757,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups}){
     history.replaceState(history.state,'',url);
     active.towerId=null;active.spaceId=null;active.layoutFrame=null;
     if(associationView(active)){updateScene();renderMode();}
-    else{active.scene?.selectZone(active.zoneId);drawDetails();}
+    else{active.scene?.selectZone(active.zoneId);renderMode();}
   }
   function updateScene(){
     const session=active;
@@ -788,7 +802,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups}){
       const indexUrl=new URL(manifest.files.buildings,base),planUrl=new URL(manifest.files.pilot_plans,base);
       const inputsForTown=config.simulation_inputs?.[town.id];
       const [index,planBook,{createPilotScene},expanded,pilotAssociations]=await Promise.all([fetchJson(indexUrl,signal,config.hashes.buildings),
-        session.hasPlan && !inputsForTown?.path?fetchJson(planUrl,signal,config.hashes.pilot_plans):null,import('./pilot-scene.mjs?v=7df21894a3a0'),
+        session.hasPlan && !inputsForTown?.path?fetchJson(planUrl,signal,config.hashes.pilot_plans):null,import('./pilot-scene.mjs?v=40ee7d50ad67'),
         inputsForTown?.path?fetchJson(new URL(inputsForTown.path,base),signal,inputsForTown.sha256):null,
         inputsForTown?.association_path?fetchJson(new URL(inputsForTown.association_path,base),signal,inputsForTown.association_sha256):null]);
       if(expanded && expanded.town_id!==town.id)throw Error('예상 배치의 대상지 ID가 다릅니다.');
@@ -831,7 +845,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups}){
         session.simulate=key=>expanded.modes[key];
       }else if(session.canSimulate){
         const modelAreas=areas.filter(a=>inputsForTown.zone_ids.includes(a.properties.entity_id));
-        const [module,inputs]=await Promise.all([import('./pilot-simulation.mjs?v=7df21894a3a0'),
+        const [module,inputs]=await Promise.all([import('./pilot-simulation.mjs?v=40ee7d50ad67'),
           Promise.all([inputsForTown.design,inputsForTown.public_space,inputsForTown.layout].map(key=>key?fetchInput(key):null)).catch(error=>{designError=error;return null;})]);
         if(active!==session)return;
         const layout=inputs?.[2];
@@ -904,15 +918,27 @@ export function mountPilotViewer({manifest,boundaries,townById,groups}){
   }
   function back(){
     if(!active || active.closing)return;
-    if(history.state?.pilotViewer){active.closing=true;history.back();return;}
-    history.replaceState(null,'',active.background);close();
+    const target=new URL(active.background);
+    if(projectParams(target).get('zone')!==(active.zoneId??null)){
+      target.searchParams.delete('award');
+      setProjectPath(target,active.town,active.zoneId?{id:active.zoneId}:null);
+    }
+    if(history.state?.pilotViewer){active.closing=true;active.mapTarget=target.href;history.back();return;}
+    const changed=target.href!==active.background;
+    history.replaceState(null,'',target);close();
+    if(changed)onReturnToMap();
   }
   function fromUrl(current){
     if(new URL(location.href).searchParams.get('view')!=='3d' || !supports(current.townId))return false;
     open(current.townId,current.zoneId,false);return true;
   }
   function restore(current){
-    if(active){const same=active.background===location.href;close();return same;}
+    if(active){
+      const same=active.background===location.href;
+      const changed=same && active.mapTarget && active.mapTarget!==location.href;
+      if(changed)history.replaceState(null,'',active.mapTarget);
+      close();return same && !changed;
+    }
     const params=projectParams(new URL(location.href));
     return params.get('town')===current.townId && params.get('zone')===(current.zoneId??null) && fromUrl(current);
   }

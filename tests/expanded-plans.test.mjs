@@ -74,6 +74,21 @@ test('both simulation modes place blocks within the residential sites marked on 
   }
 });
 
+test('whole-town blocks respect the housing site and the adjacent project when only one site is mapped',()=>{
+  const neighbor={...zone,id:'neighbor'};
+  const neighborBoundary=shape(neighbor.id,127.0045,.001);
+  const housing=shape('housing',127.001,.001).geometry;
+  const outlines=new Map(shapes).set(neighbor.id,neighborBoundary);
+  const program={...record,units:100,residential_site:{geometry:housing}};
+  const scene=build(record,[zone,neighbor],{z:program},outlines);
+  const blocks=scene.modes.town.features;
+  assert.ok(blocks.length>0);
+  for(const block of blocks){
+    assert.ok([housing,neighborBoundary.geometry].some(site=>
+      block.geometry.coordinates[0].every(point=>booleanPointInPolygon(point,site))),block.id);
+  }
+});
+
 test('whole-town and child illustrations preserve independent boundaries, quantities and sources',()=>{
   const scene=build(record);
   assert.equal(scene.modes.town.summaries.town.units,800);

@@ -1,15 +1,15 @@
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=7df21894a3a0';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=7df21894a3a0';
-import {projectParams,setProjectPath} from './project-url.mjs?v=7df21894a3a0';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=40ee7d50ad67';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=40ee7d50ad67';
+import {projectParams,setProjectPath} from './project-url.mjs?v=40ee7d50ad67';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=7df21894a3a0';
-export {showReferencePin} from './map-engine.mjs?v=7df21894a3a0';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=7df21894a3a0';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=7df21894a3a0';
-import {mountAddressLookup} from './address-reference.mjs?v=7df21894a3a0';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=7df21894a3a0';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=7df21894a3a0';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=7df21894a3a0';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=40ee7d50ad67';
+export {showReferencePin} from './map-engine.mjs?v=40ee7d50ad67';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=40ee7d50ad67';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=40ee7d50ad67';
+import {mountAddressLookup} from './address-reference.mjs?v=40ee7d50ad67';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=40ee7d50ad67';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=40ee7d50ad67';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=40ee7d50ad67';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -189,7 +189,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   const groups=groupSubAreas(towns,zones);
   function awardName(row){return contractorName((row.association??row.zone)?.selected_contractor);}
   const allCompanies=new Set([...zones,...[...towns,...zones].flatMap(r=>r.contractor_projects??[])].map(r=>contractorName(r.selected_contractor)).filter(Boolean));
-  const pilot=mountPilotViewer({manifest,boundaries,townById,groups});
+  const pilot=mountPilotViewer({manifest,boundaries,townById,groups,onReturnToMap:restoreMap});
   const calendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
   let recentOnly=false,recentDay=calendar.format(Date.now());
   let recentDates=recentProjectDates(towns,groups,excluded,recentDay);
@@ -612,8 +612,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   get('stage-filter-box').addEventListener('toggle',()=>{if(mobile.matches && get('stage-filter-box').open)setSheetHeight(2);});
   get('apply-stage').addEventListener('click',()=>{get('stage-filter-box').open=false;if(mobile.matches)setSheetHeight(1);get('stage-filter-box').querySelector('summary').focus();});
   get('reset-map').addEventListener('click',reset);
-  window.addEventListener('popstate',()=>{
-    if(pilot.restore(current))return;
+  function restoreMap(){
     readUrl();setSheetHeight(initialHeight());renderList();renderPanel();
     try{
       clearAddress();map?.settings();renderLayers();fitView();
@@ -621,6 +620,9 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
       mapStatus.textContent||='네이버 지도의 이전 화면을 복원할 수 없습니다.';
     }
     pilot.fromUrl(current);
+  }
+  window.addEventListener('popstate',()=>{
+    if(!pilot.restore(current))restoreMap();
   });
   const date=get('snapshot-date');
   date.dateTime=manifest.snapshot_date;date.textContent=displayDate(manifest.snapshot_date);

@@ -85,9 +85,11 @@ export function buildExpandedLayouts(town,children,shapes,whole,zoneSources,prev
   };
   if(plan&&!plan.scope_geometry_mismatch){
     const boundary=shapes.get(town.id);
-    const sites=children.map(z=>zones[z.id]?.residential_site);
-    const allSites=sites.length && sites.every(site=>site?.geometry);
-    const parts=allSites?sites.flatMap(({geometry})=>geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates):[];
+    const activeChildren=children.filter(z=>z.stage!=='사업시행계획 폐지');
+    const hasHousing=activeChildren.some(z=>zones[z.id]?.residential_site?.geometry);
+    const sites=activeChildren.map(z=>zones[z.id]?.residential_site?.geometry??shapes.get(z.id)?.geometry);
+    const parts=hasHousing && sites.every(Boolean)
+      ?sites.flatMap(geometry=>geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates):[];
     const area=parts.length?{...boundary,geometry:{type:'MultiPolygon',coordinates:parts}}:boundary;
     addMode('town',[{...town,planned_units_total:plan.units}],[area]);
   }

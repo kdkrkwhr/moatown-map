@@ -250,7 +250,7 @@
     },
     "mt-202603-public-021": {
       "path": "plans/scenes/mt-202603-public-021.json",
-      "sha256": "0185f04e61ccaaea1b899cf8dc8b354b52f9d6a52fcde347f44a1081820c3420",
+      "sha256": "77ee62fc7e481792ab148371ca9667b9c2695f64d29b07c9c97b56c21a0a5384",
       "modes": [
         "town",
         "zones"
@@ -450,7 +450,7 @@
     },
     "mt-202603-public-036": {
       "path": "plans/scenes/mt-202603-public-036.json",
-      "sha256": "c53ac66e8984b21a89d64596808092a98fb89ce846afa0f591ac4940fea9e152",
+      "sha256": "f61f9f0fbd0fc7cbb0a07ca7ef6bf4a37560dcbd9466398dd76a4c0aa7b8b240",
       "modes": [
         "town",
         "zones"
