@@ -632,7 +632,7 @@ a.town-item { color: inherit; text-decoration: none; }
 .pilot-scenario p { margin: 5px 0; }
 .pilot-scenario .pilot-plan-program { color:#1b5949; font-weight:650; }
 .pilot-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(230px,27%); }
-.pilot-stage { position: relative; min-height: 0; min-width: 0; background: #e6eee8; isolation: isolate; }
+.pilot-stage { position: relative; min-height: 0; min-width: 0; background: #e6eee8; isolation: isolate; container: pilot-stage / size; }
 #pilot-scene { position: absolute; inset: 0; overflow: hidden; }
 .pilot-display-switch { position:absolute; top:12px; left:12px; display:flex; padding:3px; gap:2px; background:#fffffff5; border:1px solid #c4d3c9; border-radius:12px; box-shadow:0 3px 12px #1c422b18; }
 .pilot-display-switch button { min-height:44px; border-radius:8px; padding:5px 10px; font-size:var(--type-label,14px); font-weight:650; color:#3e584e; }
@@ -700,6 +700,9 @@ a.town-item { color: inherit; text-decoration: none; }
   .pilot-denominator { display: inline; font-size: 13px; }
   .pilot-key { display: flex; flex-wrap: wrap; padding-block: 6px; margin-block: 4px; column-gap: 12px; }
   #pilot-tools { right: 8px; top: 8px; }
+}
+@container pilot-stage (max-height: 260px) {
+  #pilot-tools { top: auto; right: 8px; bottom: 8px; grid-auto-flow: column; }
 }
 .compare-areas::after { content: '›'; font-size: 17px; line-height: 1; }
 .zone-comparison { width: 100%; margin: 0 0 14px; border-collapse: collapse; table-layout: fixed; background: white; font-size: 12px; overflow-wrap: anywhere; }

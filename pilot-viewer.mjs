@@ -1,4 +1,4 @@
-import {projectParams,setProjectPath} from './project-url.mjs?v=40ee7d50ad67';
+import {projectParams,setProjectPath} from './project-url.mjs?v=9817276c59a2';
 
 const collection=features=>({type:'FeatureCollection',features});
 const count=value=>value.toLocaleString('ko-KR');
@@ -665,12 +665,14 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
     const displayedPrograms=expanded && active.placement!=='town'?
       (active.zoneId?[expanded.zones?.[active.zoneId]]:Object.values(expanded.zones??{})):[];
     const inspection=displayedPrograms.find(record=>record?.kind==='historical_public_inspection');
-    const selectedSite=active.placement==='zones' && active.zoneId
-      ?expanded?.zones?.[active.zoneId]?.residential_site:null;
+    const selectedProgram=active.placement==='zones' && active.zoneId?expanded?.zones?.[active.zoneId]:null;
+    const selectedSite=selectedProgram?.residential_site;
     const someSites=Object.values(expanded?.zones??{}).some(record=>record.residential_site);
     let siteNote='';
     if(selectedSite){
-      siteNote=' 배치 범위는 '+date(selectedSite.source_as_of)+' 자료에 표시된 공동주택용지입니다.';
+      const notice=selectedProgram.kind==='management_plan_notice' && selectedSite.kind==='management_plan_housing_site'
+        && selectedProgram.source_as_of===selectedSite.source_as_of;
+      siteNote=' 배치 범위는 '+date(selectedSite.source_as_of)+(notice?' 관리계획 고시':' 자료')+'에 표시된 공동주택용지입니다.';
     }else if(someSites){
       siteNote=active.placement==='zones' && active.zoneId
         ?' 이 구역은 공동주택용지 경계가 별도로 수록되지 않았습니다.'
@@ -802,7 +804,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
       const indexUrl=new URL(manifest.files.buildings,base),planUrl=new URL(manifest.files.pilot_plans,base);
       const inputsForTown=config.simulation_inputs?.[town.id];
       const [index,planBook,{createPilotScene},expanded,pilotAssociations]=await Promise.all([fetchJson(indexUrl,signal,config.hashes.buildings),
-        session.hasPlan && !inputsForTown?.path?fetchJson(planUrl,signal,config.hashes.pilot_plans):null,import('./pilot-scene.mjs?v=40ee7d50ad67'),
+        session.hasPlan && !inputsForTown?.path?fetchJson(planUrl,signal,config.hashes.pilot_plans):null,import('./pilot-scene.mjs?v=9817276c59a2'),
         inputsForTown?.path?fetchJson(new URL(inputsForTown.path,base),signal,inputsForTown.sha256):null,
         inputsForTown?.association_path?fetchJson(new URL(inputsForTown.association_path,base),signal,inputsForTown.association_sha256):null]);
       if(expanded && expanded.town_id!==town.id)throw Error('예상 배치의 대상지 ID가 다릅니다.');
@@ -845,7 +847,7 @@ export function mountPilotViewer({manifest,boundaries,townById,groups,onReturnTo
         session.simulate=key=>expanded.modes[key];
       }else if(session.canSimulate){
         const modelAreas=areas.filter(a=>inputsForTown.zone_ids.includes(a.properties.entity_id));
-        const [module,inputs]=await Promise.all([import('./pilot-simulation.mjs?v=40ee7d50ad67'),
+        const [module,inputs]=await Promise.all([import('./pilot-simulation.mjs?v=9817276c59a2'),
           Promise.all([inputsForTown.design,inputsForTown.public_space,inputsForTown.layout].map(key=>key?fetchInput(key):null)).catch(error=>{designError=error;return null;})]);
         if(active!==session)return;
         const layout=inputs?.[2];
