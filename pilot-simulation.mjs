@@ -1,4 +1,4 @@
-import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=9cd048534ed6';
+import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=7df21894a3a0';
 
 const LENGTH = 42, WIDTH = 14, UNITS_PER_FLOOR = 4;
 // Small margins keep the minimum distances intact after projection to WGS84.
@@ -217,7 +217,10 @@ export function generateSimulation(areas, zoneMap, plans, {design=null, program=
     const wholePlan=plans?.plan;
     const sameDocument=schematicPlan?.source_as_of && schematicPlan.source_url===wholePlan?.source_url &&
       schematicPlan.source_as_of===wholePlan.source_as_of;
-    const useTownCap=!schematic || !wholePlan?.scope_geometry_mismatch && (schematicPlan===wholePlan || sameDocument);
+    const reviewed=schematicPlan?.town_floor_cap;
+    const sameTownPlan=reviewed?.source_url && wholePlan && reviewed.town_id===zone.town_id && reviewed.source_url===wholePlan.source_url &&
+      reviewed.source_as_of===wholePlan.source_as_of && reviewed.floors===wholePlan.floors && reviewed.units===wholePlan.units;
+    const useTownCap=!schematic || !wholePlan?.scope_geometry_mismatch && (schematicPlan===wholePlan || sameDocument || sameTownPlan);
     const [capFloors, capSource] = association?.floors?[association.floors,'association']:floorCap(plans?.zones?.[zoneId],useTownCap?wholePlan:null);
     const countRecord=records.find(r=>Number.isInteger(r.building_count) && r.building_count>0);
     const publishedProgram=program?.zones[zoneId]?.records?.find(r=>['approved_project_plan','public_inspection'].includes(r.stage_kind));

@@ -1,15 +1,15 @@
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=9cd048534ed6';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=9cd048534ed6';
-import {projectParams,setProjectPath} from './project-url.mjs?v=9cd048534ed6';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=7df21894a3a0';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=7df21894a3a0';
+import {projectParams,setProjectPath} from './project-url.mjs?v=7df21894a3a0';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=9cd048534ed6';
-export {showReferencePin} from './map-engine.mjs?v=9cd048534ed6';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=9cd048534ed6';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=9cd048534ed6';
-import {mountAddressLookup} from './address-reference.mjs?v=9cd048534ed6';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=9cd048534ed6';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=9cd048534ed6';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=9cd048534ed6';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=7df21894a3a0';
+export {showReferencePin} from './map-engine.mjs?v=7df21894a3a0';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=7df21894a3a0';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=7df21894a3a0';
+import {mountAddressLookup} from './address-reference.mjs?v=7df21894a3a0';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=7df21894a3a0';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=7df21894a3a0';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=7df21894a3a0';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;

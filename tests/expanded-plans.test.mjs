@@ -47,9 +47,21 @@ const shapes=new Map([['town',shape('town',127,.006)],['z',shape('z',127.001,.00
 const record={floors:15,units:800,scope:'대상지',source_url:'https://example.com/town',source_as_of:'2026-02-01'};
 const build=(townPlan,rows=[zone],zoneRecords={},geometries=shapes)=>buildExpandedLayouts(town,rows,geometries,townPlan,zoneRecords);
 
+test('separately reviewed town and zone notices share only the verified whole-town floor cap',()=>{
+  const townPlan={...record,source_as_of:'2026-02-02'};
+  const review={town_id:zone.town_id,source_url:townPlan.source_url,source_as_of:townPlan.source_as_of,units:townPlan.units,floors:townPlan.floors};
+  const detail={units:100,source_url:zone.field_evidence.plan.source_url,town_floor_cap:review};
+  const summary=(plan,child)=>build(plan,[zone],{z:child}).modes.zones.summaries.z;
+  assert.equal(summary(townPlan,detail).capSource,'town');
+  assert.equal(summary(townPlan,detail).capFloors,15);
+  assert.equal(summary({...townPlan,units:900},detail).capSource,'default');
+  assert.equal(summary(townPlan,{...detail,town_floor_cap:{...review,town_id:'other'}}).capSource,'default');
+  assert.equal(summary(townPlan,{...detail,floors:12}).capSource,'zone');
+});
+
 test('both simulation modes place blocks within the residential sites marked on the inspection drawings',()=>{
   const root=new URL('../moatown-data/plans/scenes/',import.meta.url);
-  for(const suffix of ['039','048','069']){
+  for(const suffix of ['020','039','048','069','074','076','078']){
     const scene=JSON.parse(readFileSync(new URL('mt-202603-public-'+suffix+'.json',root)));
     const sites=Object.values(scene.zones).map(record=>record.residential_site.geometry);
     for(const [mode,result] of Object.entries(scene.modes)){

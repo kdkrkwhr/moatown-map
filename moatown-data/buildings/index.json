@@ -10,7 +10,7 @@
   "source_as_of": "2024-12-31",
   "checked_on": "2026-11-27",
   "snapshot_date": "2026-11-27",
-  "boundary_sha256": "5098a74f58df0f053b3278ce0a2232822cad60097643ce35f69615bd27856701",
+  "boundary_sha256": "14373112a19e5eb32fba73f024bbd0c3f4705d6b2a87e32ca3fb2804ac720273",
   "buffer_m": 150,
   "source_fields": {
     "geom": "건물 전체 도형 (EPSG:5179, m)",

@@ -1,7 +1,7 @@
-import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=9cd048534ed6';
-import {projectUrl} from './project-url.mjs?v=9cd048534ed6';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=9cd048534ed6';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=9cd048534ed6';
+import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=7df21894a3a0';
+import {projectUrl} from './project-url.mjs?v=7df21894a3a0';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=7df21894a3a0';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=7df21894a3a0';
 export {projectUrl};
 
 const pending='미고시';
@@ -305,6 +305,11 @@ function metrics(panel,r,children){
     const [metric,pyeong]=formatted.split(' (');
     const row=citedField(grid,label,metric,evidence);
     if(pyeong)row.querySelector('dd').append(el('small','('+pyeong,'area-conversion'));
+    for(const entry of listOf(evidence?.table_values)){
+      if(!Number.isFinite(entry.area_m2))continue;
+      const source=link(entry.source_url,entry.table+' · '+formatValue(entry.area_m2)+'㎡');
+      if(source)row.append(source);
+    }
   }
   areaField(r.project_area_label??'구역 면적',area,e['metrics.area_sqm']??e.area_m2??e.project_area_m2);
   if(Number.isFinite(r.housing_site_area_m2) && r.housing_site_area_m2!==area){

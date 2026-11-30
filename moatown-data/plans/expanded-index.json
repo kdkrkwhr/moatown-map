@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-27",
+  "checked_on": "2026-11-30",
   "towns": {
     "mt-202603-public-001": {
       "path": "plans/scenes/mt-202603-public-001.json",
@@ -230,11 +230,17 @@
     },
     "mt-202603-public-020": {
       "path": "plans/scenes/mt-202603-public-020.json",
-      "sha256": "9679242c69890176cafe8f766c75af4c70e59e148a70ebbabb8c3b5be25810ca",
+      "sha256": "7e77ce21ea8a09ae35331090d238581f1817e49100cb4829c14b2378504152a0",
       "modes": [
-        "town"
+        "town",
+        "zones"
       ],
-      "zone_ids": []
+      "zone_ids": [
+        "mz-notice-public-020-a-1",
+        "mz-notice-public-020-a-2",
+        "mz-notice-public-020-a-3",
+        "mz-notice-public-020-a-4"
+      ]
     },
     "mt-202603-public-021": {
       "path": "plans/scenes/mt-202603-public-021.json",
@@ -884,11 +890,17 @@
     },
     "mt-202603-public-074": {
       "path": "plans/scenes/mt-202603-public-074.json",
-      "sha256": "a6b4d9bcbed0c6b75724f5b03b1d841f3432207d4ab33b35c14eed28ae12ed2b",
+      "sha256": "62da8ba040bb5da925f04e442274cc1d3e6c8b3af616ace014fbb944f248d5bb",
       "modes": [
-        "town"
+        "town",
+        "zones"
       ],
-      "zone_ids": []
+      "zone_ids": [
+        "mz-notice-public-074-a1",
+        "mz-notice-public-074-a2",
+        "mz-notice-public-074-a3",
+        "mz-notice-public-074-a4"
+      ]
     },
     "mt-202603-public-075": {
       "path": "plans/scenes/mt-202603-public-075.json",
@@ -906,11 +918,17 @@
     },
     "mt-202603-public-076": {
       "path": "plans/scenes/mt-202603-public-076.json",
-      "sha256": "a35b6aa6a7618371beb88a4d9ebcf8350c8a514014361e50756acf0d552f3451",
+      "sha256": "f61a3d96de0b979fe8a2d37de3ddc29c7aba42839200681465faeb030952b6ce",
       "modes": [
-        "town"
+        "town",
+        "zones"
       ],
-      "zone_ids": []
+      "zone_ids": [
+        "mz-notice-public-076-2-1",
+        "mz-notice-public-076-2-2",
+        "mz-notice-public-076-2-3",
+        "mz-notice-public-076-2-4"
+      ]
     },
     "mt-202603-public-077": {
       "path": "plans/scenes/mt-202603-public-077.json",
@@ -922,11 +940,17 @@
     },
     "mt-202603-public-078": {
       "path": "plans/scenes/mt-202603-public-078.json",
-      "sha256": "f5e1a1628e4ea0df823dd1e6c379017772f9e9297f3c59057d5ceb8f9342a5e4",
+      "sha256": "de77fe07a85ae0bb6d940a75f25efc2f6ad1768787f98438d1f1704a028f7a48",
       "modes": [
-        "town"
+        "town",
+        "zones"
       ],
-      "zone_ids": []
+      "zone_ids": [
+        "mz-notice-public-078-a-1",
+        "mz-notice-public-078-a-2",
+        "mz-notice-public-078-a-3",
+        "mz-notice-public-078-a-4"
+      ]
     },
     "mt-202603-public-079": {
       "path": "plans/scenes/mt-202603-public-079.json",
