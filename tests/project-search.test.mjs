@@ -16,7 +16,6 @@ const search=options=>searchProjects(towns,groups,archive,options);
 test('procedure results only contain documented, unawarded projects and preserve company roles',()=>{
   const pending=search({contractor:'pending'});
   assert.equal(pending.length,manifest.coverage.zones_with_contractor_procedure);
-  assert.equal(pending.length,9);
   const awards=new Set(search({contractor:'all'}).map(r=>r.zone?.id));
   for(const {zone} of pending){
     const p=contractorProcedure(zone);
@@ -25,12 +24,14 @@ test('procedure results only contain documented, unawarded projects and preserve
   }
   const [daerim]=search({contractor:'pending',district:'영등포구',query:'대우산업개발'});
   assert.deepEqual(procedureParticipants(contractorProcedure(daerim.zone)),['입찰 참여 · 두산건설, 대우산업개발']);
-  const [hyeonjeo]=search({contractor:'pending',district:'서대문구',query:'동아건설산업'});
-  const company='동아건설산업',promoted={...hyeonjeo.zone,selected_contractor:company};
-  const filter=contractor=>searchProjects([hyeonjeo.town],new Map([[hyeonjeo.town.id,[promoted]]]),[],{contractor});
-  assert.equal(contractorProcedure(promoted),null);
-  assert.equal(filter('pending').length,0);
-  assert.equal(filter(company)[0].zone.id,promoted.id);
+  const company='동아건설산업',zoneId='mz-seoul-11410uq120ps202607270001';
+  const hyeonjeo=search({contractor:company,district:'서대문구'}).find(r=>r.zone?.id===zoneId);
+  assert.equal(hyeonjeo.zone.selected_contractor,company);
+  assert.equal(contractorProcedure(hyeonjeo.zone),null);
+  assert.ok(!pending.some(r=>r.zone.id===zoneId));
+  const deadlines=new Map(pending.map(({zone})=>[zone.id,contractorProcedure(zone).schedule?.date]));
+  assert.equal(deadlines.get('mz-seoul-11000uq120ps202505310663'),'2026-12-21');
+  assert.equal(deadlines.get('mz-notice-public-038-a-5'),'2026-12-28');
 });
 
 test('contractor schedules use the advertised Korean time or the entire local calendar date',()=>{

@@ -1,8 +1,58 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-11-30",
+  "collected_on": "2026-12-02",
   "items": [
+    {
+      "id": "official-0b2f08210f54c2bb",
+      "title": "상계동 3구역 조합설립인가, 최고 26층 347세대 계획",
+      "source": "노원구",
+      "published_on": "2026-12-02",
+      "url": "https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1027&q_bbscttSn=20261202092817490",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-049",
+          "zone_id": "mz-plan-584823-b3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-02"
+    },
+    {
+      "id": "official-f1c8c2249b91e089",
+      "title": "정릉동 223-1 조합설립 변경인가 고시 · 서울시 11월 4주 구보",
+      "source": "서울특별시 · 성북구",
+      "published_on": "2026-12-01",
+      "url": "https://news.seoul.go.kr/citybuild/archives/544477",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-013",
+          "zone_id": "mz-notice-resident-013-a-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-02",
+      "notice_on": "2026-11-26",
+      "notice_number": "성북구 고시 제2026-170호"
+    },
+    {
+      "id": "official-871ac9836d1b33b8",
+      "title": "면목동 86-3 모아타운 관리계획 변경 고시 관련 결재문서",
+      "source": "서울시 정보소통광장",
+      "published_on": "2026-12-01",
+      "url": "https://opengov.seoul.go.kr/sanction/37552335",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": null,
+          "match_basis": "exact_borough_dong_lot"
+        }
+      ],
+      "verified_on": "2026-12-02"
+    },
     {
       "id": "official-35c7d523884a73ff",
       "title": "고척동 4·5·6구역 통합심의 조건부 의결, 총 627세대 계획",
@@ -60,6 +110,22 @@
         }
       ],
       "verified_on": "2026-11-30"
+    },
+    {
+      "id": "official-56b7252feafe02d2",
+      "title": "수유동2-5구역 시공자 선정 입찰공고 (조합 제2026-18호)",
+      "source": "조합 공고 · 나라장터",
+      "published_on": "2026-11-26",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01859725&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=24",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-038",
+          "zone_id": "mz-notice-public-038-a-5",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-02"
     },
     {
       "id": "official-e4c89cac8372f5fa",
@@ -144,6 +210,22 @@
         }
       ],
       "verified_on": "2026-11-27"
+    },
+    {
+      "id": "official-c6bba4f225cbd14f",
+      "title": "구로동 454 일원 A-2 시공자 선정 입찰공고 (조합 제2026-07호)",
+      "source": "조합 공고 · 나라장터",
+      "published_on": "2026-11-20",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01844569&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=22",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-047",
+          "zone_id": "mz-seoul-11000uq120ps202505310663",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-02"
     },
     {
       "id": "official-d9321f7d2748fd1b",

@@ -1,5 +1,13 @@
 # 데이터 출처와 수집 범위
 
+## 2026.12.02 시공사 선정과 조합설립인가
+
+- 현저동 1-5 조합의 시공사 선정총회에서 동아건설산업이 선정됐다는 회사 발표가 12월 2일 보도됐다. 당시 제시한 규모는 지하 2층·최고 18층, 8개 동, 362세대다. 총회 개최일과 계약일은 이번 발표에서 확인되지 않아 발표일만 기록했다. [선정 보도](https://www.infostockdaily.co.kr/news/articleView.html?idxno=219210) · [뉴스1](https://www.news1.kr/realestate/general/6373196)
+- 노원구가 상계동 387-114 일대 B3의 조합설립을 11월 26일 인가했다고 12월 2일 발표했다. 인가 신청 당시 토지등소유자 116명 중 92명이 동의했다. 11,717.40㎡, 지하 3층·최고 26층, 3개 동, 347세대(임대 106세대)가 발표 당시 계획이다. [노원구 보도자료](https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1027&q_bbscttSn=20261202092817490)
+- 12월 1일 서울시가 공개한 성북구보 제2932호 35쪽에서 정릉동 223-1(A-2)의 조합장·감사 변경인가일(11월 20일)과 고시일(11월 26일)을 확인했다. 같은 날 생산된 면목동 86-3 관리계획 변경 관련 결재문서는 사업 소식에 연결했다. 고시문(안)이 첨부된 결재 기록이어서 새 고시 번호·효력일은 보류했다. [성북구 고시 제2026-170호가 포함된 서울시 자료](https://news.seoul.go.kr/citybuild/archives/544477) · [면목동 서울시 결재문서](https://opengov.seoul.go.kr/sanction/37552335)
+- 구로동 454번지는 구로구 고시 제2026-82호 도면에 구로동 511 모아타운 A-2로 표시된다. 서울시 사업 도형과 대표 필지를 대조해 개별 구역으로 연결했다. 11월 20일 입찰공고의 330세대는 조합 사업개요에 기재된 분양 296세대와 임대 34세대의 합계와 일치한다. 사업개요에서 확인한 최고 26층을 예상 3D에 적용했다. 입찰 마감은 12월 21일 오전 10시다. [구로구 고시 도면](https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11530TTC202606080001/%EA%B3%A0%EC%8B%9C%EB%AC%B8.pdf#page=2) · [조합 사업개요](https://cleanup.seoul.go.kr/cafe/mastr-cleanup-bsnsSumry/execute.do?cafeId=530900001491v92&stepSeCode=102&div=sumry) · [조합 입찰공고](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01844569&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=22)
+- 수유동 129-1(A-5) 조합이 11월 26일 공고한 현장설명회는 12월 3일 13시, 입찰 마감은 12월 28일 정오다. 공고의 예상 467세대와 5월 관리계획의 473세대를 구분했다. 구로동 511 자체 사업장과 대림동 보령·금강연립은 12월 2일 공개자료까지 확인했으며 시공사 최종 선정 결과는 미확인이다. [수유동 조합 공고](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01859725&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=24) · [구로동 511 조합](https://cleanup.seoul.go.kr/assc/scrin-bbs/execute.do?cafeId=530900001520w58) · [대림동 조합](https://cleanup.seoul.go.kr/assc/scrin-bbs/execute.do?cafeId=560900001042q95)
+
 ## 2026.11.30 사업 소식 및 세부구역 갱신
 
 - 고척동 241 일대의 11월 27일 서울시 발표에서 A-4는 최고 25층 227세대(임대 26), A-5는 22층 192세대(임대 22), A-6는 25층 208세대(임대 23)로 확인했다. 합계는 627세대이며 임대 71세대를 포함한다. 상세 화면과 3D 계획 수치의 기준은 사업시행계획안 통합심의 조건부 의결이다. 이전 관리계획 수치는 상세 화면에서 따로 확인할 수 있다. A-5·A-6의 수록 경계와 심의안 사업지의 범위 차이는 계속 표시한다. [서울시 보도자료 및 사업개요 표](https://www.seoul.go.kr/news/news_report.do?nttNo=471154)

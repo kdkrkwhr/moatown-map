@@ -1,8 +1,40 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-11-30",
+  "collected_on": "2026-12-02",
   "items": [
+    {
+      "id": "media-44eb477fca3c07a1",
+      "title": "노원구 상계동 모아타운 첫 조합설립인가",
+      "source": "연합뉴스",
+      "published_on": "2026-12-02",
+      "url": "https://www.yna.co.kr/view/AKR20261202080800004",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-049",
+          "zone_id": "mz-plan-584823-b3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-02"
+    },
+    {
+      "id": "media-e9ca50e6b10ea612",
+      "title": "현저동 1-5 가로주택정비사업, 동아건설산업 시공사 선정",
+      "source": "뉴스1",
+      "published_on": "2026-12-02",
+      "url": "https://www.news1.kr/realestate/general/6373196",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-016",
+          "zone_id": "mz-seoul-11410uq120ps202607270001",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-02"
+    },
     {
       "id": "media-ab7c8d5f7e4899e8",
       "title": "한신공영, 시흥1동1·2구역 모아타운 계약 체결",

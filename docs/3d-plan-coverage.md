@@ -1,8 +1,8 @@
 # 건축 후 3D 수록 현황
 
-계획 자료 대조일 2026-11-30. 143개 대상지 중 117곳에서 건축 후 3D를 제공한다. 시범 대상지 3곳과 확장 대상지 114곳을 포함한다.
+계획 자료 대조일 2026-12-02. 143개 대상지 중 117곳에서 건축 후 3D를 제공한다. 시범 대상지 3곳과 확장 대상지 114곳을 포함한다.
 
-구역별 계획 모형은 81개 대상지의 219개 세부구역에 있다. 대상지 전체 예시를 제공하는 곳은 100곳이다. 한 가지 이상의 보기에서 층수 기본 가정을 사용하는 대상지는 65곳이다.
+구역별 계획 모형은 81개 대상지의 220개 세부구역에 있다. 대상지 전체 예시를 제공하는 곳은 100곳이다. 한 가지 이상의 보기에서 층수 기본 가정을 사용하는 대상지는 65곳이다.
 
 건축 후 3D를 보류한 26곳 중 0곳은 참고 외곽을 기다리고 있다. 나머지는 공개 규모나 그 수치에 맞는 사업 범위의 확인이 필요하다.
 
@@ -62,7 +62,7 @@
 | [구로구 고척동 241](https://moatownmap.com/?town=mt-202603-public-044&view=3d&mode=after) | 공개 배치도 (대상지 통합, 30동) / 구역별 / 대상지 전체 | 8 | 35 | 23 | 예 |
 | [구로구 구로동 728](https://moatownmap.com/?town=mt-202603-public-045&view=3d&mode=after) | 공개 배치도 (대상지 통합, 17동) / 구역별 / 대상지 전체 | 1 | 9 | 13 | 예 |
 | [구로구 개봉동 270-38](https://moatownmap.com/?town=mt-202603-public-046&view=3d&mode=after) | 구역별 / 대상지 전체 | 2 | 9 | 9 | 아니오 |
-| [구로구 구로동 511](https://moatownmap.com/?town=mt-202603-public-047&view=3d&mode=after) | 공개 배치도 (구로동 511번지 일원 가로주택정비사업, 3동) / 구역별 / 대상지 전체 | 1 | 3 | 12 | 아니오 |
+| [구로구 구로동 511](https://moatownmap.com/?town=mt-202603-public-047&view=3d&mode=after) | 공개 배치도 (구로동 511번지 일원 가로주택정비사업, 3동) / 구역별 / 대상지 전체 | 2 | 7 | 12 | 아니오 |
 | [구로구 개봉동 20](https://moatownmap.com/?town=mt-202603-public-048&view=3d&mode=after) | 구역별 / 대상지 전체 | 2 | 20 | 19 | 예 |
 | [노원구 상계2동 177-66](https://moatownmap.com/?town=mt-202603-public-049&view=3d&mode=after) | 구역별 / 대상지 전체 | 2 | 8 | 15 | 예 |
 | [노원구 월계동 534](https://moatownmap.com/?town=mt-202603-public-050&view=3d&mode=after) | 대상지 전체 | 0 | — | 11 | 아니오 |
@@ -118,7 +118,7 @@
 | [성북구 정릉동 226-1](https://moatownmap.com/?town=mt-202603-resident-013&view=3d&mode=after) | 대상지 전체 | 0 | — | 10 | 예 |
 | [성북구 정릉동 199-1](https://moatownmap.com/?town=mt-202603-resident-014&view=3d&mode=after) | 구역별 | 1 | 2 | — | 예 |
 | [강북구 미아동 791-1134](https://moatownmap.com/?town=mt-202603-resident-015&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 5 | 5 | 예 |
-| [서대문구 현저동 1-5](https://moatownmap.com/?town=mt-202603-resident-016&view=3d&mode=after) | 공개 배치도 (현저동 1-5번지 일대 가로주택정비사업, 8동) / 구역별 / 대상지 전체 | 1 | 6 | 5 | 아니오 |
+| [서대문구 현저동 1-5](https://moatownmap.com/?town=mt-202603-resident-016&view=3d&mode=after) | 공개 배치도 (현저동 1-5번지 일대 가로주택정비사업, 8동) / 구역별 / 대상지 전체 | 1 | 8 | 5 | 아니오 |
 | [서대문구 홍은동 10-18](https://moatownmap.com/?town=mt-202603-resident-017&view=3d&mode=after) | 공개 배치도 (홍은동 A-1구역, 6동) / 대상지 전체 | 0 | — | 5 | 아니오 |
 | [서대문구 홍은동 11-360](https://moatownmap.com/?town=mt-202603-resident-018&view=3d&mode=after) | 구역별 | 1 | 5 | — | 아니오 |
 | [서대문구 연희동 520](https://moatownmap.com/?town=mt-202603-resident-019&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 2 | 2 | 예 |
@@ -186,7 +186,7 @@
 | 마포구 합정동 369 | 합정동 사업시행구역 A-4 | 274 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=631937) |
 | 마포구 대흥동 535-2 | 대흥동 모아주택 1구역 | 270 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584564) |
 | 노원구 상계2동 177-66 | 상계동 B2구역 | 499 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584823) |
-| 노원구 상계2동 177-66 | 상계동 B3구역 | 347 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584823) |
+| 노원구 상계2동 177-66 | 상계동 B3구역 | 347 | 26 | 세부구역 참고 경계 미수록 | [출처](https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1027&q_bbscttSn=20261202092817490) |
 | 노원구 상계2동 177-66 | 상계동 B4구역 | 302 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584823) |
 | 송파구 풍납동 483-10 | 풍납동 A-1구역 | 441 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=586349) |
 | 송파구 풍납동 483-10 | 풍납동 A-2구역 | 489 | — | 세부구역 참고 경계 미수록 | [출처](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=586349) |

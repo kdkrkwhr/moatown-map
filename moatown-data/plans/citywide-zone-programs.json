@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-30",
+  "checked_on": "2026-12-02",
   "zones": {
     "mz-junghwa-2-2": {
       "floors": 35,
@@ -1568,14 +1568,15 @@
     "mz-seoul-11410uq120ps202607270001": {
       "floors": 18,
       "units": 362,
-      "height_m": 53.0,
-      "building_count": null,
-      "kind": "association_project_profile",
-      "scope": "현저동 1-5번지 일대 모아타운 가로주택정비사업",
-      "source_url": "https://cleanup.seoul.go.kr/cafe/mastr-cleanup-bsnsSumry/execute.do?cafeId=410900001525R28&stepSeCode=102&div=sumry",
-      "source_as_of": null,
-      "evidence": "정비사업 정보몽땅 사업개요 건축시설계획에 지상 18층이 기재되어 있다. 분양·임대 면적 구간별 공급량의 합계는 362세대다. 건축시설계획의 최고높이는 53m다.",
-      "note": "조합 공개 사업개요 기준이며 게시 기준일과 최종 인가안 일치 여부는 미확인이다."
+      "height_m": null,
+      "building_count": 8,
+      "kind": "contractor_announcement_in_press",
+      "scope": "현저동 1-5번지 일대",
+      "source_url": "https://www.infostockdaily.co.kr/news/articleView.html?idxno=219210",
+      "source_as_of": "2026-12-02",
+      "evidence": "시공사 선정 발표의 지상 18층·8개 동·362세대. 높이(m)는 발표에서 확인되지 않았다.",
+      "note": "시공사 선정총회 의결에 관해 동아건설산업이 발표한 건립 계획. 도급계약 체결 여부와 일자는 별도 확인이 필요하다.",
+      "checked_on": "2026-12-02"
     },
     "mz-seoul-11500uq120ps202603130001": {
       "floors": null,
@@ -48411,6 +48412,32 @@
         "geometry_area_m2": 14081.1,
         "checked_on": "2026-11-30"
       }
+    },
+    "mz-plan-584823-b3": {
+      "units": 347,
+      "floors": 26,
+      "height_m": null,
+      "building_count": 3,
+      "kind": "district_project_release",
+      "source_url": "https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1027&q_bbscttSn=20261202092817490",
+      "source_as_of": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "scope": "상계동 387-114 일대 3구역",
+      "note": "11월 26일 조합설립인가를 발표할 당시의 건립계획이다.",
+      "evidence": "노원구는 지하 3층, 지상 최고 26층, 3개 동, 347세대의 조합설립인가 당시 계획을 발표했다."
+    },
+    "mz-seoul-11000uq120ps202505310663": {
+      "kind": "association_project_profile",
+      "source_url": "https://cleanup.seoul.go.kr/cafe/mastr-cleanup-bsnsSumry/execute.do?cafeId=530900001491v92&stepSeCode=102&div=sumry",
+      "source_as_of": null,
+      "checked_on": "2026-12-02",
+      "scope": "구로동 454 일원 A-2",
+      "note": "조합 공개 사업개요의 토지등소유자 수, 건축계획, 주택공급계획. 공고의 전체 330세대와 규모별 기재 수량의 합계가 일치한다.",
+      "units": 330,
+      "floors": 26,
+      "height_m": null,
+      "building_count": null,
+      "evidence": "조합 사업개요에 지상 26층·지하 3층. 분양·임대 규모별 주택 수 합계 330세대는 입찰공고의 총 세대수와도 일치한다."
     }
   },
   "previous_geometry_programs": {
