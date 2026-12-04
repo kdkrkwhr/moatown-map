@@ -1,4 +1,4 @@
-import {dayNumber,projectEvents,contractorProcedure} from './detail-format.mjs?v=43b59a511cdc';
+import {dayNumber,projectEvents,contractorProcedure} from './detail-format.mjs?v=e2dfda1db784';
 
 export const managementFilters=[
   ['selected','선정 대상지 전체'],['draft','관리계획 수립 중'],['approved','관리계획 승인'],
@@ -16,10 +16,12 @@ export const progressFilters=[
   ['association-change','조합설립 변경 추진 중','조합 변경 추진'],
   ['review-requested','통합심의 신청','통합심의 신청'],
   ['consent','동의서 징구','동의서 징구'],['association-returned','조합설립인가 반려','조합인가 반려'],
+  ['implementer-inspection','지정개발자 지정 신청 공람','시행자 지정 공람'],
   ['implementer','사업시행자 지정','시행자 지정'],
   ['association','조합설립 진행 중','조합설립 중'],
   ['association-approved','조합설립인가','조합설립인가 완료'],
   ['association-revoked','조합설립인가 취소','조합인가 취소'],['demolition-reported','철거신고','철거신고'],
+  ['architecture-preparation','건축심의 준비','건축심의 준비'],
   ['architecture-review','건축심의','건축심의'],['integrated-review','통합심의 완료','통합심의'],
   ['approval-pending','사업시행계획인가 진행 중','사업인가 진행 중'],
   ['approved','사업시행계획인가','사업인가 완료'],

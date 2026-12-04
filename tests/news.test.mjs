@@ -37,7 +37,13 @@ test('published stories have unique sources and link to existing towns and their
     assert.equal(new URL(item.url).protocol,'https:');
     assert.match(item.published_on,/^\d{4}-\d{2}-\d{2}$/);
     if(item.verified_on)assert.ok(item.verified_on>=item.published_on,item.id);
-    assert.equal(item.classification,item.related_sites.length?'project':'common',item.id);
+    if(item.classification==='proposal'){
+      assert.equal(item.related_sites.length,0,item.id);
+      assert.ok(item.district,item.id);
+      assert.deepEqual(matchNews([item],{district:item.district}),[item]);
+      assert.deepEqual(matchNews([item],{common:true}),[]);
+      assert.deepEqual(matchNews([item],{district:item.district,townId:'other'}),[]);
+    }else assert.equal(item.classification,item.related_sites.length?'project':'common',item.id);
     for(const {town_id,zone_id} of item.related_sites){
       assert.ok(townIds.has(town_id),item.id);
       if(zone_id)assert.equal(zoneParents.get(zone_id),town_id,item.id);

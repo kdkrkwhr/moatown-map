@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-02",
+  "collected_on": "2026-12-04",
   "items": [
+    {
+      "id": "official-565c6c5c2534e80f",
+      "title": "망원동 461 A-5, 코리아신탁 지정개발자 신청 공람 (12월 3~17일)",
+      "source": "마포구",
+      "published_on": "2026-12-03",
+      "url": "https://www.mapo.go.kr/site/main/nPortal/detail?bcId=21604",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-031",
+          "zone_id": "mz-plan-587121-a-5",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-04",
+      "notice_number": "마포구 공고 제2026-1952호"
+    },
+    {
+      "id": "official-4e642366f68f31b7",
+      "title": "마장동 457 모아타운 1·2구역 건축심의 준비, 5개 구역 1,561세대 계획",
+      "source": "성동구",
+      "published_on": "2026-12-03",
+      "url": "https://sd.go.kr/main/selectBbsNttView.do?bbsNo=188&key=1477&nttNo=363748",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-042",
+          "zone_id": null,
+          "match_basis": "exact_borough_dong_lot"
+        },
+        {
+          "town_id": "mt-202603-public-042",
+          "zone_id": "mz-plan-607655-a1",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-042",
+          "zone_id": "mz-plan-607655-a2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-04"
+    },
     {
       "id": "official-0b2f08210f54c2bb",
       "title": "상계동 3구역 조합설립인가, 최고 26층 347세대 계획",
@@ -18,6 +61,33 @@
         }
       ],
       "verified_on": "2026-12-02"
+    },
+    {
+      "id": "official-eae8fb9b950f066c",
+      "title": "서울시 10월 말 가로주택정비사업 현황 공개 · 진행 중 240곳",
+      "source": "서울특별시 모아주택과",
+      "published_on": "2026-12-02",
+      "url": "https://news.seoul.go.kr/citybuild/archives/541996",
+      "classification": "common",
+      "related_sites": [],
+      "verified_on": "2026-12-04"
+    },
+    {
+      "id": "official-473a18a51ef60d3c",
+      "title": "화곡6동 957-1 A3, 조합 사무소 등 변경인가 신청 공람 (12월 2~16일)",
+      "source": "강서구",
+      "published_on": "2026-12-02",
+      "url": "https://www.gangseo.seoul.kr/gs040301/view?mgtNo=69191",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-009",
+          "zone_id": "mz-plan-614147-project-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-04",
+      "notice_number": "강서구 공고 제2026-2148호"
     },
     {
       "id": "official-f1c8c2249b91e089",

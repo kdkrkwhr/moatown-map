@@ -1,7 +1,7 @@
-import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=43b59a511cdc';
-import {projectUrl} from './project-url.mjs?v=43b59a511cdc';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=43b59a511cdc';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=43b59a511cdc';
+import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=e2dfda1db784';
+import {projectUrl} from './project-url.mjs?v=e2dfda1db784';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=e2dfda1db784';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=e2dfda1db784';
 export {projectUrl};
 
 const pending='미고시';
@@ -399,6 +399,8 @@ function metrics(panel,r,children){
 
   const building=section(panel,'building','건축·용도'),facts=el('dl',null,'facts');
   building.append(facts);
+  if(Number.isFinite(m.planned_parking_spaces))citedField(facts,'계획 주차대수',formatValue(m.planned_parking_spaces,'대'),e['metrics.planned_parking_spaces']);
+  if(Number.isFinite(m.planned_landscape_pct))citedField(facts,'계획 조경 비율',(e['metrics.planned_landscape_pct']?.qualifier??'')+formatValue(m.planned_landscape_pct,'%'),e['metrics.planned_landscape_pct']);
   const aging=m.aging_ratio??r.aging_ratio,age=citedField(facts,'고시 당시 노후도',formatValue(aging,'%'),e['metrics.aging_ratio']);
   if(Number.isFinite(aging)&&aging>=0&&aging<=100){
     const meter=el('div',null,'aging-meter'),bar=el('progress');bar.max=100;bar.value=aging;bar.setAttribute('aria-label','노후도');

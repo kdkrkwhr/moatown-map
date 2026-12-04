@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-02",
+  "snapshot_date": "2026-12-04",
   "timezone": "Asia/Seoul",
   "coverage": {
     "status": "partial",
@@ -80,8 +80,8 @@
     "seoul_gazette_4016": "https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20241017085543_69127.pdf"
   },
   "files": {
-    "towns": "snapshots/2026-12-02/towns.json",
-    "zones": "snapshots/2026-12-02/zones.json",
+    "towns": "snapshots/2026-12-04/towns.json",
+    "zones": "snapshots/2026-12-04/zones.json",
     "boundaries": "snapshots/2026-12-02/boundaries.geojson",
     "excluded": "snapshots/2026-11-27/citywide-links/excluded.json",
     "parcel_index": "addresses/index.json",
@@ -105,7 +105,7 @@
     "sinwol_design": "plans/sinwol/design-evidence.json",
     "sinwol_layout": "plans/sinwol/a3-layout.geojson",
     "pilot_plans": "snapshots/2026-11-25/pilot-plans.json",
-    "review": "snapshots/2026-12-02/review.json",
+    "review": "snapshots/2026-12-04/review.json",
     "registry_heights": "buildings/registry-heights.json",
     "unplaced_programs": "plans/unplaced-programs.json",
     "beon_public_space": "plans/beon/public-space.geojson",
@@ -670,8 +670,8 @@
       "mt-202603-resident-035"
     ],
     "hashes": {
-      "towns": "084460a1fa73e7277e16341405591704efc7c4303c4415fac52230ab5df26f2b",
-      "zones": "bba300874cd60b9a00bab2b5dcd8ff9c72734cb3be0eb2716d589ea74dd6591e",
+      "towns": "f90540b31cdc0c9305fd2eab1a795d15338c3e1843aea331b0634c843b2ed61b",
+      "zones": "0e72662b661af19c77e3d254e01918d9761f54b2723e6e8d77f143783898d6b5",
       "boundaries": "065853decf482b98f753aebba05dfffa886fdc8806ea21b384cf13eb6bf00a0f",
       "buildings": "69aacb7739ee9875ff6574220f0d8703662a0ef6bedc245a1ed57fed20bc2393",
       "pilot_plans": "356e909dd659cc5046716573b8e5ef30ee1a1f14fa5b1d1297245d6389d2c633",

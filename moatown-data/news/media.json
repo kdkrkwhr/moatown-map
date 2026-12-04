@@ -1,8 +1,63 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-02",
+  "collected_on": "2026-12-04",
   "items": [
+    {
+      "id": "media-e85899eb6c983e93",
+      "title": "서울 가로주택 조합설립인가 단계 130곳, 망원동 454-3에 신속해결지원단 파견",
+      "source": "헤럴드경제",
+      "published_on": "2026-12-04",
+      "url": "https://biz.heraldcorp.com/article/10958826",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-031",
+          "zone_id": "mz-plan-587121-a-3",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": null,
+          "match_basis": "exact_borough_dong_lot"
+        },
+        {
+          "town_id": "mt-202603-resident-006",
+          "zone_id": null,
+          "match_basis": "exact_borough_dong_lot"
+        }
+      ],
+      "verified_on": "2026-12-04"
+    },
+    {
+      "id": "media-f3674af127ecad34",
+      "title": "현저동 1-5 시공사 계획, 주차 432대·조경 공간 약 28%",
+      "source": "한국경제",
+      "published_on": "2026-12-03",
+      "url": "https://www.hankyung.com/article/202612037748i",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-016",
+          "zone_id": "mz-seoul-11410uq120ps202607270001",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-04"
+    },
+    {
+      "id": "media-fbe3c3204eeddb90",
+      "title": "개봉동 315-1, 12월 2일 모아타운 주민제안서 제출",
+      "source": "한국경제",
+      "published_on": "2026-12-03",
+      "url": "https://www.hankyung.com/article/202612037587i",
+      "classification": "proposal",
+      "related_sites": [],
+      "verified_on": "2026-12-04",
+      "district": "구로구",
+      "proposed_address": "개봉동 315-1",
+      "event_on": "2026-12-02"
+    },
     {
       "id": "media-44eb477fca3c07a1",
       "title": "노원구 상계동 모아타운 첫 조합설립인가",

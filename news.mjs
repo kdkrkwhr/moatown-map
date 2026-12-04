@@ -1,4 +1,4 @@
-import {projectUrl} from './project-url.mjs?v=43b59a511cdc';
+import {projectUrl} from './project-url.mjs?v=e2dfda1db784';
 
 export const sourceLabels={official:'공식 자료',media:'언론 보도'};
 
@@ -23,6 +23,7 @@ export function matchNews(items,{type='',district='',townId='',zoneId='',common=
   return items.filter(item=>{
     if(type && item.type!==type || common && item.classification!=='common')return false;
     if(!district && !townId && !zoneId)return true;
+    if(item.classification==='proposal')return !townId && !zoneId && item.district===district;
     return item.related_sites.some(site=>
       (!townId || site.town_id===townId) && (!zoneId || site.zone_id===zoneId) &&
       (!district || towns.get(site.town_id)?.district===district));
@@ -43,6 +44,7 @@ export function newsCard(item,{towns,zones,compact=false}={}){
   const date=element('time',item.published_on.replaceAll('-','.'));date.dateTime=item.published_on;
   meta.append(element('span',sourceLabels[item.type],'source-tag '+item.type),date);
   if(!compact && item.classification==='common')meta.append(element('span','서울 공통','scope-tag'));
+  if(!compact && item.classification==='proposal')meta.append(element('span',item.district+' · 주민제안','scope-tag'));
   const heading=element('h3'),link=element('a',item.title);
   if(/^https:\/\//i.test(item.url)){link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';}
   link.append(element('span','↗','outbound'));link.lastChild.setAttribute('aria-hidden','true');

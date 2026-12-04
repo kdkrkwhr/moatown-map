@@ -1,4 +1,4 @@
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=43b59a511cdc';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=e2dfda1db784';
 
 const get=id=>document.getElementById(id);
 async function catalog(){
@@ -18,6 +18,7 @@ async function catalog(){
 const [feed,places]=await Promise.all([loadNews(document.baseURI),catalog().catch(()=>null)]);
 const [towns,zones]=places ?? [new Map(),new Map()];
 const linkedDistricts=new Set(feed.items.flatMap(item=>item.related_sites.map(site=>towns.get(site.town_id)?.district)).filter(Boolean));
+for(const item of feed.items)if(item.classification==='proposal' && item.district)linkedDistricts.add(item.district);
 const region=get('news-region'),controls=[...document.querySelectorAll('[data-source]')];
 for(const name of [...linkedDistricts].sort((a,b)=>a.localeCompare(b,'ko')))region.add(new Option(name,name));
 if(feed.date){

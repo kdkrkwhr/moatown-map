@@ -1,15 +1,15 @@
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=43b59a511cdc';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=43b59a511cdc';
-import {projectParams,setProjectPath} from './project-url.mjs?v=43b59a511cdc';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=e2dfda1db784';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=e2dfda1db784';
+import {projectParams,setProjectPath} from './project-url.mjs?v=e2dfda1db784';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=43b59a511cdc';
-export {showReferencePin} from './map-engine.mjs?v=43b59a511cdc';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=43b59a511cdc';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=43b59a511cdc';
-import {mountAddressLookup} from './address-reference.mjs?v=43b59a511cdc';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=43b59a511cdc';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=43b59a511cdc';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=43b59a511cdc';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=e2dfda1db784';
+export {showReferencePin} from './map-engine.mjs?v=e2dfda1db784';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=e2dfda1db784';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=e2dfda1db784';
+import {mountAddressLookup} from './address-reference.mjs?v=e2dfda1db784';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=e2dfda1db784';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=e2dfda1db784';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=e2dfda1db784';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -99,9 +99,11 @@ const stages=[
   {label:'동의서 징구',short:'동의서 징구',ink:'#66547b',fill:'#baabcd',shape:'circle'},
   {label:'조합설립인가 반려',short:'조합인가 반려',ink:'#924f6a',fill:'#d89aaf',shape:'diamond'},
   {label:'조합설립인가 취소',short:'조합인가 취소',ink:'#973952',fill:'#db9daa',shape:'diamond'},
+  {label:'지정개발자 지정 신청 공람',short:'시행자 지정 공람',ink:'#476b79',fill:'#b7d2db',shape:'circle'},
   {label:'사업시행자 지정',short:'시행자 지정',ink:'#4a618e',fill:'#94aacf',shape:'circle'},
   {label:'조합설립 진행 중',short:'조합설립 중',ink:'#6746a3',fill:'#aa8bd9',shape:'circle'},
   {label:'조합설립인가',short:'조합설립인가',ink:'#523394',fill:'#9572ce',shape:'circle'},
+  {label:'건축심의 준비',short:'건축심의 준비',ink:'#785728',fill:'#ecd1a6',shape:'diamond'},
   {label:'건축심의',short:'건축심의',ink:'#87582a',fill:'#e8bd87',shape:'diamond'},
   {label:'통합심의 완료',short:'통합심의 완료',ink:'#915421',fill:'#d5a369',shape:'diamond'},
   {label:'사업시행계획인가 진행 중',short:'사업인가 진행 중',ink:'#995117',fill:'#edac56',shape:'diamond'},
