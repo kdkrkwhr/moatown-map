@@ -1,8 +1,40 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-04",
+  "collected_on": "2026-12-05",
   "items": [
+    {
+      "id": "official-2026-12-05-hw",
+      "title": "화곡6동 A3, 조합설립 변경인가 보완서류 제출 기록 공개",
+      "source": "정비사업 정보몽땅 · 화곡6동 A3 조합 공개자료",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11500-900001623&cafeId=500900001623t88&othbcIemSn=408",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-009",
+          "zone_id": "mz-plan-614147-project-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-05"
+    },
+    {
+      "id": "official-2026-12-05-jy",
+      "title": "자양동 646 조합, 11월 14일 임시총회 의사록 공개",
+      "source": "정비사업 정보몽땅 · 자양동 646 조합 공개자료",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001564p47",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-079",
+          "zone_id": "mz-plan-639882-1121510500106460000",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-05"
+    },
     {
       "id": "official-565c6c5c2534e80f",
       "title": "망원동 461 A-5, 코리아신탁 지정개발자 신청 공람 (12월 3~17일)",
@@ -314,6 +346,23 @@
       "notice_number": "2026-1888"
     },
     {
+      "id": "official-2026-12-05-gc",
+      "title": "고척동 241 A-7, 조합설립인가 및 지형도면 고시",
+      "source": "구로구",
+      "published_on": "2026-11-19",
+      "url": "https://www.guro.go.kr/www/selectBbsNttGosiView.do?bbsNo=663&nttNo=51871",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-044",
+          "zone_id": "mz-plan-601972-a-7",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-05",
+      "notice_number": "구로구 고시 제2026-176호"
+    },
+    {
       "id": "official-df455c562c29b427",
       "title": "서울시, 구로·양천·강북·성북 모아주택 6,319세대 공급 본격화",
       "source": "서울특별시 모아주택과",
@@ -501,15 +550,12 @@
       "related_sites": [
         {
           "town_id": "mt-202603-public-009",
-          "zone_id": null,
-          "match_basis": "official_parent_same_district_dong_and_94080_m2",
-          "match_source_url": "https://news.seoul.go.kr/citybuild/archives/538467"
+          "zone_id": "mz-plan-614147-project-3",
+          "match_basis": "project_number_and_address"
         }
       ],
       "notice_number": "2026-144",
-      "unresolved_site_mentions": [
-        "A3구역의 개별 ID 미확인"
-      ]
+      "verified_on": "2026-12-05"
     },
     {
       "id": "official-ce0b4039120446a5",

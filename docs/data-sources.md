@@ -1,5 +1,12 @@
 # 데이터 출처와 수집 범위
 
+## 2026.12.05 조합 공개자료와 고시 연결 보강
+
+- 화곡6동 957-1 A3는 조합설립 변경인가 보완서류 발신 기록이 12월 3일 발생, 12월 4일 등록된 것을 확인했다. 구청 공람과 함께 기록하되 인가 완료로 처리하지 않았다. 기존 10월 28일 조합설립인가 소식은 A3 세부구역으로 연결했다. [조합 공개 발신대장](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11500-900001623&cafeId=500900001623t88&othbcIemSn=408)
+- 자양동 646번지 사업시행구역4는 11월 14일 임시총회 의사록이 12월 4일 등록됐다. 공개 목록의 날짜만 반영했고 안건과 결과는 수록하지 않았다. [조합 최근 공개자료](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001564p47)
+- 고척동 A-7의 기존 11월 19일 조합설립인가 및 지형도면 고시를 공식 소식에도 연결했다. [구로구 고시](https://www.guro.go.kr/www/selectBbsNttGosiView.do?bbsNo=663&nttNo=51871)
+- 면목역2의2구역은 [중랑구보 목록](https://data.seoul.go.kr/dataList/OA-21721/S/1/datasetView.do)에서 고시 제목을 확인했으나 상위 대상지와의 범위를 확정하지 못해 보류했다. 신규 선정·취소, 기존 사업 단계, 면적·세대수, 경계는 변경하지 않았다. [검수 기록](../moatown-data/snapshots/2026-12-05/review.json)
+
 ## 2026.12.04 주민공람과 가로주택정비사업 현황
 
 - 마포구 공고 제2026-1952호에 따르면 망원동 461번지(A-5)의 지정개발자 신청 업체는 코리아신탁이며, 주민공람 기간은 12월 3~17일이다. 강서구 공고 제2026-2148호는 화곡동 960-4 일대(A3) 조합의 사무소 소재지와 전화번호 변경 신청에 관한 공람이다. 기간은 12월 2~16일이며 10월 28일 조합설립인가 이력을 함께 수록했다. [마포구 공고·첨부 원문](https://www.mapo.go.kr/site/main/nPortal/detail?bcId=21604) · [강서구 공고·첨부 원문](https://www.gangseo.seoul.kr/gs040301/view?mgtNo=69191)
