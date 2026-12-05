@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-05",
+  "collected_on": "2026-12-06",
   "items": [
+    {
+      "id": "official-57a1f3b021377e60",
+      "title": "망원동 459 A-7, 소규모주택정비사업 기금 융자약정서 등록",
+      "source": "정비사업 정보몽땅 · 망원동 459 공개자료",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001006I44",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-031",
+          "zone_id": "mz-plan-587121-a-7",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-06",
+      "event_on": "2026-11-27"
+    },
+    {
+      "id": "official-afe511978c7079ea",
+      "title": "면목본동 3구역, 사업구역 확대 안건을 다룬 5월 정기총회 의사록 등록",
+      "source": "정비사업 정보몽땅 · 면목본동 3구역 조합 공개자료",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001271F22",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-012",
+          "zone_id": "mz-seoul-11000uq120ps202505310448",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-06",
+      "event_on": "2026-05-30"
+    },
     {
       "id": "official-2026-12-05-hw",
       "title": "화곡6동 A3, 조합설립 변경인가 보완서류 제출 기록 공개",
@@ -34,6 +68,24 @@
         }
       ],
       "verified_on": "2026-12-05"
+    },
+    {
+      "id": "official-1bb90091efb29eee",
+      "title": "사당동 A-2-2 신남성연립, 조합원 변경인가 고시",
+      "source": "동작구보 제2032호 4쪽",
+      "published_on": "2026-12-03",
+      "url": "https://www.dongjak.go.kr/portal/bbs/B0000031/view.do?nttId=10758422&menuNo=200108&pageIndex=1",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-059",
+          "zone_id": "mz-notice-public-059-a-2-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-06",
+      "notice_number": "동작구 고시 제2026-163호",
+      "notice_on": "2026-12-03"
     },
     {
       "id": "official-565c6c5c2534e80f",
@@ -80,10 +132,10 @@
     },
     {
       "id": "official-0b2f08210f54c2bb",
-      "title": "상계동 3구역 조합설립인가, 최고 26층 347세대 계획",
-      "source": "노원구",
-      "published_on": "2026-12-02",
-      "url": "https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1027&q_bbscttSn=20261202092817490",
+      "title": "상계동 B3, 11월 26일 조합설립인가 및 12월 3일 지형도면 고시",
+      "source": "노원구보 제2359호 114쪽",
+      "published_on": "2026-12-03",
+      "url": "https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261203074331809",
       "classification": "project",
       "related_sites": [
         {
@@ -92,7 +144,10 @@
           "match_basis": "project_number_and_address"
         }
       ],
-      "verified_on": "2026-12-02"
+      "verified_on": "2026-12-06",
+      "event_on": "2026-11-26",
+      "notice_on": "2026-12-03",
+      "notice_number": "노원구 고시 제2026-100호"
     },
     {
       "id": "official-eae8fb9b950f066c",

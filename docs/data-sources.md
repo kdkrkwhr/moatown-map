@@ -1,5 +1,12 @@
 # 데이터 출처와 수집 범위
 
+## 2026.12.06 자치구 고시와 조합 공개자료
+
+- 상계동 B3의 기존 조합설립인가 소식을 [노원구 고시 제2026-100호](https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261203074331809) 원문으로 보강했다. 인가일은 11월 26일, 고시일은 12월 3일이다. 사업구역은 상계동 387-114 일대 11,717.40㎡다. [노원구 보도자료](https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1027&q_bbscttSn=20261202092817490)의 347세대·최고 26층은 발표 당시 계획이며 지도에 유지했다. 이번 고시를 별개의 인가 사건으로 세지 않았다.
+- [동작구 고시 제2026-163호](https://www.dongjak.go.kr/portal/bbs/B0000031/view.do?nttId=10758422&menuNo=200108&pageIndex=1)는 사당동 192-1 신남성연립(A-2-2)의 조합원 변경에 관한 고시다. 12월 3일 고시됐으며 기존 사업시행계획인가 단계는 바꾸지 않았다.
+- [망원동 459 A-7 공개 목록](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001006I44)의 융자약정서 발생일은 11월 27일, 등록일은 12월 4일이다. 융자 금액이나 자금 집행 여부는 확인되지 않았다. [면목본동 3구역 공개 목록](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001271F22)의 구역 확대 관련 정기총회는 5월 30일 개최, 의사록은 12월 4일 등록됐다. 의결 결과, 최신 법정 경계 및 인가 여부는 이번 자료로 변경하지 않았다.
+- 서울시보 제4197호의 권리산정기준일 고시 두 건은 역세권 활성화와 신속통합기획 재개발에 해당해 제외했다. 면목역 2의2 조합설립인가 및 마장동 460 변경인가는 지도에 표시된 구역과 범위를 확정하지 못해 보류했다. 지도 기준일·경계·대표 사업 단계는 유지했다. [출처 확인 기록](../moatown-data/updates/checks.json)
+
 ## 2026.12.05 조합 공개자료와 고시 연결 보강
 
 - 화곡6동 957-1 A3는 조합설립 변경인가 보완서류 발신 기록이 12월 3일 발생, 12월 4일 등록된 것을 확인했다. 구청 공람과 함께 기록하되 인가 완료로 처리하지 않았다. 기존 10월 28일 조합설립인가 소식은 A3 세부구역으로 연결했다. [조합 공개 발신대장](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11500-900001623&cafeId=500900001623t88&othbcIemSn=408)
