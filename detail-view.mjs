@@ -1,8 +1,8 @@
-import {establishmentNotices} from './moatown-data/regulations/establishment-notices.mjs?v=3154d4a9bd25';
-import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=3154d4a9bd25';
-import {projectUrl} from './project-url.mjs?v=3154d4a9bd25';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=3154d4a9bd25';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=3154d4a9bd25';
+import {establishmentNotices} from './moatown-data/regulations/establishment-notices.mjs?v=a5b110a64327';
+import {formatValue,unitsChange,projectIntervals,comparableMedian,medianDuration,milestoneOverview,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=a5b110a64327';
+import {projectUrl} from './project-url.mjs?v=a5b110a64327';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=a5b110a64327';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=a5b110a64327';
 export {projectUrl};
 
 const pending='미고시';
@@ -254,7 +254,20 @@ function regulations(card,r,town,boundary,cityRule,openTownRules,snapshot){
   addRuleSource(building,{source_url:buildingLaw},'소규모주택정비법 제23조의3');
   addRuleSource(building,{source_url:'https://www.eum.go.kr/web/ar/lu/luLandDet.jsp'},'토지이음에서 지번별 토지이용계획 확인');
   card.append(el('p','지도 경계는 참고용입니다. 계약·건축 전 개별 필지와 호실은 최신 고시의 도면·조서 및 관할 구청에서 확인하세요.','rule-caution'));
-  if(boundary?.kind==='official_notice_drawing')addRuleSource(card,{source_url:boundary.source_url},boundaryDrawingTitle(boundary));
+  const boundaryHistory=el('details',null,'rule-card legal-history');
+  boundaryHistory.append(el('summary','편입·제척 및 경계 변경 이력'));
+  const historyBody=el('div',null,'rule-body');
+  const scopedHistory=listOf(r.rights_cutoff_history).filter(h=>/제척|편입|추가|축소|변경|실효/.test([h.scope,h.status].join(' ')))
+    .toSorted((a,b)=>String(b.evidence?.source_as_of??b.date).localeCompare(String(a.evidence?.source_as_of??a.date)));
+  for(const h of scopedHistory){
+    recordRule(historyBody,[date(h.evidence?.source_as_of??h.date),h.scope].filter(Boolean).join(' · '),h.status+' · 권리산정기준일 기록 '+date(h.date),h.evidence);
+  }
+  if(!scopedHistory.length)historyBody.append(el('p','이 상세 화면에 연결된 편입·제척 변경 기록이 아직 없습니다.'));
+  if(boundary?.kind==='official_notice_drawing')addRuleSource(historyBody,{source_url:boundary.source_url},boundaryDrawingTitle(boundary));
+  const currentNotice=r.field_evidence?.management_plan_stage;
+  if(currentNotice?.source_url)addRuleSource(historyBody,currentNotice,'관리계획 근거');
+  historyBody.append(el('p','변경 범위는 원문 도면·필지 조서에서 확인하세요. 전후 공식 경계를 모두 대조하지 않은 지역은 지도에서 차이를 표시하지 않습니다.'));
+  boundaryHistory.append(historyBody);card.append(boundaryHistory);
   if(r.risk_info?.notes)card.append(notice(r.risk_info.notes));
 }
 
@@ -475,15 +488,28 @@ function metrics(panel,r,children){
   }
 }
 
-function comparison(difference,count,unit){
-  const label=difference===0?'같음':formatValue(Math.abs(difference),unit)+(difference<0?' 빠름':' 느림');
-  return el('span','서울 수록 '+count+'곳 평균 대비 '+label,'benchmark '+(difference<0?'faster':difference>0?'slower':''));
+function comparison({median,count,difference},unit){
+  const label=difference===0?'중앙값과 같음':formatValue(Math.abs(difference),unit)+(difference<0?' 짧음':' 김');
+  return el('span','수록 '+count+'곳 중앙값 '+formatValue(median,unit)+' · '+label,'benchmark '+(difference<0?'faster':difference>0?'slower':''));
+}
+
+function progressOverview(town,zone,intervals){
+  const list=el('ol',null,'overview-steps');
+  list.setAttribute('aria-label',zone?'세부 사업구역 확인 단계':'모아타운 관리계획 확인 단계');
+  for(const step of milestoneOverview(town,zone,intervals.map(x=>x.event))){
+    const row=el('li');row.dataset.confirmed=String(step.known);
+    row.append(el('strong',step.label),el('small',step.known?(step.date?date(step.date):'단계 확인'):'기록 미확인'));
+    list.append(row);
+  }
+  const block=el('div',null,'progress-overview');
+  block.append(el('h4','공개자료로 확인된 단계'),list,el('p','빈 단계는 미진행이 아니라 수록 기록 미확인입니다. 다음 단계 날짜는 예측하지 않습니다.'));
+  return block;
 }
 
 function timeline(card,town,zone,snapshot,stats,intervals){
   const speed=metricGlossary.speed,help=termButton(speed.label,speed);
   help.className='glossary-help';help.append(decorativeEmoji(speed.emoji),speed.label+' 읽는 법');
-  card.append(help);
+  card.append(progressOverview(town,zone,intervals),help);
   const items=el('ol',null,'milestone-list');
   for(const step of intervals){
     const {event,label}=step,item=el('li'),head=el('div',null,'milestone-head');
@@ -495,18 +521,18 @@ function timeline(card,town,zone,snapshot,stats,intervals){
     if(event.scope)item.append(el('small',event.scope));
     const proof=link(event.source_url,'단계 원문');
     if(proof)item.append(proof);
-    const match=compareInterval(step,town,zone,stats.samples);
-    if(match)item.append(comparison(match.difference,match.count,'일'));
+    const match=comparableMedian(step,town,zone,stats.samples);
+    if(match)item.append(comparison(match,'일'));
     else if(!zone && event.stage==='대상지 선정' && step.next?.stage==='관리계획 승인고시' && stats.months.has(town.id) && stats.months.size>1){
-      const months=stats.months.get(town.id),count=stats.months.size-1;
-      const peerMean=(stats.mean*stats.months.size-months)/count;
-      item.append(comparison(Math.round((months-peerMean)*10)/10,count,'개월'));
+      const months=stats.months.get(town.id),others=[...stats.months].filter(([id])=>id!==town.id).map(([,n])=>n);
+      const median=medianDuration(others);
+      item.append(comparison({median,count:others.length,difference:months-median},'개월'));
     }
     items.append(item);
   }
   card.append(items,el('small','경과일 기준 '+date(snapshot),'detail-caption'));
   if(!items.querySelector('.benchmark')){
-    const hint=el('small','동일 구간 평균 비교 · '+pending,'detail-caption');
+    const hint=el('small','동일 구간 중앙값 비교 · '+pending,'detail-caption');
     hint.title='두 단계의 날짜와 비교할 다른 사업장의 소요 기간이 확인되면 표시합니다.';card.append(hint);
   }
   for(const n of zone?[]:listOf(town.management_plan_notices)){
@@ -878,7 +904,7 @@ function detailTabs(container,areasLabel){
   return {panels,activate};
 }
 
-export function renderProjectDetail(container,{town,zone,children,boundaries,snapshot,cityRule,registryUrl,stats,select,badge,copyLink,expandDetail,initialTab,award,openPilot,openPlan,openTownRules,association}){
+export function renderProjectDetail(container,{town,zone,children,boundaries,snapshot,cityRule,registryUrl,stats,select,badge,copyLink,expandDetail,initialTab,award,openPilot,openPlan,openTownRules,association,watch}){
   const r=zone??town,boundary=boundaries.get(r.id),intervals=projectIntervals(town,zone,snapshot);
   const comparison=!zone && children.length?comparePlans(children):null;
   const header=summary(town,zone,intervals,badge,copyLink,comparison,()=>{
@@ -891,6 +917,7 @@ export function renderProjectDetail(container,{town,zone,children,boundaries,sna
     button.addEventListener('click',openPilot);
     header.querySelector('.copy-link').before(button);
   }
+  if(watch)header.querySelector('.summary-badges').append(watch());
   container.append(header);
   const areasLabel=children.length?'세부구역 ('+children.length+')':town.sub_area_review?.reported_count?
     '공개 구역 ('+town.sub_area_review.reported_count+')':town.contractor_projects?.length?'사업조합 ('+town.contractor_projects.length+')':'세부구역 (0)';

@@ -1,4 +1,4 @@
-import {projectUrl} from './project-url.mjs?v=3154d4a9bd25';
+import {projectUrl} from './project-url.mjs?v=a5b110a64327';
 
 export const sourceLabels={official:'공식 자료',media:'언론 보도'};
 
@@ -10,13 +10,14 @@ export async function loadNews(base,get=fetch){
     if(data.source_type!==type || !Array.isArray(data.items))throw Error('자료 형식 오류');
     return {date:data.collected_on,items:data.items.map(item=>({...item,type}))};
   }));
-  const items=[],dates=[],failed=[];
+  const items=[],dates=[],failed=[],feeds={};
   results.forEach((result,i)=>{
     if(result.status==='rejected'){failed.push(Object.keys(sourceLabels)[i]);return;}
     dates.push(result.value.date);items.push(...result.value.items);
+    feeds[Object.keys(sourceLabels)[i]]={date:result.value.date,count:result.value.items.length};
   });
   items.sort((a,b)=>b.published_on.localeCompare(a.published_on));
-  return {items,failed,date:dates.sort().at(-1)};
+  return {items,failed,feeds,date:dates.sort().at(-1)};
 }
 
 export function matchNews(items,{type='',district='',townId='',zoneId='',common=false}={},towns=new Map()){

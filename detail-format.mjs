@@ -143,6 +143,36 @@ export function compareInterval({event,next,days},town,zone,samples){
   return {difference:Math.round(days-mean),count:others.length};
 }
 
+export function medianDuration(values){
+  const sorted=values.filter(Number.isFinite).toSorted((a,b)=>a-b),middle=Math.floor(sorted.length/2);
+  return sorted.length?sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2:null;
+}
+
+export function comparableMedian({event,next,days},town,zone,samples){
+  if(days===null || !next)return null;
+  const cohort=samples.get(JSON.stringify([zone?'zone':'town',event.stage,next.stage]));
+  const others=[...(cohort??[])].filter(([id])=>id!==(zone??town).id).map(([,duration])=>duration);
+  const median=medianDuration(others);
+  return median===null?null:{median,count:others.length,difference:days-median};
+}
+
+const townMilestones=[
+  ['대상지 선정',/^대상지 선정$/],['관리계획 승인',/^관리계획 (승인고시|승인|승인 고시)$/]
+];
+const zoneMilestones=[
+  ['사업주체 구성',/^(조합설립인가|주민합의체 구성|사업시행자 지정)( 고시)?$/],
+  ['심의',/^통합심의 (완료|통과)$/],['사업시행계획인가',/^사업시행계획인가( 고시)?$/],
+  ['착공',/^착공( 신고)?$/],['준공',/^준공(인가| 고시)?$/]
+];
+
+export function milestoneOverview(town,zone,events){
+  const current=projectStage(town,zone);
+  return (zone?zoneMilestones:townMilestones).map(([label,pattern])=>{
+    const verified=[...events].reverse().find(event=>pattern.test(event.stage));
+    return {label,known:Boolean(verified || pattern.test(current??'')),date:verified?.date??null};
+  });
+}
+
 export function projectEvents(town,zone){
   const record=zone??town;
   if(Array.isArray(record.timeline) && record.timeline.some(e=>e?.stage))return record.timeline.filter(e=>e?.stage);

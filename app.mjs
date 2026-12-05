@@ -1,15 +1,17 @@
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=3154d4a9bd25';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=3154d4a9bd25';
-import {projectParams,setProjectPath} from './project-url.mjs?v=3154d4a9bd25';
+import {makeCheckCard} from './buyer-check.mjs?v=a5b110a64327';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=a5b110a64327';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=a5b110a64327';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=a5b110a64327';
+import {projectParams,setProjectPath} from './project-url.mjs?v=a5b110a64327';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=3154d4a9bd25';
-export {showReferencePin} from './map-engine.mjs?v=3154d4a9bd25';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=3154d4a9bd25';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=3154d4a9bd25';
-import {mountAddressLookup} from './address-reference.mjs?v=3154d4a9bd25';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=3154d4a9bd25';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=3154d4a9bd25';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=3154d4a9bd25';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=a5b110a64327';
+export {showReferencePin} from './map-engine.mjs?v=a5b110a64327';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=a5b110a64327';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=a5b110a64327';
+import {mountAddressLookup} from './address-reference.mjs?v=a5b110a64327';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=a5b110a64327';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=a5b110a64327';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=a5b110a64327';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -183,6 +185,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     sources:[r.source_url],official_links:[{title:'서울시 대상지 취소현황',url:r.source_url}]
   }]));
   const zoneById=new Map(zones.map(z=>[z.id,z]));
+  const watches=mountWatches(townById,zoneById);
   const planStats=planIntervals(towns);
   planStats.samples=durationSamples(towns,zones,manifest.snapshot_date);
   let newsItems=[];
@@ -250,6 +253,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     }
     if(chosen.plan==='canceled'){chosen.progress='';contractor='';}
     current=resolveSelection(params,townById,zoneById);
+    if(current.townId && params.get('tab')==='regulations')current.tab='regulations';
     const award=params.get('award');
     const zone=zoneById.get(current.zoneId);
     if(zone?.selected_contractor && (award==='1' || award==='procedure' || award && award===zone.project_name)){
@@ -284,7 +288,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     url.searchParams.delete('view');
     url.searchParams.delete('mode');
     url.searchParams.delete('layout');
-    for(const [key,value] of [['cancellation',current.cancellation],['q',search.value],['district',district.value],['recent',recentOnly?'1':''],['contractor',contractor],['award',current.award],...Object.entries(chosen)]){
+    for(const [key,value] of [['cancellation',current.cancellation],['q',search.value],['district',district.value],['recent',recentOnly?'1':''],['contractor',contractor],['award',current.award],['tab',current.tab],...Object.entries(chosen)]){
       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
     }
     if(url.href!==location.href) history[replace?'replaceState':'pushState'](null,'',url);
@@ -304,7 +308,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     get('sheet-label').textContent=sheetLabel(current,currentHeight(),rows.length);
   }
   function initialHeight(){
-    if(mobile.matches && (current.award || contractor && !current.townId))return 2;
+    if(mobile.matches && (current.tab || current.award || contractor && !current.townId))return 2;
     return initialSheetHeight(current,filtered(),mobile.matches);
   }
   sheetSize.addEventListener('click',()=>setSheetHeight(currentHeight()===2?1:2));
@@ -337,12 +341,19 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   });
   setSheetHeight(initialHeight());
   mobile.addEventListener('change',()=>setSheetHeight(initialHeight()));
-  function clearAddress(){map?.clearAddress();}
+  const addressCard=get('buyer-map-card'),addressDetails=get('buyer-map-details'),mapChecks=get('buyer-map-checks');
+  function clearAddress(){map?.clearAddress();addressCard.hidden=true;mapChecks.replaceChildren();}
+  get('buyer-map-close').onclick=()=>{clearAddress();renderLayers();get('address-open')?.focus();};
   function fitView(){map?.fit();}
   function renderLayers(){map?.render();}
-  mountAddressLookup(townById,boundaries,result=>{
+  mountAddressLookup(townById,zoneById,boundaries,result=>{
     if(mobile.matches)setSheetHeight(0);
     map?.showAddress(result);
+    get('buyer-map-title').textContent=result.label;
+    mapChecks.replaceChildren(makeCheckCard(result.checks));
+    addressDetails.open=!mobile.matches;
+    addressCard.hidden=false;
+    requestAnimationFrame(()=>addressDetails.querySelector('summary')?.focus({preventScroll:true}));
   },()=>Boolean(map));
   function renderList(){
     const pendingMode=contractor==='pending';
@@ -507,7 +518,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     const association=hasPublicLayout(simulation,town.id,zone?.id);
     renderProjectDetail(detail,{town,zone,children,boundaries:boundaryProps,snapshot:manifest.snapshot_date,cityRule:current.cancellation?null:manifest.seoul_road_permit,
       registryUrl:manifest.source_urls?.official_project_registry,stats:planStats,select:(townId,zoneId,preview)=>select(townId,zoneId,null,preview?undefined:'areas'),
-      expandDetail:()=>{if(mobile.matches)setSheetHeight(2);},badge:stageBadge,copyLink,initialTab:initialTab??(current.award?(zone?'business':'areas'):undefined),award:current.award,
+      expandDetail:()=>{if(mobile.matches)setSheetHeight(2);},badge:stageBadge,copyLink,watch:!current.cancellation?()=>watches.button(town,zone):null,initialTab:initialTab??current.tab??(current.award?(zone?'business':'areas'):undefined),award:current.award,
       openTownRules:zone?()=>select(town.id,null,null,'regulations'):null,
       association,openPilot:pilot.supports(town.id)?()=>pilot.open(town.id,zone?.id,true,association?'after':null):null,
       openPlan:simulation && (!zone||association||simulation.zone_ids.includes(zone.id))?
@@ -539,7 +550,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   }
   function select(townId,zoneId,cancellation=null,initialTab,award=''){
     clearAddress();
-    current={townId,zoneId,cancellation,award};
+    current={townId,zoneId,cancellation,award,tab:initialTab==='regulations'?'regulations':null};
     const preview=mobile.matches && (townId || cancellation) && !initialTab;
     setSheetHeight(preview?0:mobile.matches && (initialTab || contractor && !townId)?2:1);
     if(mobile.matches && (townId || cancellation))search.blur();
@@ -631,7 +642,11 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   get('coverage-note').textContent=displayDate(manifest.coverage.baseline_as_of)+' 선정 명부와 이후 확인한 변동을 반영했습니다. '+districtCounts.size+'개 자치구의 대상지 '+towns.length+'곳이 수록되어 있습니다.';
   renderList();renderPanel();renderLayers();fitView();
   pilot.fromUrl(current);
-  loadNews(document.baseURI).then(({items})=>{
+  renderPublication(get('publication-content'),manifest.snapshot_date);
+  const sourceChecks=loadCheckRuns(document.baseURI);
+  loadNews(document.baseURI).then(report=>{
+    const {items}=report;
+    watches.loaded(report);sourceChecks.then(log=>renderPublication(get('publication-content'),manifest.snapshot_date,report,log));
     newsItems=items;
     for(const item of items){
       for(const id of new Set(item.related_sites.map(site=>site.town_id)))newsCounts.set(id,(newsCounts.get(id) ?? 0)+1);

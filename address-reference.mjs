@@ -1,4 +1,5 @@
-import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=3154d4a9bd25';
+import {addressChecks,makeCheckCard} from './buyer-check.mjs?v=a5b110a64327';
+import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=a5b110a64327';
 export function parseLot(value){
   const match=/^(?:서울(?:특별시|시)?\s+)?(?:([가-힣]+구)\s+)?([가-힣\d·.]+(?:동|가|로))\s+(산\s*)?(\d{1,4})(?:-(\d{1,4}))?(?:번지)?$/.exec(value.trim());
   if(!match || Number(match[4])===0)return null;
@@ -63,12 +64,12 @@ export function geocodeSeoul(query,service=globalThis.naver?.maps?.Service){
   });
 }
 
-export function mountAddressLookup(townById,boundaries,showPoint,mapAvailable=()=>Boolean(showPoint)){
+export function mountAddressLookup(townById,zoneById,boundaries,showPoint,mapAvailable=()=>Boolean(showPoint)){
   const $=id=>document.getElementById(id);
   const dialog=$('address-dialog'),input=$('address-lot'),output=$('address-answer'),picker=$('address-picker'),locate=$('locate-lot');
-  const shapes=boundaries.features.filter(f=>f.properties.entity_type==='town' && townById.has(f.properties.entity_id));
+  const shapes=boundaries.features.filter(f=>f.properties.entity_type==='town'?townById.has(f.properties.entity_id):zoneById.has(f.properties.entity_id));
   let version=0,result=null;
-  const cache=new Map();
+  const cache=new Map(),check=$('address-checklist');
   function loadFile(name){
     if(!cache.has(name)){
       const request=fetch(new URL('./moatown-data/addresses/'+name,import.meta.url)).then(r=>{
@@ -80,18 +81,15 @@ export function mountAddressLookup(townById,boundaries,showPoint,mapAvailable=()
     return cache.get(name);
   }
   function clear(){
-    version++;result=null;locate.hidden=true;output.textContent='';picker.replaceChildren();
+    version++;result=null;locate.hidden=true;output.textContent='';picker.replaceChildren();check.replaceChildren();
   }
   function display(point,label,kind){
     const hits=shapes.map(feature=>({feature,position:positionInGeometry(point,feature.geometry)})).filter(x=>x.position!=='outside');
-    const note=hits.length?hits.map(({feature,position})=>{
-      const town=townById.get(feature.properties.entity_id),day=town.rights_base_date??town.rights_cutoff_date;
-      const scope=position==='near'?'경계 5m 이내 · 고시 확인 필요':'안';
-      return town.name+' 참고 외곽 '+scope+(day?' · 대상지 권리산정기준일 '+day.replaceAll('-','.'):'');
-    }).join(' / '):
-      shapes.length?'수록된 서울 참고 외곽 밖 · 외곽 미수록 대상지는 판정 보류':'대조할 참고 외곽 자료 없음';
-    result={point,hits,label,note};
-    output.textContent=label+' · '+kind+' · '+note;locate.hidden=!mapAvailable();
+    const checks=addressChecks(hits,townById,zoneById);
+    const note=checks.rows[0].value;
+    result={point,hits,label,note,checks};
+    output.textContent=label+' · '+kind;
+    check.replaceChildren(makeCheckCard(checks));locate.hidden=!mapAvailable();
   }
   async function lookup(){
     clear();
@@ -136,6 +134,7 @@ export function mountAddressLookup(townById,boundaries,showPoint,mapAvailable=()
     entry.searchParams.delete('tool');
     history.replaceState(history.state,'',entry);
   }
+  $('address-recheck').addEventListener('click',openAddress);
   $('address-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',clear);
   input.addEventListener('input',clear);

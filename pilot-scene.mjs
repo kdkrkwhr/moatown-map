@@ -1,4 +1,4 @@
-﻿import earcut from './vendor/earcut-3.0.2/earcut.mjs?v=3154d4a9bd25';
+﻿import earcut from './vendor/earcut-3.0.2/earcut.mjs?v=a5b110a64327';
 
 const DEG = Math.PI / 180;
 const GROUND = '#f1f3ef';
