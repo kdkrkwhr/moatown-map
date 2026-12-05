@@ -1,8 +1,8 @@
-import {establishmentNotices} from './moatown-data/regulations/establishment-notices.mjs?v=248e47ee51c7';
-import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=248e47ee51c7';
-import {projectUrl} from './project-url.mjs?v=248e47ee51c7';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=248e47ee51c7';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=248e47ee51c7';
+import {establishmentNotices} from './moatown-data/regulations/establishment-notices.mjs?v=3154d4a9bd25';
+import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=3154d4a9bd25';
+import {projectUrl} from './project-url.mjs?v=3154d4a9bd25';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=3154d4a9bd25';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=3154d4a9bd25';
 export {projectUrl};
 
 const pending='미고시';
@@ -597,6 +597,25 @@ function previousPlanLabel(record){
   return [previous.label??'이전 공람안',date(previous.evidence?.source_as_of),formatValue(previous.planned_units_total,'세대')].filter(Boolean).join(' · ');
 }
 
+export function subAreaCardRows(child,boundary){
+  const sizes=values(child);
+  const siteOnly=sizes.area==null && Number.isFinite(child.housing_site_area_m2);
+  // Keep the same five rows in every card; uncertain values change style, never position.
+  const entries=[
+    ['대표 지번',child.registered_address],
+    ['계획',sizes.planned==null && child.previous_plan?'최신 배분 미확인':formatValue(sizes.planned,'세대')],
+    [siteOnly?'공동주택용지':child.project_area_label??'면적',formatValue(siteOnly?child.housing_site_area_m2:sizes.area,'㎡')],
+    ['시공사',zoneContractorText(child)??contractorProcedure(child)?.stage],
+    ['지도 위치',boundaryLabel(boundary)??(child.representative_point?'대표 지번 핀':child.field_evidence?.location_review?'세부구역 위치 미확인':null)]
+  ];
+  if(sizes.planned==null && child.previous_plan)entries.push(['이전 계획',previousPlanLabel(child)]);
+  if(!child.registered_address && child.representative_point_evidence?.address)entries.push(['지도 표시용 필지',child.representative_point_evidence.address]);
+  return entries.map(([label,value])=>{
+    const fallback=label==='시공사' && child.field_evidence?.contractor_review?reviewedContractorLabel:pending;
+    return [label,value||fallback,!value||value===pending];
+  });
+}
+
 function subAreas(panel,town,zone,children,boundaries,select,badge){
   const review=town.sub_area_review;
   if(review?.note){
@@ -684,14 +703,8 @@ function subAreas(panel,town,zone,children,boundaries,select,badge){
     head.append(el('strong',child.name),child.stage?badge(child.stage,true):el('span',unknownStageLabel(child),'status-tag unverified'));
     if(child.drawing_code && !child.name.includes(child.drawing_code))head.firstChild.prepend(child.drawing_code+' · ');
     button.append(head);
-    const sizes=values(child);
-    const siteOnly=sizes.area==null && Number.isFinite(child.housing_site_area_m2);
-    const entries=[['대표 지번',child.registered_address],['계획',sizes.planned==null && child.previous_plan?'최신 배분 미확인':formatValue(sizes.planned,'세대')],[siteOnly?'공동주택용지':child.project_area_label??'면적',formatValue(siteOnly?child.housing_site_area_m2:sizes.area,'㎡')],['시공사',zoneContractorText(child)??contractorProcedure(child)?.stage],['지도 위치',boundaryLabel(boundaries.get(child.id))??(child.representative_point?'대표 지번 핀':child.field_evidence?.location_review?'세부구역 위치 미확인':null)]];
-    if(sizes.planned==null && child.previous_plan)entries.push(['이전 계획',previousPlanLabel(child)]);
-    if(!child.registered_address && child.representative_point_evidence?.address)entries.push(['지도 표시용 필지',child.representative_point_evidence.address]);
-    for(const [label,value] of entries.sort((a,b)=>Number(!a[1]||a[1]===pending)-Number(!b[1]||b[1]===pending))){
-      const fallback=label==='시공사' && child.field_evidence?.contractor_review?reviewedContractorLabel:pending;
-      const line=el('span',null,'sub-card-field');line.append(el('span',label),el('span',value||fallback,!value||value===pending?'unverified':null));button.append(line);
+    for(const [label,value,unverified] of subAreaCardRows(child,boundaries.get(child.id))){
+      const line=el('span',null,'sub-card-field');line.append(el('span',label),el('span',value,unverified?'unverified':null));button.append(line);
     }
     button.addEventListener('click',()=>select(town.id,child.id));item.append(button);list.append(item);
   }

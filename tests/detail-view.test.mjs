@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {compareInterval,durationSamples,formatValue,intervalBadge,projectEvents,projectIntervals,projectStage,unitsChange} from '../detail-format.mjs';
 import {groupSubAreas} from '../app.mjs';
-import {boundaryDrawingTitle,boundaryLabel,buildingActionRule,comparePlans,regulationOverview,reportIssueUrl} from '../detail-view.mjs';
+import {boundaryDrawingTitle,boundaryLabel,buildingActionRule,comparePlans,regulationOverview,reportIssueUrl,subAreaCardRows} from '../detail-view.mjs';
 import {searchProjects} from '../project-search.mjs';
 import {positionInGeometry} from '../address-reference.mjs';
 import {projectHtml} from '../scripts/project-html.mjs';
@@ -272,4 +272,16 @@ test('action-permit start follows the original gazette, not application, review,
   for(const bad of [{source_as_of:'2026-02-30'},{kind:'district_council_record'},{notice_number:null},{source_url:'https://example.com/'}]){
     assert.equal(buildingActionRule({...a3,field_evidence:{stage:{...e,...bad}}}),null);
   }
+});
+
+test('zone cards retain their row order regardless of contractor or map evidence',()=>{
+  const wanted=['대표 지번','계획','면적','시공사','지도 위치'];
+  const a1=zones.find(z=>z.id==='mz-plan-584443-a1');
+  const a2=zones.find(z=>z.id==='mz-plan-584443-a2');
+  const bound=Object.fromEntries(read(files.boundaries).features.map(f=>[f.properties.entity_id,f.properties]));
+  const rows=z=>subAreaCardRows(z,bound[z.id]);
+  for(const zone of [a1,a2,{}])assert.deepEqual(rows(zone).slice(0,5).map(([label])=>label),wanted);
+  assert.deepEqual(rows(a1)[3],['시공사','호반건설',false]);
+  assert.deepEqual(rows(a2)[3],['시공사','선정 결과 미확인',true]);
+  assert.deepEqual(rows({})[4],['지도 위치','미고시',true]);
 });
