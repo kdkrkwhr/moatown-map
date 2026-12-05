@@ -1,7 +1,8 @@
-import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=e2dfda1db784';
-import {projectUrl} from './project-url.mjs?v=e2dfda1db784';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=e2dfda1db784';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=e2dfda1db784';
+import {establishmentNotices} from './moatown-data/regulations/establishment-notices.mjs?v=248e47ee51c7';
+import {formatValue,unitsChange,projectIntervals,compareInterval,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=248e47ee51c7';
+import {projectUrl} from './project-url.mjs?v=248e47ee51c7';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=248e47ee51c7';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=248e47ee51c7';
 export {projectUrl};
 
 const pending='미고시';
@@ -138,67 +139,122 @@ function planLabel(e){
   return null;
 }
 
-function permitLabel(p){
-  if(typeof p?.designated!=='boolean')return pending;
-  if(!p.designated)return '미지정';
-  if(p.designation_level==='legal_dong' && p.roads_only)return '법정동 내 도로 한정';
-  return p.roads_only?'지정 · 도로 한정':'지정';
+const ruleUnknown='자료 미확인';
+const permitIndex='https://land.seoul.go.kr/land/other/appointStatusSeoul.do';
+const buildingLaw='https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032311233';
+
+function permitLabel(p,snapshot){
+  if(typeof p?.designated!=='boolean')return ruleUnknown;
+  if(!p.designated)return '미지정 기록';
+  if(p.end_date && snapshot && p.end_date<snapshot)return '수록 공고 기간 종료';
+  if(p.start_date && snapshot && p.start_date>snapshot)return '지정 예정';
+  if(p.designation_level==='legal_dong')return p.roads_only?'법정동 내 도로 한정':'법정동 공고 확인';
+  return p.roads_only?'고시 범위 내 도로 한정':'지정 공고 확인';
 }
 
-function regulationLabels(r,town){
-  const child=r!==town;
+export function buildingActionRule(record){
+  const e=record?.field_evidence?.stage?.kind==='municipal_association_notice'?record.field_evidence.stage:
+    Object.hasOwn(establishmentNotices,record?.id)?establishmentNotices[record.id]:null;
+  // A gazette of establishment is a trigger, not a subsequent review, correction or application.
+  if(record?.stage!=='조합설립인가' || e?.kind!=='municipal_association_notice' ||
+     !e.notice_number || !e.association_site || !e.source_url || !/^\d{4}-\d{2}-\d{2}$/.test(e.source_as_of??'') ||
+     !['https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp','https://eum.go.kr/web/gs/gv/gvGosiDet.jsp'].some(prefix=>e.source_url.startsWith(prefix+'?')) ||
+     date(e.source_as_of)===pending)return null;
+  const effective=new Date(e.source_as_of+'T00:00:00Z');
+  effective.setUTCDate(effective.getUTCDate()+1);
+  return {effective:effective.toISOString().slice(0,10),evidence:e};
+}
+
+export function regulationOverview(r,town,snapshot){
+  const child=r!==town, parentCutoff=child && cutoffLabel(town)!==pending;
+  const parentPermit=child && typeof town.land_transaction_permit?.designated==='boolean';
   return {
-    cutoff:cutoffLabel(r)===pending && child && cutoffLabel(town)!==pending?'상위 대상지 고시 있음':cutoffLabel(r),
-    permit:permitLabel(r.land_transaction_permit)===pending && child && permitLabel(town.land_transaction_permit)!==pending?'상위 대상지 공고 있음':permitLabel(r.land_transaction_permit)
+    cutoff:cutoffLabel(r)===pending?(parentCutoff?'상위 대상지 고시 확인':ruleUnknown):cutoffLabel(r),
+    permit:r.land_transaction_permit?permitLabel(r.land_transaction_permit,snapshot):parentPermit?'상위 대상지 공고 확인':ruleUnknown,
+    building:buildingActionRule(r)
   };
 }
 
-function regulations(card,r,town,zone,boundary,cityRule,openTownRules){
-  const facts=el('dl',null,'facts'),p=r.land_transaction_permit;
-  const labels=regulationLabels(r,town);
-  field(facts,'권리산정기준일',labels.cutoff);
+function ruleCard(container,title,value,note,detailText){
+  const details=el('details',null,'rule-card');
+  const summary=el('summary'),key=el('span',title,'rule-name'),headline=el('strong',value,'rule-value');
+  const row=el('span',null,'rule-summary-text');
+  row.append(key,headline,el('span',note,'rule-note'));
+  summary.append(row,el('span','⌄','rule-chevron'));
+  summary.lastChild.setAttribute('aria-hidden','true');
+  const body=el('div',null,'rule-body');
+  if(detailText)body.append(el('p',detailText));
+  details.append(summary,body);container.append(details);
+  return body;
+}
+
+function addRuleSource(body,e,title){
+  const source=link(e?.source_document??e?.source_url,e?.notice_number??title);
+  const checked=e?.checked_on;
+  if(source || checked){
+    const footer=el('div',null,'rule-source');
+    if(source)footer.append(source);
+    if(checked)footer.append(el('small','원문 확인 '+date(checked)));
+    body.append(footer);
+  }
+}
+
+function recordRule(body,heading,note,e){
+  const entry=el('div',null,'rule-entry');
+  entry.append(el('strong',heading));
+  if(note)entry.append(el('p',note));
+  addRuleSource(entry,e,'공식 원문');
+  body.append(entry);
+}
+
+function parentButton(body,openTownRules){
+  if(!openTownRules)return;
+  const button=el('button','상위 모아타운 규제 보기','source-link');
+  button.type='button';button.addEventListener('click',openTownRules);body.append(button);
+}
+
+function regulations(card,r,town,boundary,cityRule,openTownRules,snapshot){
+  const labels=regulationOverview(r,town,snapshot),p=r.land_transaction_permit;
+  card.append(el('p','구역별 공식 자료 요약 · '+date(snapshot)+' 수록본 기준','rules-as-of'));
+  const rights=ruleCard(card,'권리산정기준일',labels.cutoff,'분양받을 분양받을 권리를 산정하는 기준',
+    '이 날짜만으로 개별 분양 대상인지 판단할 수 없고, 거래나 건축 자체를 금지하는 표시도 아닙니다.');
   const evidence=r.field_evidence?.rights_cutoff_date;
-  const proof=link(evidence?.source_url,evidence?.notice_number??'근거 고시 원문');
-  const cutoff=field(facts,'권리산정 근거 고시',proof?.textContent??evidence?.notice_number);
-  if(proof)cutoff.lastChild.replaceChildren(proof);
-  field(facts,'토지거래허가구역',labels.permit);
-  field(facts,'지정 기간',p?.start_date || p?.end_date?[p.start_date,p.end_date].map(date).join(' ~ '):null);
-  field(facts,'지정 범위',p?.scope??(p?.roads_only?'지목이 도로인 토지':null));
-  const permitProof=r.field_evidence?.land_transaction_permit;
-  const url=link(permitProof?.source_document??permitProof?.source_url,p?.notice_number??permitProof?.notice_number??'지정 공고 원문');
-  const permitRow=field(facts,'허가구역 근거 공고',url?.textContent??p?.notice_number);
-  if(url)permitRow.lastChild.replaceChildren(url);
-  const boundaryRow=field(facts,'구역 경계',boundaryLabel(boundary));
-  if(boundary?.entity_type==='town'){
-    const source=link(boundary.source_url,'서울시 경계 원자료');
-    if(source)boundaryRow.lastChild.append(el('br'),source);
+  if(cutoffLabel(r)!==pending && cutoffLabel(r)!=='범위별 기준 확인')
+    recordRule(rights,'대상 기록의 기준일 · '+cutoffLabel(r),evidence?.scope,evidence);
+  const rightsRecords=listOf(r.rights_cutoff_history);
+  for(const h of rightsRecords)recordRule(rights,[date(h.date),h.status,h.scope].filter(Boolean).join(' · '),h.condition,h.evidence);
+  if(labels.cutoff==='상위 대상지 고시 확인'){
+    rights.append(el('p','상위 대상지에 기준일 기록이 있습니다. 이 세부구역에 같은 날짜가 그대로 적용된다는 뜻은 아닙니다.'));
+    parentButton(rights,openTownRules);
   }
-  field(facts,'대표 위치',r.representative_point?(r.representative_point_evidence?.address??r.registered_address??town.address):null);
-  card.append(facts);
-  if(zone && openTownRules && (labels.cutoff!==cutoffLabel(r) || labels.permit!==permitLabel(p))){
-    const box=notice('세부구역의 필지별 적용 범위는 상위 대상지 고시의 도면과 조서에서 확인할 수 있습니다.');
-    const button=el('button',town.name+' 규제 근거 보기','source-link');
-    button.type='button';button.addEventListener('click',openTownRules);
-    box.append(el('br'),button);card.append(box);
+  if(labels.cutoff===ruleUnknown)rights.append(el('p','수록된 근거가 없습니다. 서울시·관할 구청의 최신 고시를 확인하세요.'));
+
+  const permit=ruleCard(card,'토지거래허가구역',labels.permit,'지정 범위·지목·기간 확인',
+    '여기서는 수록된 공고만 보여줍니다. 별도 주택 지정 등 다른 공고가 겹칠 수 있으니 개별 필지의 지목·면적·최신 공고를 확인하세요.');
+  const range=(from,to)=>[from&&date(from),to&&date(to)].filter(Boolean).join(' ~ ');
+  if(p){
+    const proof=r.field_evidence?.land_transaction_permit;
+    recordRule(permit,[permitLabel(p,snapshot),range(p.start_date,p.end_date)].filter(Boolean).join(' · '),
+      p.scope??(p.roads_only?'지목이 도로인 토지':null),{...proof,notice_number:p.notice_number??proof?.notice_number});
   }
-  if(boundary?.kind==='official_notice_drawing'){
-    const box=notice(boundary.display_note??'점선은 공개 도면의 구역선을 지도에 옮긴 것입니다. 개별 필지의 포함 여부는 원문에서 확인하세요.');
-    const source=link(boundary.source_url,boundaryDrawingTitle(boundary));
-    if(source)box.append(document.createElement('br'),source);
-    card.append(box);
+  if(!p && labels.permit==='상위 대상지 공고 확인'){
+    permit.append(el('p','이 세부구역 전체에 지정된 것으로 보지 않습니다.'));
+    parentButton(permit,openTownRules);
   }
-  for(const h of listOf(r.rights_cutoff_history)){
-    const box=notice([h.scope,date(h.date),h.status,h.condition].filter(Boolean).join(' · '));
-    const source=link(h.evidence?.source_url,h.evidence?.notice_number??'근거 고시 원문');
-    if(source)box.append(document.createElement('br'),source);
-    card.append(box);
-  }
-  if(!zone && cityRule){
-    const more=el('details',null,'city-road-rule');
-    more.append(el('summary','서울 전역 도로 지정 공고'),notice(cityRule.scope+' · '+date(cityRule.start_date)+' ~ '+date(cityRule.end_date)));
-    const a=link(cityRule.evidence?.source_url,cityRule.evidence?.notice_number);if(a)more.append(a);card.append(more);
-  }
-  if(r.field_evidence?.registered_address?.note)card.append(notice(r.field_evidence.registered_address.note));
+  if(cityRule)recordRule(permit,['서울 전역 도로 지정 공고',range(cityRule.start_date,cityRule.end_date)].filter(Boolean).join(' · '),cityRule.scope,cityRule.evidence);
+  addRuleSource(permit,{source_url:permitIndex},'서울시 최신 지정 현황');
+
+  const action=labels.building;
+  const building=ruleCard(card,'건축·개발행위',action?'행위허가 기준 확인':ruleUnknown,'신축·토지분할 등은 별도 확인',
+    action?'공식 조합설립인가 고시에서 해당 세부 사업시행구역의 법정 허가 기준을 확인했습니다.':
+      '이 구역에 적용되는 별도 건축 제한 공고 또는 법정 적용 시작일을 수록 자료에서 확인하지 못했습니다. 제한이 없다는 뜻은 아닙니다.');
+  if(action)recordRule(building,'고시 다음 날 · '+date(action.effective),
+    (action.evidence.association_site??r.name)+' 일대 사업시행구역에 해당하는 경우. 조합설립인가 취소, 별도 제한 및 개별 허가 가능 여부는 관할 구청 확인.',action.evidence);
+  building.append(el('p','소규모주택정비사업의 법정 사업시행구역에서는 법에서 정한 고시 다음 날부터 건축물 건축, 토지 분할·합병 등 일부 행위에 별도 허가가 필요할 수 있습니다.'));
+  addRuleSource(building,{source_url:buildingLaw},'소규모주택정비법 제23조의3');
+  addRuleSource(building,{source_url:'https://www.eum.go.kr/web/ar/lu/luLandDet.jsp'},'토지이음에서 지번별 토지이용계획 확인');
+  card.append(el('p','지도 경계는 참고용입니다. 계약·건축 전 개별 필지와 호실은 최신 고시의 도면·조서 및 관할 구청에서 확인하세요.','rule-caution'));
+  if(boundary?.kind==='official_notice_drawing')addRuleSource(card,{source_url:boundary.source_url},boundaryDrawingTitle(boundary));
   if(r.risk_info?.notes)card.append(notice(r.risk_info.notes));
 }
 
@@ -719,7 +775,7 @@ function sources(card,r,snapshot,boundary,events,registryUrl,reportUrl){
   footer.append(report);card.append(footer);
 }
 
-function summary(town,zone,intervals,badge,copyLink,comparison){
+function summary(town,zone,intervals,badge,copyLink,comparison,openRules){
   const r=zone??town,header=el('header',null,'project-summary');
   const identity=el('div',null,'summary-identity'),place=el('div'),title=el('h2',r.name);
   title.tabIndex=-1;
@@ -731,9 +787,9 @@ function summary(town,zone,intervals,badge,copyLink,comparison){
   const badges=el('div',null,'summary-badges');
   const stageNode=stage?badge(stage):el('span',zone?.field_evidence?.stage_review?unknownStageLabel(zone):'추진 단계 '+pending,'status-tag unverified');
   badges.append(stageNode);
-  const rules=regulationLabels(r,town);
-  const permit=el('span',null,'regulation-chip'+(rules.permit===pending?' unverified':''));
-  permit.append('토지거래허가구역 ',el('b',rules.permit));badges.append(permit);
+  const rules=el('button','권리·규제 보기','regulation-entry');
+  rules.type='button';rules.setAttribute('aria-controls','pane-regulations');
+  rules.addEventListener('click',openRules);badges.append(rules);
   header.append(badges);
   const stageTerm=translateStage(stage??'미확인');
   if(stageTerm){
@@ -746,7 +802,7 @@ function summary(town,zone,intervals,badge,copyLink,comparison){
   const ages=stats?stats.year+'년 기준 · 내부 '+countBuildings(stats.total)+' 중 사용승인 후 30년 이상으로 확인된 건물 '+countBuildings(stats.over_30)+'. 20년 이상 '+formatValue(stats.rate_20,'%')+' · 연식 미상 '+countBuildings(stats.unknown):'참고 경계와 건물 연식을 대조할 자료가 필요합니다.';
   function countBuildings(n){return formatValue(n,'동');}
   for(const [term,value,note,proof] of [
-    [metricGlossary.rights,rules.cutoff,r.rights_notice_no??r.field_evidence?.rights_cutoff_date?.notice_number,r.field_evidence?.rights_cutoff_date?.source_url],
+    [metricGlossary.rights,cutoffLabel(r)===pending?ruleUnknown:cutoffLabel(r),r.rights_notice_no??r.field_evidence?.rights_cutoff_date?.notice_number,r.field_evidence?.rights_cutoff_date?.source_url],
     [metricGlossary.age,Number.isFinite(r.aging_rate)?formatValue(r.aging_rate,'%'):'산출중',ages,stats?.source_url]
   ]){
     const button=termButton(term.label+' · '+value,term,note,proof);
@@ -771,7 +827,7 @@ function summary(town,zone,intervals,badge,copyLink,comparison){
   header.append(kpis);return header;
 }
 
-function detailTabs(container,areasLabel,designated){
+function detailTabs(container,areasLabel){
   const nav=el('div',null,'detail-tabs'),buttons=[],panels={};
   nav.setAttribute('role','tablist');nav.setAttribute('aria-label','구역 상세 정보');
   container.append(nav);
@@ -790,14 +846,10 @@ function detailTabs(container,areasLabel,designated){
       }
     }
   }
-  for(const [key,label] of [['schedule','추진·일정'],['business','사업성·규제'],['areas',areasLabel]]){
+  for(const [key,label] of [['schedule','추진·일정'],['business','사업성'],['regulations','권리·규제'],['areas',areasLabel]]){
     const button=el('button',label),panel=el('div',null,'detail-pane');
     button.type='button';button.id='tab-'+key;button.dataset.tab=key;
     button.setAttribute('role','tab');button.setAttribute('aria-controls','pane-'+key);
-    if(key==='business' && designated){
-      const dot=el('span',null,'permit-dot');dot.title='토지거래허가구역 지정';dot.setAttribute('aria-hidden','true');
-      button.append(dot,el('span',' · 토지거래허가구역 지정','sr-only'));
-    }
     panel.id='pane-'+key;panel.tabIndex=0;
     panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);
     panel.hidden=true;panels[key]=panel;
@@ -816,7 +868,9 @@ function detailTabs(container,areasLabel,designated){
 export function renderProjectDetail(container,{town,zone,children,boundaries,snapshot,cityRule,registryUrl,stats,select,badge,copyLink,expandDetail,initialTab,award,openPilot,openPlan,openTownRules,association}){
   const r=zone??town,boundary=boundaries.get(r.id),intervals=projectIntervals(town,zone,snapshot);
   const comparison=!zone && children.length?comparePlans(children):null;
-  const header=summary(town,zone,intervals,badge,copyLink,comparison);
+  const header=summary(town,zone,intervals,badge,copyLink,comparison,()=>{
+    expandDetail?.();activate('regulations');panels.regulations.scrollTop=0;panels.regulations.focus({preventScroll:true});
+  });
   if(openPilot){
     const button=el('button',association?'공개 배치도 3D':'3D 보기','pilot-entry');
     button.prepend(toolIcon('cube'));
@@ -827,7 +881,7 @@ export function renderProjectDetail(container,{town,zone,children,boundaries,sna
   container.append(header);
   const areasLabel=children.length?'세부구역 ('+children.length+')':town.sub_area_review?.reported_count?
     '공개 구역 ('+town.sub_area_review.reported_count+')':town.contractor_projects?.length?'사업조합 ('+town.contractor_projects.length+')':'세부구역 (0)';
-  const {panels,activate}=detailTabs(container,areasLabel,r.land_transaction_permit?.designated===true);
+  const {panels,activate}=detailTabs(container,areasLabel);
   if(comparison){
     const cta=el('button',null,'compare-areas');cta.type='button';cta.setAttribute('aria-controls','pane-areas');
     cta.append(el('strong','세부구역 '+children.length+'곳 '+(children.length===1?'보기':'비교')),el('span','계획 세대수 '+comparison.known+'곳 확인'));
@@ -850,7 +904,7 @@ export function renderProjectDetail(container,{town,zone,children,boundaries,sna
   const missing=metricGlossary.missing,missingButton=termButton(missing.label,missing);
   missingButton.className='glossary-help missing-help';missingButton.textContent='‘미고시’는 무슨 뜻인가요?';
   if(panels.business.querySelector('.unverified'))panels.business.prepend(missingButton);
-  regulations(section(panels.business,'regulation','거래·규제 상세'),r,town,zone,boundary,cityRule,openTownRules);
+  regulations(section(panels.regulations,'regulation','권리·규제'),r,town,boundary,cityRule,openTownRules,snapshot);
   subAreas(panels.areas,town,zone,children,boundaries,select,badge);
   activate(initialTab??(zone?'areas':'schedule'));
   if(award){

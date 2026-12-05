@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {compareInterval,durationSamples,formatValue,intervalBadge,projectEvents,projectIntervals,projectStage,unitsChange} from '../detail-format.mjs';
 import {groupSubAreas} from '../app.mjs';
-import {boundaryDrawingTitle,boundaryLabel,comparePlans,reportIssueUrl} from '../detail-view.mjs';
+import {boundaryDrawingTitle,boundaryLabel,buildingActionRule,comparePlans,regulationOverview,reportIssueUrl} from '../detail-view.mjs';
 import {searchProjects} from '../project-search.mjs';
 import {positionInGeometry} from '../address-reference.mjs';
 import {projectHtml} from '../scripts/project-html.mjs';
@@ -240,4 +240,36 @@ test('contractor selections stay tied to named zones and the missing-field repor
   assert.deepEqual(contractors(['mz-seoul-11000uq120ps202505310477','mz-junghwa-2-2','mz-junghwa-2-3','mz-junghwa-2-5']),['DL건설','DL건설','DL건설','계룡건설산업']);
   assert.equal(byId.get('mz-plan-601972-a-1').selected_contractor,'계룡건설산업');
   assert.deepEqual(read(files.review).missing_fields.zone_selected_contractor.toSorted(),zones.filter(z=>!z.selected_contractor).map(z=>z.id).toSorted());
+});
+
+test('regulation labels do not convert parent notices or missing data into a parcel decision',()=>{
+  const town=towns.find(x=>x.id==='mt-202603-public-067');
+  const a3=zones.find(x=>x.id==='mz-plan-584443-a3');
+  assert.equal(regulationOverview(town,town,'2026-12-05').cutoff,'범위별 기준 확인');
+  assert.equal(regulationOverview(town,town,'2026-12-05').permit,'법정동 내 도로 한정');
+  assert.equal(regulationOverview(a3,town,'2026-12-05').cutoff,'상위 대상지 고시 확인');
+  assert.equal(regulationOverview(a3,town,'2026-12-05').permit,'상위 대상지 공고 확인');
+  const unknown={};assert.equal(regulationOverview(unknown,unknown,'2026-12-05').permit,'자료 미확인');
+});
+
+test('permit summaries retain future and expired dates and distinguish limited road notices',()=>{
+  const sample={land_transaction_permit:{designated:true,roads_only:true,start_date:'2026-10-17',end_date:'2027-10-16'}};
+  assert.equal(regulationOverview(sample,sample,'2026-10-16').permit,'지정 예정');
+  assert.equal(regulationOverview(sample,sample,'2027-10-16').permit,'고시 범위 내 도로 한정');
+  assert.equal(regulationOverview(sample,sample,'2027-10-17').permit,'수록 공고 기간 종료');
+});
+
+test('action-permit start follows the original gazette, not application, review, or withdrawn status',()=>{
+  const a2=zones.find(x=>x.id==='mz-plan-584443-a2');
+  const a3=zones.find(x=>x.id==='mz-plan-584443-a3');
+  assert.equal(buildingActionRule(a2).effective,'2026-10-30');
+  assert.equal(buildingActionRule(a3).effective,'2026-08-14');
+  assert.equal(buildingActionRule(zones.find(x=>x.id==='mz-plan-614147-project-3')).effective,'2026-10-29');
+  for(const stage of ['조합설립 진행 중','통합심의 완료','조합설립인가 취소']){
+    assert.equal(buildingActionRule({...a3,stage}),null);
+  }
+  const e=a3.field_evidence.stage;
+  for(const bad of [{source_as_of:'2026-02-30'},{kind:'district_council_record'},{notice_number:null},{source_url:'https://example.com/'}]){
+    assert.equal(buildingActionRule({...a3,field_evidence:{stage:{...e,...bad}}}),null);
+  }
 });

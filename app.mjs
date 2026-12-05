@@ -1,15 +1,15 @@
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=e2dfda1db784';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=e2dfda1db784';
-import {projectParams,setProjectPath} from './project-url.mjs?v=e2dfda1db784';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=248e47ee51c7';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=248e47ee51c7';
+import {projectParams,setProjectPath} from './project-url.mjs?v=248e47ee51c7';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=e2dfda1db784';
-export {showReferencePin} from './map-engine.mjs?v=e2dfda1db784';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=e2dfda1db784';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=e2dfda1db784';
-import {mountAddressLookup} from './address-reference.mjs?v=e2dfda1db784';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=e2dfda1db784';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=e2dfda1db784';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=e2dfda1db784';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=248e47ee51c7';
+export {showReferencePin} from './map-engine.mjs?v=248e47ee51c7';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=248e47ee51c7';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=248e47ee51c7';
+import {mountAddressLookup} from './address-reference.mjs?v=248e47ee51c7';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=248e47ee51c7';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=248e47ee51c7';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=248e47ee51c7';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -508,7 +508,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     renderProjectDetail(detail,{town,zone,children,boundaries:boundaryProps,snapshot:manifest.snapshot_date,cityRule:current.cancellation?null:manifest.seoul_road_permit,
       registryUrl:manifest.source_urls?.official_project_registry,stats:planStats,select:(townId,zoneId,preview)=>select(townId,zoneId,null,preview?undefined:'areas'),
       expandDetail:()=>{if(mobile.matches)setSheetHeight(2);},badge:stageBadge,copyLink,initialTab:initialTab??(current.award?(zone?'business':'areas'):undefined),award:current.award,
-      openTownRules:zone?()=>select(town.id,null,null,'business'):null,
+      openTownRules:zone?()=>select(town.id,null,null,'regulations'):null,
       association,openPilot:pilot.supports(town.id)?()=>pilot.open(town.id,zone?.id,true,association?'after':null):null,
       openPlan:simulation && (!zone||association||simulation.zone_ids.includes(zone.id))?
         ()=>pilot.open(town.id,zone?.id,true,'after'):null});
