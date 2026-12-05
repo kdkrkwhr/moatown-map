@@ -940,3 +940,80 @@ a.town-item { color: inherit; text-decoration: none; }
 .overview-steps li[data-confirmed="true"] { border-color:#268471; }
 .overview-steps strong { font-size:.78rem; color:#224356; }
 .overview-steps small { color:#4a626e; font-size:.68rem; }
+
+/* Display only. The publisher's original OTF is bundled with its license. */
+@font-face {
+  font-family:"Jalnan Gothic";
+  src:url('./assets/fonts/JalnanGothic.otf') format('opentype');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+:root { --font-heading:"Jalnan Gothic",var(--font-ui); }
+:is(.topbar h1,.brand-link,.area-cover h2,.news-masthead h1,.qa-reader h1,.qa-group,.dialog-head h2,#pilot-title,#list-title) {
+  font-family:var(--font-heading); font-weight:400; font-synthesis:none; letter-spacing: normal;
+}
+:is(.reader-content,.qa-reader) p { font-size:1rem; line-height:1.7; }
+.qa-answer,.news-card .publisher,#address-dialog > p,#watch-dialog > p { line-height:1.65; }
+#address-lot,#search-input { font-size:1rem; }
+
+#guide-dialog { width:min(620px,calc(100% - 28px)); max-height:min(88dvh,calc(100dvh - 24px)); overflow:hidden; padding:0; color:#18364a; background:#fff; }
+#guide-dialog[open] { display:flex; flex-direction:column; }
+.guide-header { display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:1px solid #d9e5eb; padding:16px 24px; background:#f3f8fc; }
+#guide-dialog .guide-eyebrow { font-size:.875rem; font-weight:700; color:#325b74; margin:0 0 3px; }
+#guide-heading { font-family:var(--font-heading); font-weight:400; font-synthesis:none; font-size:clamp(1.5rem,4vw,1.875rem); color:#18364a; letter-spacing:normal; line-height:1.24; margin:0; }
+#guide-close { position:static; flex:none; min-width:60px; min-height:44px; padding:0 12px; border:1px solid #b9cbd5; border-radius:9px; background:white; box-shadow:none; font-size:.9375rem; color:#184f70; }
+#guide-close:hover,.guide-sources a:hover { background:#e8f2fa; }
+.guide-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:16px 24px 22px; }
+#guide-dialog :is(.guide-intro,.publication-note,.guide-disclaimer p,.guide-explained p) { margin:0; font-size:1rem; line-height:1.6; color:#354f5f; }
+#guide-dialog h3 { font-size:1.1875rem; font-weight:760; color:#18364a; margin:17px 0 9px; line-height:1.4; }
+#guide-dialog .publication-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+#guide-dialog .publication-grid > div { grid-template-columns:1fr; gap:5px; align-content:start; padding:11px 10px; background:#f0f6fa; border:1px solid #d8e7ee; border-radius:9px; }
+#guide-dialog .publication-grid dt { color:#365466; font-size:.9375rem; font-weight:650; }
+#guide-dialog .publication-grid dd { display:grid; gap:2px; overflow-wrap:anywhere; }
+#guide-dialog .publication-grid dd strong { font-size:1.2rem; font-weight:750; letter-spacing:-.012em; color:#173e56; }
+#guide-dialog .publication-count { font-size:.875rem; color:#365466; }
+#guide-dialog .publication-note { margin:9px 0; }
+#guide-dialog .publication-note + .publication-note { font-size:.9375rem; color:#455c68; }
+#guide-dialog .publication-details { padding:8px 11px; border:1px solid #d9e6ec; border-radius:9px; background:#fafcfd; }
+#guide-dialog .publication-details summary { min-height:36px; display:flex; align-items:center; gap:7px; justify-content:space-between; color:#205779; line-height:1.45; }
+#guide-dialog .publication-details summary::after { content:'+'; font-weight:650; }
+#guide-dialog .publication-details[open] summary::after { content:'−'; }
+#guide-dialog .publication-details small { margin:2px 0 0; font-size:.875rem; line-height:1.5; }
+#guide-dialog .guide-disclaimer { display:block; margin-top:16px; padding:10px 12px; border:0; border-radius:9px; background:#fff5e4; }
+#guide-dialog .guide-disclaimer strong { color:#604117; display:block; }
+#guide-dialog .guide-disclaimer p { color:#624719; margin-top:3px; }
+.guide-more { margin-top:12px; }
+.guide-more .guide-stages { margin:0; padding:0; border-top:1px solid #d9e5eb; }
+.guide-more .guide-stages summary { min-height:44px; color:#205779; line-height:1.6; list-style:none; }
+.guide-more .guide-stages summary::-webkit-details-marker { display:none; }
+.guide-explained { margin-bottom:10px; }
+.guide-explained dl { margin:7px 0 0; display:grid; gap:9px; font-size:1rem; line-height:1.55; }
+.guide-explained dt { color:#1c4158; font-weight:750; }
+.guide-explained dd { margin:2px 0 0; color:#354f5f; }
+#guide-dialog .guide-sources { display:flex; gap:6px 8px; margin-top:10px; }
+.guide-sources a { display:inline-flex; align-items:center; min-height:40px; padding:4px 9px; border:1px solid #d9e5eb; border-radius:7px; font-size:.9375rem; color:#215579; }
+#guide-dialog :is(.type-credit,.photo-credit) { font-size:.8125rem; line-height:1.5; color:#435b68; margin:8px 0 0; }
+@media(max-width:480px) {
+  .guide-header { padding:11px 15px; }
+  .guide-body { padding:13px 15px 17px; }
+  #guide-dialog { width:calc(100% - 20px); }
+  #guide-dialog .publication-grid { grid-template-columns:1fr; gap:5px; }
+  #guide-dialog .publication-grid > div { grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); align-items:baseline; padding:7px 9px; }
+  #guide-dialog .publication-grid dd { text-align:right; }
+  #guide-dialog .publication-grid dd strong { font-size:1.125rem; }
+}
+
+/* Address, data rows and long-form views use the easier-reading interface face. */
+#address-dialog > p,.buyer-row-body,.rule-body p { font-size:1rem; line-height:1.6; }
+.buyer-row-copy { font-size:1rem; line-height:1.45; }
+.buyer-row-title,.rule-name { font-size:.875rem; }
+.sub-card-field,.detail-section .metrics dd { font-size:1rem; line-height:1.55; }
+.sub-card-field { grid-template-columns:minmax(4.4em,auto) minmax(0,1fr); }
+.sub-card-field span { overflow-wrap:anywhere; }
+.rule-note,.rule-source small,#guide-dialog .guide-explained small { font-size:.875rem; line-height:1.55; }
+.news-card h3,.qa-list summary { line-height:1.5; }
+@media(max-width:370px) {
+  .topbar :is(h1,.brand-link) { font-size:.8125rem; }
+  .buyer-status { font-size:.6875rem; }
+}

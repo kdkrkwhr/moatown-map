@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=a5b110a64327';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=a5b110a64327';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=a5b110a64327';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=a5b110a64327';
-import {projectParams,setProjectPath} from './project-url.mjs?v=a5b110a64327';
+import {makeCheckCard} from './buyer-check.mjs?v=09e90d52b657';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=09e90d52b657';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=09e90d52b657';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=09e90d52b657';
+import {projectParams,setProjectPath} from './project-url.mjs?v=09e90d52b657';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=a5b110a64327';
-export {showReferencePin} from './map-engine.mjs?v=a5b110a64327';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=a5b110a64327';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=a5b110a64327';
-import {mountAddressLookup} from './address-reference.mjs?v=a5b110a64327';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=a5b110a64327';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=a5b110a64327';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=a5b110a64327';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=09e90d52b657';
+export {showReferencePin} from './map-engine.mjs?v=09e90d52b657';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=09e90d52b657';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=09e90d52b657';
+import {mountAddressLookup} from './address-reference.mjs?v=09e90d52b657';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=09e90d52b657';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=09e90d52b657';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=09e90d52b657';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -737,7 +737,10 @@ function prepareLoading(){
   $('detail-view').hidden=!isDetail;$('list-view').hidden=isDetail;
   $('search-input').disabled=$('district-filter').disabled=true;
   const guide=$('guide-dialog');
-  $('guide-open').onclick=()=>guide.showModal();$('guide-close').onclick=()=>guide.close();
+  const guideButton=$('guide-open');
+  guideButton.onclick=()=>guide.showModal();$('guide-close').onclick=()=>guide.close();
+  guide.addEventListener('close',()=>guideButton.focus({preventScroll:true}));
+  if(params.get('guide')==='1' && params.get('tool')!=='address')guide.showModal();
 }
 if(typeof document!=='undefined'){
   prepareLoading();

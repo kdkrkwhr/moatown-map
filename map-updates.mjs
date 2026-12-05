@@ -1,5 +1,5 @@
-import {projectUrl} from './project-url.mjs?v=a5b110a64327';
-import {sourceLabels} from './news.mjs?v=a5b110a64327';
+import {projectUrl} from './project-url.mjs?v=09e90d52b657';
+import {sourceLabels} from './news.mjs?v=09e90d52b657';
 
 const el=(tag,text,cls)=>{
   const node=document.createElement(tag);
@@ -48,10 +48,10 @@ function showRuns(container,log){
   if(!log)return;
   const first=log.runs[0];
   if(!first || log.unavailable){
-    container.append(el('p',log.unavailable?'자동 확인 기록을 불러오지 못했어요.':'공개된 자동 확인 기록이 아직 없어요.','publication-note'));
+    container.append(el('p',log.unavailable?'자동 확인 기록을 불러오지 못했어요.':'아직 공개된 출처 확인 기록이 없어요.','publication-note'));
     return;
   }
-  const details=el('details',null,'publication-details');details.append(el('summary','최근 자동 확인 기록'));
+  const details=el('details',null,'publication-details');details.append(el('summary','최근 출처 확인 기록'));
   const kst=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   for(const run of log.runs.slice(0,7)){
     const {sources,checked,failed,changes}=runSummary(run);
@@ -74,17 +74,22 @@ function showRuns(container,log){
 export function renderPublication(container,snapshot,report,log){
   const {checks,latestDate,recent}=publicationSummary(snapshot,report);
   const list=el('dl',null,'publication-grid');
-  function row(label,value){const item=el('div');item.append(el('dt',label),el('dd',value));list.append(item);}
-  row('지도 수록본',koreanDate(snapshot));
-  for(const feed of checks){
-    const status=feed.unavailable?'불러오지 못했어요':feed.date?koreanDate(feed.date)+' · '+feed.count+'건 수록':'수록일 미확인';
-    row(sourceLabels[feed.type]+' 수록본',status);
+  function row(label,value,note){
+    const item=el('div');const field=el('dd');
+    field.append(el('strong',value));
+    if(note)field.append(el('span',note,'publication-count'));
+    item.append(el('dt',label),field);list.append(item);
   }
-  container.replaceChildren(list,el('p','수록일은 파일을 갱신한 날이에요. 모든 출처를 오늘 확인했다거나, 새 소식이 없다는 뜻은 아니에요.','publication-note'));
+  row('지도 기준일',koreanDate(snapshot));
+  for(const feed of checks){
+    const status=feed.unavailable?'조회 실패':feed.date?koreanDate(feed.date):'자료 미확인';
+    row(sourceLabels[feed.type],status,feed.date?feed.count+'건 수록':null);
+  }
+  container.replaceChildren(list,el('p','기준일은 사이트에 자료를 반영한 날이에요. 출처별 확인 결과는 아래 기록에서 볼 수 있어요.','publication-note'));
   showRuns(container,log);
   if(recent.length){
     const details=el('details',null,'publication-details');
-    details.append(el('summary',koreanDate(latestDate)+'에 원문 확인한 소식 '+recent.length+'건'));
+    details.append(el('summary','최근 원문 확인 소식 '+recent.length+'건 · '+koreanDate(latestDate)));
     const entries=el('ul');
     for(const story of recent.slice(0,8)){
       const node=el('li'),link=el('a',story.title);
