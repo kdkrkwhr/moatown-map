@@ -2,6 +2,87 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-07T07:08:43+09:00",
+      "sources": [
+        {
+          "name": "서울시 모아타운 선정 명부",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 모아타운 대상지 취소현황",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시보 제4197호",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/detailview.do?cn_seq=27730",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운·모아주택 보도자료 검색",
+          "url": "https://www.seoul.go.kr/news/news_report.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운 고시공고 검색",
+          "url": "https://www.seoul.go.kr/news/news_notice.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 최근 공개자료",
+          "url": "https://cleanup.seoul.go.kr/cleanup/datasearch/index_more.do?moreKind=infoopen&cpage=1&pageSize=100",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 사업장 대장",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?cpage=1&pageSize=2000",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 정비사업 조합 입찰공고",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/lscr.do",
+          "status": "checked"
+        },
+        {
+          "name": "DART 최근공시 목록",
+          "url": "https://dart.fss.or.kr/dsac001/mainY.do",
+          "status": "checked"
+        },
+        {
+          "name": "나라장터 입찰공고",
+          "url": "https://www.g2b.go.kr/",
+          "status": "failed"
+        },
+        {
+          "name": "토지이음 모아타운·가로주택 고시 제목 검색",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
+          "status": "checked"
+        },
+        {
+          "name": "서울시보 발행 목록",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/list.do",
+          "status": "checked"
+        },
+        {
+          "name": "노원구보 발행 목록",
+          "url": "https://www.nowon.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1020",
+          "status": "checked"
+        },
+        {
+          "name": "동작구보 발행 목록",
+          "url": "https://www.dongjak.go.kr/portal/bbs/B0000031/list.do?menuNo=200108",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 10월 2주 자치구 정비사업 고시",
+          "url": "https://news.seoul.go.kr/citybuild/archives/543031",
+          "status": "checked"
+        }
+      ],
+      "published_changes": 3
+    },
+    {
       "checked_at": "2026-12-06T07:05:53+09:00",
       "sources": [
         {

@@ -1,8 +1,41 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-06",
+  "collected_on": "2026-12-07",
   "items": [
+    {
+      "id": "official-e451b77e74fdefab",
+      "title": "방화2동 592-1 A-2, 임시총회 개최 공고 등록",
+      "source": "정비사업 정보몽땅 · 방화2동 A-2 조합 공개자료",
+      "published_on": "2026-12-05",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11500-900001603&cafeId=500900001603p54&othbcIemSn=194",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-007",
+          "zone_id": "mz-seoul-11000uq120ps202503310024",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "id": "official-31a80634249e8165",
+      "title": "면목본동 3구역, 감정평가법인 용역 계약 등록",
+      "source": "정비사업 정보몽땅 · 면목본동 3구역 조합 공개자료",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11260-900001271&cafeId=260900001271F22&othbcIemSn=169",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-012",
+          "zone_id": "mz-seoul-11000uq120ps202505310448",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07",
+      "event_on": "2026-09-04"
+    },
     {
       "id": "official-57a1f3b021377e60",
       "title": "망원동 459 A-7, 소규모주택정비사업 기금 융자약정서 등록",
@@ -758,6 +791,25 @@
       "notice_number": "서울특별시 고시 제2026-563호",
       "notice_on": "2026-10-08",
       "verified_on": "2026-11-27"
+    },
+    {
+      "id": "official-4d5cef848dab18fa",
+      "title": "방화2동 592-1 A-2, 10월 7일 조합설립인가 및 지형도면 고시",
+      "source": "강서구 고시 · 서울시 10월 2주 구보",
+      "published_on": "2026-10-07",
+      "url": "https://news.seoul.go.kr/citybuild/archives/543031",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-007",
+          "zone_id": "mz-seoul-11000uq120ps202503310024",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07",
+      "event_on": "2026-10-07",
+      "notice_number": "강서구 고시 제2026-123호",
+      "notice_on": "2026-10-07"
     },
     {
       "id": "official-1f572ab8bcaa8374",

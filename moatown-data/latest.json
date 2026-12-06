@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-05",
+  "snapshot_date": "2026-12-07",
   "timezone": "Asia/Seoul",
   "coverage": {
     "status": "partial",
@@ -81,7 +81,7 @@
   },
   "files": {
     "towns": "snapshots/2026-12-04/towns.json",
-    "zones": "snapshots/2026-12-05/zones.json",
+    "zones": "snapshots/2026-12-07/zones.json",
     "boundaries": "snapshots/2026-12-02/boundaries.geojson",
     "excluded": "snapshots/2026-11-27/citywide-links/excluded.json",
     "parcel_index": "addresses/index.json",
@@ -403,7 +403,7 @@
       "notice_number": "서울특별시 공고 제2026-2810호"
     }
   },
-  "checked_on": "2026-12-05",
+  "checked_on": "2026-12-07",
   "pilot_3d": {
     "town_ids": [
       "mt-2026-extra-001",
@@ -671,7 +671,7 @@
     ],
     "hashes": {
       "towns": "f90540b31cdc0c9305fd2eab1a795d15338c3e1843aea331b0634c843b2ed61b",
-      "zones": "570c276d72502b43d53990e6de5d6ed4d5e751b8e63024ec6d3f7d0f4a22f19b",
+      "zones": "940da2284a3709384a9db5c1e7bbd85c90dade2b2238dff93ad302b4683ad5a9",
       "boundaries": "065853decf482b98f753aebba05dfffa886fdc8806ea21b384cf13eb6bf00a0f",
       "buildings": "69aacb7739ee9875ff6574220f0d8703662a0ef6bedc245a1ed57fed20bc2393",
       "pilot_plans": "356e909dd659cc5046716573b8e5ef30ee1a1f14fa5b1d1297245d6389d2c633",
