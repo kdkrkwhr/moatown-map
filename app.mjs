@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=09e90d52b657';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=09e90d52b657';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=09e90d52b657';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=09e90d52b657';
-import {projectParams,setProjectPath} from './project-url.mjs?v=09e90d52b657';
+import {makeCheckCard} from './buyer-check.mjs?v=65f8bfda32a1';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=65f8bfda32a1';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=65f8bfda32a1';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=65f8bfda32a1';
+import {projectParams,setProjectPath} from './project-url.mjs?v=65f8bfda32a1';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=09e90d52b657';
-export {showReferencePin} from './map-engine.mjs?v=09e90d52b657';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=09e90d52b657';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=09e90d52b657';
-import {mountAddressLookup} from './address-reference.mjs?v=09e90d52b657';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=09e90d52b657';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=09e90d52b657';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=09e90d52b657';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=65f8bfda32a1';
+export {showReferencePin} from './map-engine.mjs?v=65f8bfda32a1';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=65f8bfda32a1';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=65f8bfda32a1';
+import {mountAddressLookup} from './address-reference.mjs?v=65f8bfda32a1';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=65f8bfda32a1';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=65f8bfda32a1';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=65f8bfda32a1';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -294,6 +294,12 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     if(url.href!==location.href) history[replace?'replaceState':'pushState'](null,'',url);
   }
   const sheetSize=get('sheet-size');
+  const widthButton=get('detail-width');
+  widthButton.addEventListener('click',()=>{
+    const wide=widthButton.getAttribute('aria-pressed')!=='true';
+    widthButton.setAttribute('aria-pressed',String(wide));
+    widthButton.title=wide?'상세 패널 폭 줄이기':'상세 패널 넓히기';
+  });
   function setSheetHeight(height){
     displaySheetHeight(height);
     updateSheetLabel();

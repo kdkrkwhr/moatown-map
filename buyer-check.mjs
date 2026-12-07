@@ -1,4 +1,4 @@
-import {projectUrl} from './project-url.mjs?v=09e90d52b657';
+import {projectUrl} from './project-url.mjs?v=65f8bfda32a1';
 
 const permitIndex='https://land.seoul.go.kr/land/other/appointStatusSeoul.do';
 const landUse='https://www.eum.go.kr/web/ar/lu/luLandDet.jsp';

@@ -1,4 +1,4 @@
-import {dayNumber,projectEvents,contractorProcedure} from './detail-format.mjs?v=09e90d52b657';
+import {dayNumber,projectEvents,contractorProcedure} from './detail-format.mjs?v=65f8bfda32a1';
 
 export const managementFilters=[
   ['selected','선정 대상지 전체'],['draft','관리계획 수립 중'],['approved','관리계획 승인'],
