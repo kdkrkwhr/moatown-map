@@ -2,6 +2,77 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-08T07:04:18+09:00",
+      "sources": [
+        {
+          "name": "서울시 모아타운 선정 명부",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "정비사업 정보몽땅 대상지 취소현황",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시보 발행 목록",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/list.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 보도자료",
+          "url": "https://www.seoul.go.kr/news/news_report.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 고시·공고",
+          "url": "https://www.seoul.go.kr/news/news_notice.do",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 최근 공개자료 및 기존 사업장 101곳 공개 목록",
+          "url": "https://cleanup.seoul.go.kr/cleanup/datasearch/index_more.do?moreKind=infoopen&cpage=1&pageSize=100",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 사업장 대장",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?cpage=1&pageSize=2000",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 조합 입찰공고",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/lscr.do",
+          "status": "checked"
+        },
+        {
+          "name": "토지이음 최근 고시 목록",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
+          "status": "checked"
+        },
+        {
+          "name": "마포구 고시공고 목록",
+          "url": "https://www.mapo.go.kr/site/main/nPortal/list?bcId=2",
+          "status": "checked"
+        },
+        {
+          "name": "구로구 고시공고 목록",
+          "url": "https://www.guro.go.kr/www/selectBbsNttList.do?bbsNo=663",
+          "status": "checked"
+        },
+        {
+          "name": "DART 최근공시 목록 · 12월 4일·7일",
+          "url": "https://dart.fss.or.kr/dsac001/mainY.do",
+          "status": "checked"
+        },
+        {
+          "name": "나라장터 입찰공고",
+          "url": "https://www.g2b.go.kr/",
+          "status": "failed"
+        }
+      ],
+      "published_changes": 3
+    },
+    {
       "checked_at": "2026-12-07T09:15:15+09:00",
       "sources": [
         {
