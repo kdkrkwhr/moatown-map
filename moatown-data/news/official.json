@@ -103,6 +103,102 @@
       "verified_on": "2026-12-05"
     },
     {
+      "id": "official-b868a92720280056",
+      "title": "천연동 89-16, 사업시행계획안 통합심의 의결조서 수신 기록 공개",
+      "source": "정비사업 정보몽땅 · 천연동 89-16 사업장",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=410900001351X74&searchCode=SJ&searchValue=%ED%86%B5%ED%95%A9%EC%8B%AC%EC%9D%98%20%EB%B3%B8%EC%9C%84%EC%9B%90%ED%9A%8C%20%EC%8B%AC%EC%9D%98%EC%9D%98%EA%B2%B0%EC%A1%B0%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-083",
+          "zone_id": "mz-plan-606937-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "id": "official-612af6eaf44cfcd8",
+      "title": "성산동 A-4, 세입자 조사 공고와 손실보상 신청 안내 공개",
+      "source": "정비사업 정보몽땅 · 성산동 200-258 조합",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001466w25&searchCode=SJ&searchValue=%EC%84%B8%EC%9E%85%EC%9E%90",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-030",
+          "zone_id": "mz-plan-584518-a-4",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "id": "official-9efe04077af40581",
+      "title": "중동 78, 통합심의 조치계획서 제출기한 연장 요청 공개",
+      "source": "정비사업 정보몽땅 · 중동 78 조합",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%ED%86%B5%ED%95%A9%EC%8B%AC%EC%9D%98%20%EA%B4%80%EB%A0%A8%20%EC%A1%B0%EC%B9%98%EA%B3%84%ED%9A%8D%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-033",
+          "zone_id": "mz-seoul-11000uq120ps202505310585",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "id": "official-59b6a3c4a95ac1ae",
+      "title": "신창동 76-1 조합, 2026년 정기총회 공고 등록",
+      "source": "정비사업 정보몽땅 · 신창동 76-1 조합",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=170900001315p91&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-2026-extra-002",
+          "zone_id": "mz-linked-extra-002-01",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "id": "official-207eaa9d1dd0c141",
+      "title": "번동 1구역, 콘크리트 기온보정강도 적용 및 공사비 반영 재협의 요청 공개",
+      "source": "정비사업 정보몽땅 · 번동1구역 조합",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59&searchCode=SJ&searchValue=%EB%8F%84%EA%B8%89%EA%B8%88%EC%95%A1%20%EB%B0%98%EC%98%81%20%EC%9E%AC%ED%98%91%EC%9D%98",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-info-305900000750u59",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "id": "official-3461e457e2e2f32c",
+      "title": "번동 5구역, 콘크리트 기온보정강도 적용 및 공사비 반영 재협의 요청 공개",
+      "source": "정비사업 정보몽땅 · 번동5구역 조합",
+      "published_on": "2026-12-04",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=%EB%8F%84%EA%B8%89%EA%B8%88%EC%95%A1%20%EB%B0%98%EC%98%81%20%EC%9E%AC%ED%98%91%EC%9D%98",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310174",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
       "id": "official-1bb90091efb29eee",
       "title": "사당동 A-2-2 신남성연립, 조합원 변경인가 고시",
       "source": "동작구보 제2032호 4쪽",
@@ -554,6 +650,23 @@
         }
       ],
       "notice_number": "2026-1573"
+    },
+    {
+      "id": "official-6f1f77db02b92ad0",
+      "title": "면목역4구역, 조합 정관·조합원 변경인가 고시",
+      "source": "중랑구",
+      "published_on": "2026-11-12",
+      "url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/167105.do?menuNo=200480",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310439",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07",
+      "notice_number": "중랑구 고시 제2026-127호"
     },
     {
       "id": "official-42f6c58faf577c3e",
@@ -1201,6 +1314,24 @@
       "notice_number": "서울특별시 공고 제2026-2452호",
       "notice_on": "2026-08-27",
       "verified_on": "2026-11-27"
+    },
+    {
+      "id": "official-261c21d0d8bb4af8",
+      "title": "면목본동 3구역, 8월 변경인가로 사업구역 9,343.78㎡에서 16,534.99㎡로 확장",
+      "source": "중랑구",
+      "published_on": "2026-08-27",
+      "url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-012",
+          "zone_id": "mz-seoul-11000uq120ps202505310448",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-07",
+      "notice_number": "중랑구 고시 제2026-98호",
+      "notice_on": "2026-08-27"
     },
     {
       "id": "official-21f0635d8f1fce17",

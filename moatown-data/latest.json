@@ -105,7 +105,7 @@
     "sinwol_design": "plans/sinwol/design-evidence.json",
     "sinwol_layout": "plans/sinwol/a3-layout.geojson",
     "pilot_plans": "snapshots/2026-11-25/pilot-plans.json",
-    "review": "snapshots/2026-12-05/review.json",
+    "review": "snapshots/2026-12-07/review.json",
     "registry_heights": "buildings/registry-heights.json",
     "unplaced_programs": "plans/unplaced-programs.json",
     "beon_public_space": "plans/beon/public-space.geojson",
@@ -671,7 +671,7 @@
     ],
     "hashes": {
       "towns": "f90540b31cdc0c9305fd2eab1a795d15338c3e1843aea331b0634c843b2ed61b",
-      "zones": "940da2284a3709384a9db5c1e7bbd85c90dade2b2238dff93ad302b4683ad5a9",
+      "zones": "909e67ec903e44dd83fb8d1e1dc485bfeb4beedab90f8977ee0a13200c5b704b",
       "boundaries": "065853decf482b98f753aebba05dfffa886fdc8806ea21b384cf13eb6bf00a0f",
       "buildings": "69aacb7739ee9875ff6574220f0d8703662a0ef6bedc245a1ed57fed20bc2393",
       "pilot_plans": "356e909dd659cc5046716573b8e5ef30ee1a1f14fa5b1d1297245d6389d2c633",

@@ -1,5 +1,13 @@
 # 데이터 출처와 수집 범위
 
+## 2026.12.07 오전 추가 확인
+
+- 오전 9시 15분 기준, 지도에 연결된 정비사업 정보몽땅 사업장 108곳의 최근 공개 목록을 조회해 12월 4~7일 등록·결재·수정 기록을 확인했다. 오전 7시 배포분과 대조해 세부구역 9곳을 보강하고 공식 소식 8건, 언론 소식 1건을 추가했다. 소식의 날짜는 원문 공개일이며 과거 고시·총회의 인가일과 개최일은 별도로 기록했다. [조회 기록](../moatown-data/updates/checks.json)
+- 면목본동 3구역은 중랑구보 제2814호 PDF 4~5쪽에서 8월 25일 조합설립변경인가, 8월 27일 고시, 면적 **9,343.78㎡ → 16,534.99㎡**를 확인했다. 지도 참고 도형은 약 9,258㎡로 확장 전 면적에 가까워 상세 화면에서 차이를 표시한다. 면목역4구역은 11월 12일 조합 정관·조합원 변경인가 고시를 연결했다. 같은 구보의 면목역6구역 고시는 서두와 본문의 구역명이 다르고 지번·면적도 기존 도형과 달라 면적 적용을 보류했다. [중랑구보 제2814호](https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480) · [제2825호 PDF 6~7쪽](https://www.jungnang.go.kr/portal/bbs/view/B0000120/167105.do?menuNo=200480)
+- 천연동 89-16은 구의회에서 확인된 통합심의 신청과 서울시의 11월 12일 본위원회 심의상정안을 연결했다. 사업장에는 11월 25일자 의결조서가 12월 4일 공개됐으며 해당 안건의 가결 여부와 조건은 확인되지 않았다. 자양동 646은 광진구 고시 제2026-64호 5항의 8월 31일 인가와 9월 1일 고시를 구분해 5월 창립총회부터 11월 임시총회까지의 일정을 보강했다. [구의회 회의록](https://ams.sdmcouncil.go.kr/assem/viewer.do?minId=9348) · [천연동 심의상정안](https://opengov.seoul.go.kr/sanction/37408537) · [천연동 사업장 수신 목록](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=410900001351X74) · [광진구 고시](https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=642004)
+- 성산동 A-4의 세입자 조사·손실보상 신청 안내, 중동 78의 통합심의 조치계획서 제출기한 연장 요청과 조합원 총회 공고, 신창동 76-1의 정기총회 공고를 연결했다. 번동 1·5구역의 12월 1일자 수신 문서는 기온보정강도 적용 및 도급금액 재협의 요청이며 계약 변경 금액은 미확인이다. [성산동 A-4](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001466w25&searchCode=SJ&searchValue=세입자) · [중동 78](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99) · [신창동 76-1](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=170900001315p91) · [번동 1구역](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59) · [번동 5구역](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48)
+- 12월 7일 서울시 주택실장 인터뷰에 나온 ‘2031년까지 모아주택 4만 호 착공’은 서울 전체 정책 목표로 수록했다. [대한경제 인터뷰](https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612021315107710647)
+
 ## 2026.12.07 방화2동 A-2 조합설립인가 보완과 조합 공개자료
 
 - [강서구 고시 제2026-123호 · 서울시 10월 2주 구보](https://news.seoul.go.kr/citybuild/archives/543031) 원문에서 방화동 583-51 일대 A-2구역의 조합설립인가일과 고시일이 10월 7일임을 확인했다. 7월 자료의 ‘조합설립 진행 중’을 ‘조합설립인가’로 정정했다. 고시 사업범위와 기존 참고 경계·관리계획 수치는 같은 범위로 단정하지 않아 변경하지 않았다.

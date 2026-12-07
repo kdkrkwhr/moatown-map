@@ -208,6 +208,16 @@
         "observation_date": "2026-11-24",
         "scope": "번동1구역",
         "note": "정비사업 정보몽땅 건축계획 공개 당시의 층수·높이·용적률."
+      },
+      "construction_correspondence": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59&searchCode=SJ&searchValue=%EB%8F%84%EA%B8%89%EA%B8%88%EC%95%A1%20%EB%B0%98%EC%98%81%20%EC%9E%AC%ED%98%91%EC%9D%98",
+        "source_as_of": "2026-12-01",
+        "scope": "번동 1구역",
+        "note": "콘크리트 기온보정강도 적용 및 도급금액 반영 재협의 요청이 수신 목록에 올라왔다. 계약금액 변경 여부와 금액은 미확인.",
+        "checked_on": "2026-12-07",
+        "registered_on": "2026-12-04",
+        "published_on": "2026-12-04"
       }
     },
     "limitations": [
@@ -345,7 +355,7 @@
       "address_source_url": "https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20261014155938_38180.pdf#page=76",
       "match_method": "exact_district_legal_dong_lot_and_unique_pnu"
     },
-    "last_verified_at": "2026-11-25",
+    "last_verified_at": "2026-12-07",
     "aging_rate": 81,
     "aging_criteria": "2026년 기준 사용승인 후 30년 이상으로 확인된 동수 ÷ 참고 경계 내부 전체 수록 동수",
     "aging_reference": {
@@ -362,7 +372,16 @@
       "checked_on": "2026-12-02",
       "evidence": "registered_buildings_inside_reference_boundary",
       "registry_supplement": "buildings/registry-heights.json"
-    }
+    },
+    "official_links": [
+      {
+        "title": "시공 현장 · 기온보정강도 적용 및 도급금액 재협의 요청",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59&searchCode=SJ&searchValue=%EB%8F%84%EA%B8%89%EA%B8%88%EC%95%A1%20%EB%B0%98%EC%98%81%20%EC%9E%AC%ED%98%91%EC%9D%98",
+        "date": "2026-12-04",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "mz-seoul-11000uq120ps202503310030",
@@ -2479,6 +2498,15 @@
         "published_on": "2026-12-02",
         "attachment_url": "https://news.seoul.go.kr/citybuild/files/2026/09/6b0fa3a4818893.53832307.xlsx",
         "registered_address": "면목본동 99-41번지 일대"
+      },
+      "association_amendment_notice": {
+        "kind": "district_association_notice",
+        "source_url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/167105.do?menuNo=200480",
+        "source_as_of": "2026-11-12",
+        "scope": "면목역4구역 · 면목동 99-41",
+        "note": "중랑구보 제2825호 PDF 6쪽. 사업시행면적 17,130.42㎡. 변경 사항은 조합 정관과 조합원으로 별도 인가일은 기재되지 않았다.",
+        "checked_on": "2026-12-07",
+        "notice_number": "중랑구 고시 제2026-127호"
       }
     },
     "sources": {},
@@ -2527,6 +2555,13 @@
         "date": "2026-12-02",
         "evidence": "seoul_district_project_status",
         "checked_on": "2026-12-04"
+      },
+      {
+        "title": "면목역4구역 조합 정관·조합원 변경인가 고시 (PDF 6쪽)",
+        "url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/167105.do?menuNo=200480",
+        "date": "2026-11-12",
+        "evidence": "district_association_notice",
+        "checked_on": "2026-12-07"
       }
     ],
     "representative_point": {
@@ -2568,7 +2603,7 @@
       "registry_supplement": "buildings/registry-heights.json"
     },
     "project_area_label": "사업시행면적 (서울시 10월 집계)",
-    "last_verified_at": "2026-12-04"
+    "last_verified_at": "2026-12-07"
   },
   {
     "id": "mz-seoul-11000uq120ps202505310440",
@@ -2988,9 +3023,9 @@
     "id": "mz-seoul-11000uq120ps202505310448",
     "town_id": "mt-202603-public-012",
     "name": "면목본동 3구역 가로주택정비사업",
-    "stage": "조합설립인가",
+    "stage": "조합설립변경인가",
     "project_type": "가로주택정비",
-    "project_area_m2": 16534,
+    "project_area_m2": 16534.99,
     "planned_units_total": 259,
     "max_floors_above_ground": null,
     "floors_below_ground": null,
@@ -3021,16 +3056,16 @@
         "pnu": "1126010100101070033"
       },
       "stage": {
-        "kind": "seoul_small_housing_register",
-        "source_url": "https://data.seoul.go.kr/dataList/OA-23113/S/1/datasetView.do",
-        "source_as_of": "2026-10-13",
-        "checked_on": "2026-11-24",
-        "row_id": "8677.00",
-        "address": "면목본동 107-33번지 일대",
-        "source_feature_id": "11000UQ120PS202505310448",
-        "pnu": "1126010100101070033",
-        "raw_stage": "조합설립인가",
-        "milestone_date": "2024-06-03"
+        "kind": "district_association_notice",
+        "source_url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480",
+        "source_as_of": "2026-08-27",
+        "scope": "면목본동3구역 · 면목동 107-33",
+        "note": "중랑구보 제2814호 PDF 4~5쪽. 사업구역을 확장하고 조합원 및 임원 등을 변경했다.",
+        "checked_on": "2026-12-07",
+        "notice_number": "중랑구 고시 제2026-98호",
+        "approval_date": "2026-08-25",
+        "prior_area_sqm": 9343.78,
+        "approved_area_sqm": 16534.99
       },
       "metrics": {
         "kind": "project_disclosure",
@@ -3047,17 +3082,43 @@
         "observation_date": "2026-11-24"
       },
       "project_area_m2": {
-        "kind": "seoul_district_project_status",
-        "source_url": "https://news.seoul.go.kr/citybuild/archives/541996",
-        "source_as_of": "2026-10-31",
-        "scope": "면목본동 3구역 가로주택정비사업",
-        "note": "서울시가 자치구에서 취합한 10월 말 사업시행자별 현황. 집계일과 개별 심의·인가일은 구분한다.",
-        "checked_on": "2026-12-04",
-        "table": "진행중",
-        "source_row": 209,
-        "published_on": "2026-12-02",
-        "attachment_url": "https://news.seoul.go.kr/citybuild/files/2026/09/6b0fa3a4818893.53832307.xlsx",
-        "registered_address": "면목본동 107-33번지 일대"
+        "kind": "district_association_notice",
+        "source_url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480",
+        "source_as_of": "2026-08-27",
+        "scope": "면목본동3구역 · 면목동 107-33",
+        "note": "중랑구보 제2814호 PDF 4~5쪽. 사업구역을 확장하고 조합원 및 임원 등을 변경했다.",
+        "checked_on": "2026-12-07",
+        "notice_number": "중랑구 고시 제2026-98호",
+        "approval_date": "2026-08-25",
+        "prior_area_sqm": 9343.78,
+        "approved_area_sqm": 16534.99,
+        "previous_city_summary": {
+          "area_sqm": 16534,
+          "kind": "seoul_district_project_status",
+          "source_url": "https://news.seoul.go.kr/citybuild/archives/541996",
+          "source_as_of": "2026-10-31",
+          "scope": "면목본동 3구역 가로주택정비사업",
+          "note": "서울시가 자치구에서 취합한 10월 말 사업시행자별 현황. 집계일과 개별 심의·인가일은 구분한다.",
+          "checked_on": "2026-12-04",
+          "table": "진행중",
+          "source_row": 209,
+          "published_on": "2026-12-02",
+          "attachment_url": "https://news.seoul.go.kr/citybuild/files/2026/09/6b0fa3a4818893.53832307.xlsx",
+          "registered_address": "면목본동 107-33번지 일대"
+        }
+      },
+      "previous_stage": {
+        "kind": "seoul_small_housing_register",
+        "source_url": "https://data.seoul.go.kr/dataList/OA-23113/S/1/datasetView.do",
+        "source_as_of": "2026-10-13",
+        "checked_on": "2026-11-24",
+        "row_id": "8677.00",
+        "address": "면목본동 107-33번지 일대",
+        "source_feature_id": "11000UQ120PS202505310448",
+        "pnu": "1126010100101070033",
+        "raw_stage": "조합설립인가",
+        "milestone_date": "2024-06-03",
+        "label": "조합설립인가"
       }
     },
     "sources": {},
@@ -3140,7 +3201,7 @@
       "evidence": "registered_buildings_inside_reference_boundary",
       "registry_supplement": "buildings/registry-heights.json"
     },
-    "project_area_label": "사업시행면적 (서울시 10월 집계)",
+    "project_area_label": "변경인가 면적 (지도는 확장 전 참고 경계)",
     "official_links": [
       {
         "title": "서울시 가로주택정비사업 현황 · 10월 말 사업시행면적",
@@ -3148,9 +3209,33 @@
         "date": "2026-12-02",
         "evidence": "seoul_district_project_status",
         "checked_on": "2026-12-04"
+      },
+      {
+        "title": "중랑구보 제2814호 · 변경인가 16,534.99㎡ 및 확장 지형도면 (PDF 4~5쪽)",
+        "url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480",
+        "date": "2026-08-27",
+        "evidence": "district_association_notice",
+        "checked_on": "2026-12-07"
       }
     ],
-    "last_verified_at": "2026-12-04"
+    "last_verified_at": "2026-12-07",
+    "timeline": [
+      {
+        "stage": "조합설립인가",
+        "date": "2024-06-03",
+        "source_url": "https://data.seoul.go.kr/dataList/OA-23113/S/1/datasetView.do"
+      },
+      {
+        "stage": "사업구역 확장 조합설립변경인가",
+        "date": "2026-08-25",
+        "source_url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480"
+      },
+      {
+        "stage": "변경인가 및 지형도면 고시",
+        "date": "2026-08-27",
+        "source_url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480"
+      }
+    ]
   },
   {
     "id": "mz-seoul-11000uq120ps202505310449",
@@ -5168,6 +5253,16 @@
         "observation_date": "2026-11-24",
         "scope": "번동5구역 가로주택정비사업",
         "note": "정비사업 정보몽땅 건축계획 공개 당시의 층수·높이·용적률."
+      },
+      "construction_correspondence": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=%EB%8F%84%EA%B8%89%EA%B8%88%EC%95%A1%20%EB%B0%98%EC%98%81%20%EC%9E%AC%ED%98%91%EC%9D%98",
+        "source_as_of": "2026-12-01",
+        "scope": "번동 5구역",
+        "note": "콘크리트 기온보정강도 적용 및 도급금액 반영 재협의 요청이 수신 목록에 올라왔다. 계약금액 변경 여부와 금액은 미확인.",
+        "checked_on": "2026-12-07",
+        "registered_on": "2026-12-03",
+        "published_on": "2026-12-04"
       }
     },
     "sources": {
@@ -5296,7 +5391,7 @@
       "address_source_url": "https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20261014155938_38180.pdf#page=76",
       "match_method": "exact_district_legal_dong_lot_and_unique_pnu"
     },
-    "last_verified_at": "2026-11-25",
+    "last_verified_at": "2026-12-07",
     "aging_rate": 74.1,
     "aging_criteria": "2026년 기준 사용승인 후 30년 이상으로 확인된 동수 ÷ 참고 경계 내부 전체 수록 동수",
     "aging_reference": {
@@ -5313,7 +5408,16 @@
       "checked_on": "2026-12-02",
       "evidence": "registered_buildings_inside_reference_boundary",
       "registry_supplement": "buildings/registry-heights.json"
-    }
+    },
+    "official_links": [
+      {
+        "title": "시공 현장 · 기온보정강도 적용 및 도급금액 재협의 요청",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=%EB%8F%84%EA%B8%89%EA%B8%88%EC%95%A1%20%EB%B0%98%EC%98%81%20%EC%9E%AC%ED%98%91%EC%9D%98",
+        "date": "2026-12-04",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "mz-seoul-11000uq120ps202505310290",
@@ -6994,6 +7098,23 @@
         "published_on": "2026-12-02",
         "attachment_url": "https://news.seoul.go.kr/citybuild/files/2026/09/6b0fa3a4818893.53832307.xlsx",
         "registered_address": "중동 78번지 일대"
+      },
+      "review_correspondence": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%ED%86%B5%ED%95%A9%EC%8B%AC%EC%9D%98%20%EA%B4%80%EB%A0%A8%20%EC%A1%B0%EC%B9%98%EA%B3%84%ED%9A%8D%EC%84%9C",
+        "source_as_of": "2026-11-30",
+        "scope": "중동 78 조합",
+        "note": "11월 27일 통합심의 조치계획서 제출 촉구 공문을 받고 30일 제출기한 연장을 요청했다. 기한 연장 승인 및 심의 결과는 미확인.",
+        "checked_on": "2026-12-07",
+        "published_on": "2026-12-04"
+      },
+      "meeting_notice": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%EC%A0%9C3%EC%B0%A8%20%EC%A1%B0%ED%95%A9%EC%9B%90%20%EC%B4%9D%ED%9A%8C%20%EA%B0%9C%EC%B5%9C%EA%B3%B5%EA%B3%A0",
+        "source_as_of": "2026-12-04",
+        "scope": "중동 78 조합",
+        "note": "제3차 조합원 총회 개최공고 등록. 개최 예정일과 의결 결과는 공개 목록에서 확인되지 않는다.",
+        "checked_on": "2026-12-07"
       }
     },
     "registered_address": "중동 78번지 일대",
@@ -7057,7 +7178,7 @@
       "evidence": "registered_buildings_inside_reference_boundary",
       "registry_supplement": "buildings/registry-heights.json"
     },
-    "last_verified_at": "2026-12-04",
+    "last_verified_at": "2026-12-07",
     "project_area_m2": 5220,
     "project_area_label": "사업시행면적 (서울시 10월 집계)",
     "official_links": [
@@ -7067,6 +7188,20 @@
         "date": "2026-12-02",
         "evidence": "seoul_district_project_status",
         "checked_on": "2026-12-04"
+      },
+      {
+        "title": "통합심의 조치계획서 제출 촉구·제출기한 연장 요청",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%ED%86%B5%ED%95%A9%EC%8B%AC%EC%9D%98%20%EA%B4%80%EB%A0%A8%20%EC%A1%B0%EC%B9%98%EA%B3%84%ED%9A%8D%EC%84%9C",
+        "date": "2026-12-04",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
+      },
+      {
+        "title": "중동 78 조합 · 제3차 조합원 총회 개최공고",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%EC%A0%9C3%EC%B0%A8%20%EC%A1%B0%ED%95%A9%EC%9B%90%20%EC%B4%9D%ED%9A%8C%20%EA%B0%9C%EC%B5%9C%EA%B3%B5%EA%B3%A0",
+        "date": "2026-12-04",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
       }
     ]
   },
@@ -21191,7 +21326,7 @@
     "name": "천연동 A-1구역",
     "drawing_code": "A-1",
     "project_type": "가로주택정비",
-    "stage": "사업시행자 지정",
+    "stage": "통합심의 신청",
     "registered_address": "천연동 89-16",
     "project_area_m2": 16799,
     "planned_units_total": 506,
@@ -21260,12 +21395,19 @@
         "note": "조합 공개 사업개요 기준이며 게시 기준일과 최종 인가안 일치 여부는 미확인이다."
       },
       "stage": {
-        "kind": "association_milestone_register",
-        "source_url": "https://cleanup.seoul.go.kr/cafe/mainIndx/cleanup-prtnelapse/vscr.do?cafeId=410900001351X74&bsnsPk=11410-900001351",
-        "source_as_of": "2025-08-27",
-        "checked_on": "2026-11-25",
-        "note": "천연동 89-16 가로주택정비사업의 사업시행자지정 추진경과에 기록된 인가일. 7월 2일 접수, 8월 27일 인가.",
-        "approval_date": "2025-08-27"
+        "kind": "municipal_review_agenda",
+        "source_url": "https://opengov.seoul.go.kr/sanction/37408537",
+        "source_as_of": "2026-11-12",
+        "scope": "천연동 89-16 가로주택정비사업",
+        "note": "9월 10일 구의회에서 구청이 심의 신청 접수를 설명했다. 11월 12일 서울시가 관리계획 변경 및 사업시행계획(안)의 본위원회 심의상정(안)을 생산했다. 정확한 신청일과 의결 조건은 미확인.",
+        "checked_on": "2026-12-07",
+        "document_number": "모아주택과-6078",
+        "supporting_sources": [
+          {
+            "title": "서대문구의회 9월 10일 행정사무감사 회의록",
+            "url": "https://ams.sdmcouncil.go.kr/assem/viewer.do?minId=9348"
+          }
+        ]
       },
       "selected_contractor": {
         "note": "천연동 89-16 가로주택정비사업이 9월 12일 전체회의에서 SK에코플랜트를 시공자로 선정했다. 사업시행자 공개목록에도 같은 날 제3차 토지등소유자 전체회의를 기록했다. 11월 25일 별도 수주 보도에서 같은 지번의 시공사를 재확인했다.",
@@ -21298,9 +21440,27 @@
         "published_on": "2026-12-02",
         "attachment_url": "https://news.seoul.go.kr/citybuild/files/2026/09/6b0fa3a4818893.53832307.xlsx",
         "registered_address": "천연동 89-16 일대"
+      },
+      "previous_stage": {
+        "kind": "association_milestone_register",
+        "source_url": "https://cleanup.seoul.go.kr/cafe/mainIndx/cleanup-prtnelapse/vscr.do?cafeId=410900001351X74&bsnsPk=11410-900001351",
+        "source_as_of": "2025-08-27",
+        "checked_on": "2026-11-25",
+        "note": "천연동 89-16 가로주택정비사업의 사업시행자지정 추진경과에 기록된 인가일. 7월 2일 접수, 8월 27일 인가.",
+        "approval_date": "2025-08-27",
+        "label": "사업시행자 지정"
+      },
+      "review_correspondence": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=410900001351X74&searchCode=SJ&searchValue=%ED%86%B5%ED%95%A9%EC%8B%AC%EC%9D%98%20%EB%B3%B8%EC%9C%84%EC%9B%90%ED%9A%8C%20%EC%8B%AC%EC%9D%98%EC%9D%98%EA%B2%B0%EC%A1%B0%EC%84%9C",
+        "source_as_of": "2026-11-25",
+        "scope": "천연동 89-16 사업장",
+        "note": "사업장 수신 목록에 제3차 소규모주택정비 통합심의 본위원회 심의의결조서가 등재됐다. 공개 목록에는 개별 안건의 가결 여부와 조건이 없다.",
+        "checked_on": "2026-12-07",
+        "published_on": "2026-12-04"
       }
     },
-    "last_verified_at": "2026-12-04",
+    "last_verified_at": "2026-12-07",
     "official_links": [
       {
         "title": "서울특별시 고시 제2025-135호 구역별 계획",
@@ -21315,6 +21475,20 @@
         "date": "2026-12-02",
         "evidence": "seoul_district_project_status",
         "checked_on": "2026-12-04"
+      },
+      {
+        "title": "서울시 본위원회 심의상정안 · 모아주택과-6078",
+        "url": "https://opengov.seoul.go.kr/sanction/37408537",
+        "date": "2026-11-12",
+        "evidence": "municipal_review_agenda",
+        "checked_on": "2026-12-07"
+      },
+      {
+        "title": "통합심의 본위원회 의결조서 수신 기록 · 12월 4일 공개",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=410900001351X74&searchCode=SJ&searchValue=%ED%86%B5%ED%95%A9%EC%8B%AC%EC%9D%98%20%EB%B3%B8%EC%9C%84%EC%9B%90%ED%9A%8C%20%EC%8B%AC%EC%9D%98%EC%9D%98%EA%B2%B0%EC%A1%B0%EC%84%9C",
+        "date": "2026-12-04",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
       }
     ],
     "housing_allocation": {
@@ -21347,7 +21521,19 @@
     "aging_rate": null,
     "aging_criteria": null,
     "aging_reference": null,
-    "project_area_label": "사업시행면적 (서울시 10월 집계)"
+    "project_area_label": "사업시행면적 (서울시 10월 집계)",
+    "timeline": [
+      {
+        "stage": "사업시행자 지정",
+        "date": "2025-08-27",
+        "source_url": "https://cleanup.seoul.go.kr/cafe/mainIndx/cleanup-prtnelapse/vscr.do?cafeId=410900001351X74&bsnsPk=11410-900001351"
+      },
+      {
+        "stage": "본위원회 심의상정안 작성",
+        "date": "2026-11-12",
+        "source_url": "https://opengov.seoul.go.kr/sanction/37408537"
+      }
+    ]
   },
   {
     "id": "mz-plan-607655-a1",
@@ -30786,9 +30972,11 @@
         "kind": "official_association_notice",
         "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=642004",
         "source_as_of": "2026-09-01",
-        "checked_on": "2026-11-25",
-        "note": "자양동 646번지 일대 가로주택정비사업 조합설립인가 및 지형도면 고시",
-        "notice_number": "서울특별시 광진구 고시 제2026-64호"
+        "checked_on": "2026-12-07",
+        "note": "고시문 5항의 조합설립인가일은 8월 31일이다. 9월 1일 고시됐다.",
+        "notice_number": "광진구 고시 제2026-64호",
+        "scope": "광진구 자양동 646번지 일대",
+        "approval_date": "2026-08-31"
       },
       "planned_units_per_owner": {
         "kind": "derived_from_same_project_plan",
@@ -30853,9 +31041,19 @@
         "scope": "자양동 사업시행구역4",
         "note": "공개자료 목록상 총회 발생일은 11월 14일, 의사록 등록일은 12월 4일이다. 안건이나 의결 결과는 확인하지 않았다.",
         "checked_on": "2026-12-05"
+      },
+      "founding_minutes": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001564p47&searchCode=SJ&searchValue=%EC%B0%BD%EB%A6%BD%EC%B4%9D%ED%9A%8C%20%EC%9D%98%EC%82%AC%EB%A1%9D",
+        "source_as_of": "2026-05-30",
+        "scope": "자양동 646 조합 창립총회",
+        "note": "의사록 발생일 5월 30일, 등록 10월 16일, 공개 목록의 결재일 12월 4일.",
+        "checked_on": "2026-12-07",
+        "registered_on": "2026-10-16",
+        "disclosure_approved_on": "2026-12-04"
       }
     },
-    "last_verified_at": "2026-12-05",
+    "last_verified_at": "2026-12-07",
     "official_links": [
       {
         "title": "서울특별시 고시 제2026-239호 구역별 계획",
@@ -30877,6 +31075,13 @@
         "date": "2026-12-04",
         "evidence": "association_minutes_register",
         "checked_on": "2026-12-05"
+      },
+      {
+        "title": "자양동 646번지 조합 창립총회 의사록 목록",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001564p47&searchCode=SJ&searchValue=%EC%B0%BD%EB%A6%BD%EC%B4%9D%ED%9A%8C%20%EC%9D%98%EC%82%AC%EB%A1%9D",
+        "date": "2026-05-30",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
       }
     ],
     "housing_allocation": {
@@ -31375,6 +31580,21 @@
       "town_overlap_fraction": 0.9993
     },
     "timeline": [
+      {
+        "stage": "조합 창립총회",
+        "date": "2026-05-30",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001564p47&searchCode=SJ&searchValue=%EC%B0%BD%EB%A6%BD%EC%B4%9D%ED%9A%8C%20%EC%9D%98%EC%82%AC%EB%A1%9D"
+      },
+      {
+        "stage": "조합설립인가",
+        "date": "2026-08-31",
+        "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=642004"
+      },
+      {
+        "stage": "조합설립인가 고시",
+        "date": "2026-09-01",
+        "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=642004"
+      },
       {
         "stage": "조합 임시총회",
         "date": "2026-11-14",
@@ -33686,9 +33906,17 @@
         "note": "성산동200에서258번지일대 가로주택정비사업, 마포구 성산동 200-258 일대. 정비사업개요 「토지등 소유자 수」 396명, 조합원 수 0명. 공개 사업면적 23,094.46㎡. 사업개요 공시 기준일 미표기, 2026-11-27 열람. 같은 사업개요 전용면적별 분양 463세대와 임대 181세대의 합 644세대. 기존 자료 704세대와 다른 공시안이므로 해당 관리계획 세대수와 직접 결합 불가.",
         "numerator_planned_units": 644,
         "denominator_owner_count": 396
+      },
+      "tenant_compensation_notice": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001466w25&searchCode=SJ&searchValue=%EC%84%B8%EC%9E%85%EC%9E%90",
+        "source_as_of": "2026-12-04",
+        "scope": "성산동 200-258 일대 조합 (A-4)",
+        "note": "세입자 조사 공고와 손실보상 신청 안내 발신 공문이 등록됐다. 신청 자격, 기한, 지급액은 공개 목록에서 확인되지 않는다.",
+        "checked_on": "2026-12-07"
       }
     },
-    "last_verified_at": "2026-11-27",
+    "last_verified_at": "2026-12-07",
     "official_links": [
       {
         "title": "서울특별시 고시 제2024-95호 구역별 계획",
@@ -33696,6 +33924,13 @@
         "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=584518",
         "evidence": "management_plan_notice",
         "checked_on": "2026-11-24"
+      },
+      {
+        "title": "성산동 A-4 조합 · 세입자 조사 및 손실보상 신청 안내",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001466w25&searchCode=SJ&searchValue=%EC%84%B8%EC%9E%85%EC%9E%90",
+        "date": "2026-12-04",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
       }
     ],
     "housing_allocation": {
@@ -68574,7 +68809,7 @@
       "evidence": "registered_buildings_inside_reference_boundary",
       "registry_supplement": "buildings/registry-heights.json"
     },
-    "last_verified_at": "2026-11-27",
+    "last_verified_at": "2026-12-07",
     "field_evidence": {
       "name": {
         "kind": "official_project_registry",
@@ -68665,6 +68900,14 @@
         "scope": "신창동 76-1번지 일대 가로주택정비사업",
         "note": "모아타운 관리계획 용역과 주민제안 적정구역 범위 자문결과 통보를 공개한 조합.",
         "source_section": "공개문서 목록"
+      },
+      "meeting_notice": {
+        "kind": "association_disclosure",
+        "source_url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=170900001315p91&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C",
+        "source_as_of": "2026-12-04",
+        "scope": "신창동 76-1 조합",
+        "note": "조합총회 고시·공고 목록에 2026년 정기총회가 등록됐다. 12월 4일은 공고 등록일이다.",
+        "checked_on": "2026-12-07"
       }
     },
     "housing_allocation": {
@@ -68687,6 +68930,13 @@
         "date": "2025-04-01",
         "evidence": "published_project_record",
         "checked_on": "2026-11-27"
+      },
+      {
+        "title": "신창동 76-1 조합 · 2026년 정기총회 공고",
+        "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=170900001315p91&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C",
+        "date": "2026-12-04",
+        "evidence": "association_disclosure",
+        "checked_on": "2026-12-07"
       }
     ],
     "timeline": [

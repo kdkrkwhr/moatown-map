@@ -2,6 +2,52 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-07T09:15:15+09:00",
+      "sources": [
+        {
+          "name": "중랑구보 제2814호 · 변경인가·지형도면",
+          "url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/165018.do?menuNo=200480",
+          "status": "checked"
+        },
+        {
+          "name": "중랑구보 제2825호 · 조합별 고시",
+          "url": "https://www.jungnang.go.kr/portal/bbs/view/B0000120/167105.do?menuNo=200480",
+          "status": "checked"
+        },
+        {
+          "name": "광진구 조합설립인가 고시",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=642004",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아주택과 본위원회 심의상정안",
+          "url": "https://opengov.seoul.go.kr/sanction/37408537",
+          "status": "checked"
+        },
+        {
+          "name": "서대문구의회 행정사무감사 회의록",
+          "url": "https://ams.sdmcouncil.go.kr/assem/viewer.do?minId=9348",
+          "status": "checked"
+        },
+        {
+          "name": "지도에 연결된 사업장별 공개 목록 108곳",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 12월 7일 보도자료 목록",
+          "url": "https://www.seoul.go.kr/news/news_report.do",
+          "status": "checked"
+        },
+        {
+          "name": "대한경제 · 서울시 주택실장 인터뷰",
+          "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612021315107710647",
+          "status": "checked"
+        }
+      ],
+      "published_changes": 9
+    },
+    {
       "checked_at": "2026-12-07T07:08:43+09:00",
       "sources": [
         {

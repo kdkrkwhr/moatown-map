@@ -1,8 +1,18 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-04",
+  "collected_on": "2026-12-07",
   "items": [
+    {
+      "id": "media-7f5959b401ec662c",
+      "title": "서울시 주택실장 인터뷰, 2031년까지 모아주택 4만 호 착공 목표",
+      "source": "대한경제",
+      "published_on": "2026-12-07",
+      "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612021315107710647",
+      "classification": "common",
+      "related_sites": [],
+      "verified_on": "2026-12-07"
+    },
     {
       "id": "media-e85899eb6c983e93",
       "title": "서울 가로주택 조합설립인가 단계 130곳, 망원동 454-3에 신속해결지원단 파견",
