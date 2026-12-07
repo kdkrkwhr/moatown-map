@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=65f8bfda32a1';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=65f8bfda32a1';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=65f8bfda32a1';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=65f8bfda32a1';
-import {projectParams,setProjectPath} from './project-url.mjs?v=65f8bfda32a1';
+import {makeCheckCard} from './buyer-check.mjs?v=a0c1175fc0e6';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=a0c1175fc0e6';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=a0c1175fc0e6';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=a0c1175fc0e6';
+import {projectParams,setProjectPath} from './project-url.mjs?v=a0c1175fc0e6';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=65f8bfda32a1';
-export {showReferencePin} from './map-engine.mjs?v=65f8bfda32a1';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=65f8bfda32a1';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=65f8bfda32a1';
-import {mountAddressLookup} from './address-reference.mjs?v=65f8bfda32a1';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=65f8bfda32a1';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=65f8bfda32a1';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=65f8bfda32a1';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=a0c1175fc0e6';
+export {showReferencePin} from './map-engine.mjs?v=a0c1175fc0e6';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=a0c1175fc0e6';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=a0c1175fc0e6';
+import {mountAddressLookup} from './address-reference.mjs?v=a0c1175fc0e6';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=a0c1175fc0e6';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=a0c1175fc0e6';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=a0c1175fc0e6';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -294,6 +294,27 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     if(url.href!==location.href) history[replace?'replaceState':'pushState'](null,'',url);
   }
   const sheetSize=get('sheet-size');
+  const hidePanel=get('panel-hide'),showPanel=get('panel-show');
+  function setPanelVisible(visible){
+    explorer.hidden=!visible;
+    showPanel.hidden=visible;
+  }
+  hidePanel.hidden=false;
+  hidePanel.addEventListener('click',()=>{
+    setPanelVisible(false);
+    showPanel.focus({preventScroll:true});
+  });
+  function reopenPanel(){
+    if(mobile.matches && !addressCard.hidden)clearAddress();
+    setPanelVisible(true);
+  }
+  showPanel.addEventListener('click',()=>{
+    reopenPanel();
+    hidePanel.focus({preventScroll:true});
+  });
+  document.querySelector('.skip').addEventListener('click',event=>{
+    event.preventDefault();reopenPanel();explorer.focus({preventScroll:true});
+  });
   const widthButton=get('detail-width');
   widthButton.addEventListener('click',()=>{
     const wide=widthButton.getAttribute('aria-pressed')!=='true';
@@ -500,6 +521,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     toastTimer=setTimeout(()=>{toast.textContent='';},3200);
   }
   function renderPanel(initialTab){
+    setPanelVisible(true);
     const town=townById.get(current.townId)??cancellations.get(current.cancellation),zone=zoneById.get(current.zoneId);
     const metadata=projectMetadata(town,zone,manifest.snapshot_date);
     document.title=metadata.title;

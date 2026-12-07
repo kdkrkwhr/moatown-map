@@ -1,8 +1,8 @@
-import {establishmentNotices} from './moatown-data/regulations/establishment-notices.mjs?v=65f8bfda32a1';
-import {formatValue,unitsChange,projectIntervals,comparableMedian,medianDuration,milestoneOverview,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=65f8bfda32a1';
-import {projectUrl} from './project-url.mjs?v=65f8bfda32a1';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=65f8bfda32a1';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=65f8bfda32a1';
+import {establishmentNotices} from './moatown-data/regulations/establishment-notices.mjs?v=a0c1175fc0e6';
+import {formatValue,unitsChange,projectIntervals,comparableMedian,medianDuration,milestoneOverview,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=a0c1175fc0e6';
+import {projectUrl} from './project-url.mjs?v=a0c1175fc0e6';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=a0c1175fc0e6';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=a0c1175fc0e6';
 export {projectUrl};
 
 const pending='미고시';

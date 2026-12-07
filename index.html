@@ -18,8 +18,8 @@
   <meta property="og:image" content="https://moatownmap.com/assets/seoul-panorama.webp">
   <meta property="og:image:alt" content="서울 시가지 전경">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="stylesheet" href="./styles.css?v=65f8bfda32a1">
-  <script type="module" src="./app.mjs?v=65f8bfda32a1"></script>
+  <link rel="stylesheet" href="./styles.css?v=a0c1175fc0e6">
+  <script type="module" src="./app.mjs?v=a0c1175fc0e6"></script>
 </head>
 <body data-loading="true">
 <a class="skip" href="#explorer">대상지 탐색으로 바로가기</a>
@@ -68,6 +68,7 @@
     <div class="sheet-tools">
       <button type="button" id="sheet-toggle" aria-controls="panel-content" aria-expanded="true"><span id="sheet-label"></span><span class="chevron" aria-hidden="true"></span></button>
       <button type="button" id="sheet-size" aria-controls="panel-content" aria-pressed="false">크게 보기</button>
+      <button type="button" id="panel-hide" class="panel-switch" aria-controls="explorer" aria-expanded="true" hidden><span class="chevron" aria-hidden="true"></span>지도만 보기</button>
     </div>
     <div id="panel-content">
       <section id="list-view" aria-labelledby="list-title">
@@ -111,6 +112,7 @@
   </aside>
   <section class="map-stage" aria-label="서울 모아타운 지도">
     <div id="map" aria-label="대상지 위치 및 참고 경계"></div>
+    <button type="button" id="panel-show" class="panel-switch" aria-controls="explorer" aria-expanded="false" hidden><span class="chevron" aria-hidden="true"></span>패널 열기</button>
     <span class="map-loading" role="status" aria-label="지도 로딩"></span>
     <div id="map-options">
     <div class="map-style-picker" role="group" aria-label="배경지도 선택">

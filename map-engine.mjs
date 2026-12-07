@@ -1,6 +1,6 @@
-import {createMarkerClusters} from './marker-clusters.mjs?v=65f8bfda32a1';
-import {contractorName} from './project-search.mjs?v=65f8bfda32a1';
-import {contractorProcedure} from './detail-format.mjs?v=65f8bfda32a1';
+import {createMarkerClusters} from './marker-clusters.mjs?v=a0c1175fc0e6';
+import {contractorName} from './project-search.mjs?v=a0c1175fc0e6';
+import {contractorProcedure} from './detail-format.mjs?v=a0c1175fc0e6';
 const SDK='https://oapi.map.naver.com/openapi/v3/maps.js';
 export function loadMaps(onAuthError){
   window.navermap_authFailure=onAuthError;
@@ -286,11 +286,15 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
   $('zoom-in').disabled=$('zoom-out').disabled=false;
   $('zoom-in').onclick=()=>map.setZoom(map.getZoom()+1,true);
   $('zoom-out').onclick=()=>map.setZoom(map.getZoom()-1,true);
+  let panelHidden=$('explorer').hidden;
   const resize=new ResizeObserver(entries=>{
     if(signal?.aborted)return;
     const canvasChanged=entries.some(entry=>entry.target===container);
     if(canvasChanged){clusters.resetSizes();map.autoResize();render();}
-    if(canvasChanged || $('map-search-dock').offsetHeight)fit();
+    const wasHidden=panelHidden;
+    panelHidden=$('explorer').hidden;
+    // A panel toggle changes the available space while the user is exploring the same map view.
+    if(panelHidden===wasHidden && (canvasChanged || $('map-search-dock').offsetHeight))fit();
   });
   for(const element of [container,$('explorer'),$('map-search-dock')])resize.observe(element);
   signal?.addEventListener('abort',()=>resize.disconnect(),{once:true});
