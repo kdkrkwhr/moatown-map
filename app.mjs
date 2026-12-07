@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=a0c1175fc0e6';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=a0c1175fc0e6';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=a0c1175fc0e6';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=a0c1175fc0e6';
-import {projectParams,setProjectPath} from './project-url.mjs?v=a0c1175fc0e6';
+import {makeCheckCard} from './buyer-check.mjs?v=7322decc20b5';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=7322decc20b5';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=7322decc20b5';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=7322decc20b5';
+import {projectParams,setProjectPath} from './project-url.mjs?v=7322decc20b5';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=a0c1175fc0e6';
-export {showReferencePin} from './map-engine.mjs?v=a0c1175fc0e6';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=a0c1175fc0e6';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=a0c1175fc0e6';
-import {mountAddressLookup} from './address-reference.mjs?v=a0c1175fc0e6';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=a0c1175fc0e6';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=a0c1175fc0e6';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=a0c1175fc0e6';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=7322decc20b5';
+export {showReferencePin} from './map-engine.mjs?v=7322decc20b5';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=7322decc20b5';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=7322decc20b5';
+import {mountAddressLookup} from './address-reference.mjs?v=7322decc20b5';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=7322decc20b5';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=7322decc20b5';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=7322decc20b5';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -295,11 +295,12 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   }
   const sheetSize=get('sheet-size');
   const hidePanel=get('panel-hide'),showPanel=get('panel-show');
+  const widthButton=get('detail-width');
   function setPanelVisible(visible){
     explorer.hidden=!visible;
     showPanel.hidden=visible;
   }
-  hidePanel.hidden=false;
+  get('panel-handles').hidden=false;
   hidePanel.addEventListener('click',()=>{
     setPanelVisible(false);
     showPanel.focus({preventScroll:true});
@@ -310,16 +311,17 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   }
   showPanel.addEventListener('click',()=>{
     reopenPanel();
-    hidePanel.focus({preventScroll:true});
+    const edgeButton=hidePanel.getClientRects().length ? hidePanel : widthButton;
+    edgeButton.focus({preventScroll:true});
   });
   document.querySelector('.skip').addEventListener('click',event=>{
     event.preventDefault();reopenPanel();explorer.focus({preventScroll:true});
   });
-  const widthButton=get('detail-width');
   widthButton.addEventListener('click',()=>{
-    const wide=widthButton.getAttribute('aria-pressed')!=='true';
-    widthButton.setAttribute('aria-pressed',String(wide));
-    widthButton.title=wide?'상세 패널 폭 줄이기':'상세 패널 넓히기';
+    const wide=explorer.classList.toggle('detail-wide');
+    widthButton.title=wide?'기본 폭으로 줄이기':'패널 넓히기';
+    widthButton.setAttribute('aria-label',widthButton.title);
+    if(!wide)hidePanel.focus({preventScroll:true});
   });
   function setSheetHeight(height){
     displaySheetHeight(height);
