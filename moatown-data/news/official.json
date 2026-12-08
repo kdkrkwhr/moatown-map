@@ -1,8 +1,92 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-08",
+  "collected_on": "2026-12-09",
   "items": [
+    {
+      "id": "official-2026-12-09-zayang-a1-board",
+      "title": "자양1동 1구역, 제7·8차 이사회 회의록 등록",
+      "source": "정비사업 정보몽땅 · 자양1동 1구역 조합 공개자료",
+      "published_on": "2026-12-08",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001566a95",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-09"
+    },
+    {
+      "id": "official-2026-12-09-beon-1-plan",
+      "title": "번동 1구역, 사업시행계획 변경인가 협의 후 조치계획 제출",
+      "source": "정비사업 정보몽땅 · 번동 1구역 조합 공개자료",
+      "published_on": "2026-12-08",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59&searchCode=SJ&searchValue=%ED%98%91%EC%9D%98%EA%B2%B0%EA%B3%BC+%EC%A1%B0%EC%B9%98%EA%B3%84%ED%9A%8D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-info-305900000750u59",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-09",
+      "event_on": "2026-12-07"
+    },
+    {
+      "id": "official-2026-12-09-beon-2-plan",
+      "title": "번동 2구역, 사업시행계획 변경인가 협의 후 조치계획 제출",
+      "source": "정비사업 정보몽땅 · 번동 2구역 조합 공개자료",
+      "published_on": "2026-12-08",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000768h78",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310171",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-09",
+      "event_on": "2026-12-07"
+    },
+    {
+      "id": "official-2026-12-09-beon-2-1-loan",
+      "title": "번동 2-1구역, 정비기반시설·감정평가 사업비 대여 요청 기록 공개",
+      "source": "정비사업 정보몽땅 · 번동 2-1구역 조합 공개자료",
+      "published_on": "2026-12-08",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000911F66",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-035",
+          "zone_id": "mz-seoul-11000uq120ps202505310289",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-09",
+      "event_on": "2026-12-01"
+    },
+    {
+      "id": "official-2026-12-09-hyeonjeo-meeting",
+      "title": "현저동 1-5, 제2차 임시총회 의사록 등록",
+      "source": "정비사업 정보몽땅 · 현저동 1-5 조합 공개자료",
+      "published_on": "2026-12-08",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=410900001525R28",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-016",
+          "zone_id": "mz-seoul-11410uq120ps202607270001",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-09",
+      "event_on": "2026-11-28"
+    },
     {
       "id": "official-2026-12-08-sinwol-a3-meeting",
       "title": "신월1동 3구역, 조합원 임시총회 개최 공고 등록",
