@@ -1,8 +1,18 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-07",
+  "collected_on": "2026-12-10",
   "items": [
+    {
+      "id": "media-8d5e9c3932b8d9e9",
+      "title": "개발지역 탈세 혐의 84명 세무조사, 정비구역 인근 골목길 지분 거래 포함",
+      "source": "뉴시스",
+      "published_on": "2026-12-09",
+      "url": "https://www.newsis.com/view/NISX20261209_0003901803",
+      "classification": "common",
+      "related_sites": [],
+      "verified_on": "2026-12-10"
+    },
     {
       "id": "media-7f5959b401ec662c",
       "title": "서울시 주택실장 인터뷰, 2031년까지 모아주택 4만 호 착공 목표",

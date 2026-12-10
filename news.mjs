@@ -1,4 +1,4 @@
-import {projectUrl} from './project-url.mjs?v=7322decc20b5';
+import {projectUrl} from './project-url.mjs?v=0405f8320936';
 
 export const sourceLabels={official:'공식 자료',media:'언론 보도'};
 

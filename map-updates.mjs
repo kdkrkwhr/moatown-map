@@ -1,5 +1,5 @@
-import {projectUrl} from './project-url.mjs?v=7322decc20b5';
-import {sourceLabels} from './news.mjs?v=7322decc20b5';
+import {projectUrl} from './project-url.mjs?v=0405f8320936';
+import {sourceLabels} from './news.mjs?v=0405f8320936';
 
 const el=(tag,text,cls)=>{
   const node=document.createElement(tag);

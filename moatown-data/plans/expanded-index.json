@@ -1327,7 +1327,7 @@
     },
     "mt-202603-resident-031": {
       "path": "plans/scenes/mt-202603-resident-031.json",
-      "sha256": "acdf7db4daada30d4c7e10be1db4d74b25084ec0e5447f3f6a07c437bb535f3a",
+      "sha256": "7723d20ffffcebf0f7f6596ede9cc6ad6852b40bb61edb6379afed9a05c74822",
       "modes": [
         "town",
         "zones"

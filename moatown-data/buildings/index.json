@@ -8,9 +8,9 @@
   "license": "공공누리 제1유형 (출처표시)",
   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
   "source_as_of": "2024-12-31",
-  "checked_on": "2026-11-27",
-  "snapshot_date": "2026-11-27",
-  "boundary_sha256": "065853decf482b98f753aebba05dfffa886fdc8806ea21b384cf13eb6bf00a0f",
+  "checked_on": "2026-12-10",
+  "snapshot_date": "2026-12-10",
+  "boundary_sha256": "64deee56e7ca3d4b9ab3a5aa30dc5cf68a5bab7fd4825e006749aa1a421a43c8",
   "buffer_m": 150,
   "source_fields": {
     "geom": "건물 전체 도형 (EPSG:5179, m)",
@@ -610,6 +610,56 @@
         "matched_ids_sha256": "7a000324bdaff8c975cbd5ac25645df8bc9ed7c7f52982fe3e4887a53dfbc4c5",
         "rounded_geometry_reviews": [],
         "withheld": []
+      }
+    },
+    "mt-2026-extra-013": {
+      "source_as_of": "2024-12-31",
+      "files": [
+        {
+          "path": "mt-2026-extra-013.geojson",
+          "sha256": "eae5bad3f7a62512f1ef80f2c1f401848bdc234bb3d5f1e8c9ef36c650186764",
+          "bytes": 183047,
+          "gzip_bytes": 24663,
+          "count": 405
+        }
+      ],
+      "stats": {
+        "total": 405,
+        "inside": 16,
+        "crossing": 9,
+        "nearby": 380,
+        "inside_known_year": 15,
+        "inside_unknown_year": 1,
+        "inside_30_plus": 14,
+        "registry_linked": 379,
+        "official_height": 298,
+        "estimated_height": 81,
+        "unknown_height": 26
+      },
+      "audit": {
+        "bbox_count": 509,
+        "wfs_pages": [
+          {
+            "start_index": 0,
+            "number_returned": 509,
+            "timestamp": "2026-12-10T01:49:57.836Z",
+            "sha256": "15ccfd15f316f1ef350ce74278b4c9ecd21d638c31c18dd0e8c2a73b4f810609"
+          }
+        ],
+        "matched_unique_ids": 405,
+        "duplicate_ids_outside_buffer": [],
+        "matched_ids_sha256": "add59ed019e1925fce43644cd1e01ce39f92a3661d83781ea77a61dc3459309e",
+        "rounded_geometry_reviews": [],
+        "withheld": [
+          {
+            "id": "2016186617424490306100000000",
+            "reason": "non_unique_building_id"
+          },
+          {
+            "id": "2016186617424490306100000000",
+            "reason": "non_unique_building_id"
+          }
+        ]
       }
     },
     "mt-202603-public-001": {

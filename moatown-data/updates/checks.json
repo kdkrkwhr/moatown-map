@@ -2,6 +2,82 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-10T10:53:02+09:00",
+      "sources": [
+        {
+          "name": "서울시보 제4198호 고시 4건 (PDF 본문과 관계도면)",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/fileDownload.do?fileName=seoulsibo_20261209163324_30732.pdf",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운 종전 선정 명부",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "정비사업 정보몽땅 취소현황",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 도시계획 12월 1주 · 고시 및 공람 목록",
+          "url": "https://news.seoul.go.kr/citybuild/archives/544545?listPage=1",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 보도자료 12월 10일 목록",
+          "url": "https://www.seoul.go.kr/news/news_report.do",
+          "status": "checked"
+        },
+        {
+          "name": "지도와 연결된 사업장 공개목록 108곳 · 최근 등록·결재·수정",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900000986p53",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 연속지적도 · 화곡동 관계도면 및 대표지번 대조",
+          "url": "https://land.seoul.go.kr/land/map/land/map.do",
+          "status": "checked"
+        },
+        {
+          "name": "강서구의회 주민제안 경과",
+          "url": "https://gsc.gangseo.seoul.kr/meeting/confer/popup.do?contype=4&ntime=316&num=5&subtype=3",
+          "status": "checked"
+        },
+        {
+          "name": "화곡1동 354 A2-2 조합 협력업체",
+          "url": "https://cleanup.seoul.go.kr/cafe/cleanup-entrpsinfo/execute.do?cafeId=500900001447U62",
+          "status": "checked"
+        },
+        {
+          "name": "국세청 보도자료",
+          "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1356697",
+          "status": "checked"
+        },
+        {
+          "name": "뉴시스 원문",
+          "url": "https://www.newsis.com/view/NISX20261209_0003901803",
+          "status": "checked"
+        },
+        {
+          "name": "동작구 도시정비과 · 노량진동 215-153 주민제안 접수 및 의견 수렴",
+          "url": "https://data.dongjak.go.kr/openinf/sheetexec2.jsp?vinfId=OA-12714&dsId=OPENMART3.TV_DJ_NEWS_NOTICE&filterCol=SUBJECT&txtFilter=215-153&ibpage=1&onepagerow=10",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 부동산정보광장 · 화곡동 참고 외곽 안팎 현황 건물",
+          "url": "https://land.seoul.go.kr/land/map/land/map.do",
+          "status": "checked"
+        },
+        {
+          "name": "면목동 86-3 종전 관리계획 변경고시 · 서울특별시 제2024-494호",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=607739",
+          "status": "checked"
+        }
+      ],
+      "published_changes": 19
+    },
+    {
       "checked_at": "2026-12-09T07:05:38+09:00",
       "sources": [
         {
