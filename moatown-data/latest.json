@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-11",
   "timezone": "Asia/Seoul",
   "coverage": {
     "status": "partial",
@@ -27,11 +27,11 @@
     "town_reference_boundaries": 144,
     "zone_reference_boundaries": 237,
     "legal_boundary_features": 0,
-    "zone_records_with_plan_numbers": 312,
+    "zone_records_with_plan_numbers": 311,
     "towns_with_management_plan_notices": 90,
     "management_plan_notice_records": 170,
-    "zones_with_contractor": 74,
-    "zones_with_unit_types": 2,
+    "zones_with_contractor": 73,
+    "zones_with_unit_types": 3,
     "indexed_parcels": 896467,
     "indexed_districts": 25,
     "towns_with_linked_zones": 128,
@@ -40,11 +40,11 @@
     "towns_with_cutoff_history": 137,
     "towns_with_single_cutoff_date": 13,
     "towns_with_permit_notice": 54,
-    "towns_with_zoning": 129,
+    "towns_with_zoning": 130,
     "zones_with_zoning": 33,
-    "zones_with_allocation": 268,
+    "zones_with_allocation": 267,
     "zones_with_planned_units_per_owner": 133,
-    "zones_with_member_general_rental": 2,
+    "zones_with_member_general_rental": 3,
     "zone_representative_points": 294,
     "zone_point_only": 99,
     "towns_with_permit_legal_dong_notice": 81,
@@ -52,14 +52,14 @@
     "towns_with_plan_zoning": 39,
     "towns_with_permit_site_notice": 54,
     "towns_with_planned_units": 103,
-    "towns_with_existing_units": 60,
+    "towns_with_existing_units": 61,
     "towns_with_owner_count": 44,
     "towns_with_aging_ratio": 96,
-    "towns_with_plan_floors": 61,
+    "towns_with_plan_floors": 62,
     "towns_with_rental_units": 90,
     "towns_with_association_contractor_records": 1,
     "association_contractor_records_without_zone_cards": 0,
-    "zones_with_contractor_procedure": 10,
+    "zones_with_contractor_procedure": 11,
     "association_contractor_records_within_zones": 17,
     "association_contractor_records_at_town_level": 2
   },
@@ -80,8 +80,8 @@
     "seoul_gazette_4016": "https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20241017085543_69127.pdf"
   },
   "files": {
-    "towns": "snapshots/2026-12-10/towns.json",
-    "zones": "snapshots/2026-12-10/zones.json",
+    "towns": "snapshots/2026-12-11/towns.json",
+    "zones": "snapshots/2026-12-11/zones.json",
     "boundaries": "snapshots/2026-12-10/boundaries.geojson",
     "excluded": "snapshots/2026-11-27/citywide-links/excluded.json",
     "parcel_index": "addresses/index.json",
@@ -105,7 +105,7 @@
     "sinwol_design": "plans/sinwol/design-evidence.json",
     "sinwol_layout": "plans/sinwol/a3-layout.geojson",
     "pilot_plans": "snapshots/2026-11-25/pilot-plans.json",
-    "review": "snapshots/2026-12-10/review.json",
+    "review": "snapshots/2026-12-11/review.json",
     "registry_heights": "buildings/registry-heights.json",
     "unplaced_programs": "plans/unplaced-programs.json",
     "beon_public_space": "plans/beon/public-space.geojson",
@@ -405,7 +405,7 @@
       "notice_number": "서울특별시 공고 제2026-2810호"
     }
   },
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "pilot_3d": {
     "town_ids": [
       "mt-2026-extra-001",
@@ -673,8 +673,8 @@
       "mt-202603-resident-035"
     ],
     "hashes": {
-      "towns": "fe7d2d357b9d3ef1545b933ec7cbdc977c795401c0fd1947e75f5ea66c24978a",
-      "zones": "dcc1ea5ce6e8fe8f8432caf829074941069a981d63d18dbc04a8d796edb98470",
+      "towns": "efa84f5d5b6e6bb133d571c2f53df24e54b38d5a7d637dcd070fcde2ad101bd7",
+      "zones": "915fe974581b6ab07c180a5e84610505e6bf9978b5fc10f66d7eecd8ded45491",
       "boundaries": "64deee56e7ca3d4b9ab3a5aa30dc5cf68a5bab7fd4825e006749aa1a421a43c8",
       "buildings": "5ede1a0d06df6023698865cb69f6c1737d483706b0654f69e48d78a3ef7fdd16",
       "pilot_plans": "356e909dd659cc5046716573b8e5ef30ee1a1f14fa5b1d1297245d6389d2c633",
@@ -1532,7 +1532,7 @@
       },
       "mt-202603-public-031": {
         "path": "plans/scenes/mt-202603-public-031.json",
-        "sha256": "a634f2f4cdfbc8ac6cbd0032c8784130924a83f19d3a5f87d898f2badb38bed4",
+        "sha256": "b8719c6309248897ab66430dbb5fe9033859effda1db272aa9b74d01676de629",
         "modes": [
           "association",
           "town",
@@ -2364,14 +2364,11 @@
       },
       "mt-202603-resident-019": {
         "path": "plans/scenes/mt-202603-resident-019.json",
-        "sha256": "389c37632f9ff771db61bcea30c6a0533f5522615f255f157c51a58de2675bdd",
+        "sha256": "d1842a2145635b9a5252852114150b422e158774d1f56ad6475aa5c17281736e",
         "modes": [
-          "town",
-          "zones"
+          "town"
         ],
-        "zone_ids": [
-          "mz-linked-resident-019-01"
-        ]
+        "zone_ids": []
       },
       "mt-202603-resident-020": {
         "path": "plans/scenes/mt-202603-resident-020.json",

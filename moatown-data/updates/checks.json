@@ -2,6 +2,67 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-11T17:02:20+09:00",
+      "sources": [
+        {
+          "name": "서울시 보도자료",
+          "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=472042",
+          "status": "checked"
+        },
+        {
+          "name": "서울시보 최신 호 목록",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/list.do",
+          "status": "checked"
+        },
+        {
+          "name": "마포구 사업시행계획인가 고시",
+          "url": "https://eminwon.mapo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=20492&subCheck=Y",
+          "status": "checked"
+        },
+        {
+          "name": "코람코자산신탁 시공자 입찰공고",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01897845&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=24",
+          "status": "checked"
+        },
+        {
+          "name": "성동구보 제2494호",
+          "url": "https://www.sd.go.kr/main/downloadBbsFile.do?key=1321&atchmnflNo=327100&bbsNo=170&nttNo=363773#page=26",
+          "status": "checked"
+        },
+        {
+          "name": "성동구보 제2497호",
+          "url": "https://www.sd.go.kr/main/downloadBbsFile.do?key=1321&atchmnflNo=328027&bbsNo=170&nttNo=364026#page=56",
+          "status": "checked"
+        },
+        {
+          "name": "마장2구역 전문관리업자 입찰",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895586&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+          "status": "checked"
+        },
+        {
+          "name": "면목역1 공사감리 입찰",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895679&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 공개목록 108곳",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001271F22&searchCode=SJ&searchValue=%EC%A7%84%EC%96%91%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81%20%EA%B1%B4%EC%B6%95%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C",
+          "status": "checked"
+        },
+        {
+          "name": "뉴스핌 보도",
+          "url": "https://www.newspim.com/news/view/20261211000556",
+          "status": "checked"
+        },
+        {
+          "name": "하우징헤럴드 인터뷰",
+          "url": "https://www.housingherald.co.kr/news/articleView.html?idxno=63685",
+          "status": "checked"
+        }
+      ],
+      "published_changes": 23
+    },
+    {
       "checked_at": "2026-12-10T10:53:02+09:00",
       "sources": [
         {

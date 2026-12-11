@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-11",
   "towns": {
     "mt-202603-public-001": {
       "path": "plans/scenes/mt-202603-public-001.json",
@@ -391,7 +391,7 @@
     },
     "mt-202603-public-031": {
       "path": "plans/scenes/mt-202603-public-031.json",
-      "sha256": "a634f2f4cdfbc8ac6cbd0032c8784130924a83f19d3a5f87d898f2badb38bed4",
+      "sha256": "b8719c6309248897ab66430dbb5fe9033859effda1db272aa9b74d01676de629",
       "modes": [
         "association",
         "town",
@@ -1223,14 +1223,11 @@
     },
     "mt-202603-resident-019": {
       "path": "plans/scenes/mt-202603-resident-019.json",
-      "sha256": "389c37632f9ff771db61bcea30c6a0533f5522615f255f157c51a58de2675bdd",
+      "sha256": "d1842a2145635b9a5252852114150b422e158774d1f56ad6475aa5c17281736e",
       "modes": [
-        "town",
-        "zones"
+        "town"
       ],
-      "zone_ids": [
-        "mz-linked-resident-019-01"
-      ]
+      "zone_ids": []
     },
     "mt-202603-resident-020": {
       "path": "plans/scenes/mt-202603-resident-020.json",

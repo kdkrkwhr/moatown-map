@@ -1,8 +1,28 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-10",
+  "collected_on": "2026-12-11",
   "items": [
+    {
+      "id": "media-14b664d8e9c4ef32",
+      "title": "모아통합기획 정식 접수 현황과 주민 동의 절차 쟁점",
+      "source": "뉴스핌",
+      "published_on": "2026-12-11",
+      "url": "https://www.newspim.com/news/view/20261211000556",
+      "classification": "common",
+      "related_sites": [],
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "media-1140bda6815d142b",
+      "title": "모아타운연합회가 전한 조합 운영과 제도 개선 과제",
+      "source": "하우징헤럴드",
+      "published_on": "2026-12-10",
+      "url": "https://www.housingherald.co.kr/news/articleView.html?idxno=63685",
+      "classification": "common",
+      "related_sites": [],
+      "verified_on": "2026-12-11"
+    },
     {
       "id": "media-8d5e9c3932b8d9e9",
       "title": "개발지역 탈세 혐의 84명 세무조사, 정비구역 인근 골목길 지분 거래 포함",

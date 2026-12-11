@@ -1,8 +1,8 @@
 # 건축 후 3D 수록 현황
 
-계획 자료 대조일 2026-12-02. 144개 대상지 중 117곳에서 건축 후 3D를 제공한다. 시범 대상지 3곳과 확장 대상지 114곳을 포함한다.
+계획 자료 대조일 2026-12-11. 144개 대상지 중 117곳에서 건축 후 3D를 제공한다. 시범 대상지 3곳과 확장 대상지 114곳을 포함한다.
 
-구역별 계획 모형은 81개 대상지의 220개 세부구역에 있다. 대상지 전체 예시를 제공하는 곳은 100곳이다. 한 가지 이상의 보기에서 층수 기본 가정을 사용하는 대상지는 65곳이다.
+구역별 계획 모형은 80개 대상지의 219개 세부구역에 있다. 대상지 전체 예시를 제공하는 곳은 100곳이다. 한 가지 이상의 보기에서 층수 기본 가정을 사용하는 대상지는 64곳이다.
 
 건축 후 3D를 보류한 27곳 중 0곳은 참고 외곽을 기다리고 있다. 나머지는 공개 규모나 그 수치에 맞는 사업 범위의 확인이 필요하다.
 
@@ -46,7 +46,7 @@
 | [금천구 시흥3동 950](https://moatownmap.com/?town=mt-202603-public-028&view=3d&mode=after) | 구역별 / 대상지 전체 | 5 | 28 | 15 | 예 |
 | [마포구 대흥동 535-2](https://moatownmap.com/?town=mt-202603-public-029&view=3d&mode=after) | 대상지 전체 | 0 | — | 4 | 예 |
 | [마포구 성산동 160-4](https://moatownmap.com/?town=mt-202603-public-030&view=3d&mode=after) | 공개 배치도 (성산동 A-3구역, 6동) / 대상지 전체 | 0 | — | 30 | 예 |
-| [마포구 망원동 456-6](https://moatownmap.com/?town=mt-202603-public-031&view=3d&mode=after) | 공개 배치도 (망원동 A-3구역 · 망원동 A-7구역, 5동) / 구역별 / 대상지 전체 | 6 | 13 | 19 | 예 |
+| [마포구 망원동 456-6](https://moatownmap.com/?town=mt-202603-public-031&view=3d&mode=after) | 공개 배치도 (망원동 A-3구역 · 망원동 A-7구역, 5동) / 구역별 / 대상지 전체 | 6 | 15 | 19 | 예 |
 | [마포구 합정동 369](https://moatownmap.com/?town=mt-202603-public-032&view=3d&mode=after) | 대상지 전체 | 0 | — | 14 | 예 |
 | [마포구 중동 78](https://moatownmap.com/?town=mt-202603-public-033&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 4 | 4 | 아니오 |
 | [강북구 번동 429-114](https://moatownmap.com/?town=mt-202603-public-034&view=3d&mode=after) | 도면·계획 기반 구역별 배치 | 5 | 13 | — | 아니오 |
@@ -121,7 +121,7 @@
 | [서대문구 현저동 1-5](https://moatownmap.com/?town=mt-202603-resident-016&view=3d&mode=after) | 공개 배치도 (현저동 1-5번지 일대 가로주택정비사업, 8동) / 구역별 / 대상지 전체 | 1 | 8 | 5 | 아니오 |
 | [서대문구 홍은동 10-18](https://moatownmap.com/?town=mt-202603-resident-017&view=3d&mode=after) | 공개 배치도 (홍은동 A-1구역, 6동) / 대상지 전체 | 0 | — | 5 | 아니오 |
 | [서대문구 홍은동 11-360](https://moatownmap.com/?town=mt-202603-resident-018&view=3d&mode=after) | 구역별 | 1 | 5 | — | 아니오 |
-| [서대문구 연희동 520](https://moatownmap.com/?town=mt-202603-resident-019&view=3d&mode=after) | 구역별 / 대상지 전체 | 1 | 2 | 2 | 예 |
+| [서대문구 연희동 520](https://moatownmap.com/?town=mt-202603-resident-019&view=3d&mode=after) | 대상지 전체 | 0 | — | 2 | 아니오 |
 | [마포구 창전동 46-1](https://moatownmap.com/?town=mt-202603-resident-020&view=3d&mode=after) | 공개 배치도 (대상지 통합, 6동) / 대상지 전체 | 0 | — | 4 | 아니오 |
 | [마포구 망원동 464-1](https://moatownmap.com/?town=mt-202603-resident-021&view=3d&mode=after) | 구역별 | 1 | 1 | — | 아니오 |
 | [양천구 목동 644-1](https://moatownmap.com/?town=mt-202603-resident-022&view=3d&mode=after) | 공개 배치도 (대상지 통합, 8동) / 대상지 전체 | 0 | — | 9 | 예 |

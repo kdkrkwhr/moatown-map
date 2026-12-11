@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-25",
+  "checked_on": "2026-12-11",
   "towns": {
     "mt-202603-public-002": {
       "floors": null,
@@ -522,13 +522,14 @@
       "evidence": "서울시는 미아동 791-1134 일대 모아타운 계획을 수정가결했다. 기존 213세대에서 임대 34세대를 포함한 337세대로 늘어나는 안이다."
     },
     "mt-202603-resident-019": {
-      "floors": null,
-      "units": 529,
-      "kind": "관리계획 수립안 주민공람",
-      "scope": "연희동 520 일대 A-1구역",
-      "source_url": "https://news.seoul.go.kr/citybuild/archives/543191#:~:text=2026-1469",
-      "source_as_of": "2026-10-15",
-      "evidence": "서대문구 공고 제2026-1469호는 A-1 사업추진구역에 529세대를 배정했다. 임대주택은 53세대다.",
+      "floors": 17,
+      "units": 550,
+      "kind": "관리계획안 수정의결",
+      "scope": "연희동 520 일대 관리계획 심의 범위",
+      "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=472042",
+      "source_as_of": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "evidence": "12월 10일 제14차 통합심의 소위원회에서 관리계획안을 수정의결. 인접 재개발조합·서대문구와 구역계 조정 후 계획 변경 예정.",
       "site_area_m2": 19199
     },
     "mt-202603-resident-022": {

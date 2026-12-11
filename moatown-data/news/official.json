@@ -1,8 +1,315 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-10",
+  "collected_on": "2026-12-11",
   "items": [
+    {
+      "id": "official-b883bf501e943bd3",
+      "title": "사당동 A-2-2, 11월 28일 임시총회 자료 공개",
+      "source": "정비사업 정보몽땅 · 사당동 A-2-2구역",
+      "published_on": "2026-12-11",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=590900000840l93&searchCode=SJ&searchValue=%EC%A0%9C5%EC%B0%A8%20%EC%9E%84%EC%8B%9C%EC%B4%9D%ED%9A%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-059",
+          "zone_id": "mz-notice-public-059-a-2-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-11-28",
+      "disclosure_approved_on": "2026-12-11"
+    },
+    {
+      "id": "official-4dc79b0124260039",
+      "title": "고척동 A-1, 11월 7일 임시총회 자료 공개",
+      "source": "정비사업 정보몽땅 · 고척동 A-1구역",
+      "published_on": "2026-12-11",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=530900001268L23&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%9E%84%EC%8B%9C%EC%B4%9D%ED%9A%8C(26.11.07)",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-044",
+          "zone_id": "mz-plan-601972-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-11-07",
+      "disclosure_approved_on": "2026-12-11"
+    },
+    {
+      "id": "official-0508c06519259fdb",
+      "title": "서계동 116, 정기총회 소집 공고",
+      "source": "정비사업 정보몽땅 · 서계동 116번지 일대 가로주택정비사업",
+      "published_on": "2026-12-11",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=170900000837A91&searchCode=SJ&searchValue=2026%EB%85%84%EB%8F%84%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C%20%EC%86%8C%EC%A7%91%20%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-002",
+          "zone_id": "mz-seoul-11000uq120ps202411014068",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-11",
+      "disclosure_approved_on": "2026-12-11"
+    },
+    {
+      "id": "official-f4b14f5caec4bec2",
+      "title": "성산동 200-258, 재해영향평가 용역 계약서 공개",
+      "source": "정비사업 정보몽땅 · 성산동 A-4구역",
+      "published_on": "2026-12-11",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001466w25&searchCode=SJ&searchValue=%EC%9E%AC%ED%95%B4%EC%98%81%ED%96%A5%ED%8F%89%EA%B0%80%EB%B6%84%EC%95%BC%EC%9A%A9%EC%97%AD%20%EA%B3%84%EC%95%BD%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-030",
+          "zone_id": "mz-plan-584518-a-4",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-04",
+      "disclosure_approved_on": "2026-12-11"
+    },
+    {
+      "id": "official-cb289eac4e16e024",
+      "title": "화곡6동 A-3구역, 감정평가 협조 요청 공문 등록",
+      "source": "정비사업 정보몽땅 · A-3구역",
+      "published_on": "2026-12-11",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=500900001201W11&searchCode=SJ&searchValue=%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80%20%EA%B4%80%EB%A0%A8%20%ED%98%91%EC%A1%B0%20%EC%9A%94%EC%B2%AD",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-006",
+          "zone_id": "mz-seoul-11000uq120ps202411014070",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-09",
+      "disclosure_approved_on": "2026-12-11"
+    },
+    {
+      "id": "official-61dde3cdb62e0335",
+      "title": "망원동 454-3, 218세대 사업 시공자 입찰공고 · 내년 1월 11일 마감",
+      "source": "코람코자산신탁 · 나라장터",
+      "published_on": "2026-12-11",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01897845&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=24",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-031",
+          "zone_id": "mz-plan-587121-a-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "notice_number": "제2026-02호"
+    },
+    {
+      "id": "official-9e5f7933d5a6dc48",
+      "title": "연희동 520 관리계획안 수정의결 · 기존 444세대에서 550세대, 최고 17층",
+      "source": "서울특별시",
+      "published_on": "2026-12-11",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=472042",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-019",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-10"
+    },
+    {
+      "id": "official-0e964f5777dcceef",
+      "title": "면목본동3구역 설계자 공개 · 진양엔지니어링 건축사사무소",
+      "source": "정비사업 정보몽땅 · 면목본동 3구역 가로주택정비사업",
+      "published_on": "2026-12-10",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001271F22&searchCode=SJ&searchValue=%EC%A7%84%EC%96%91%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81%20%EA%B1%B4%EC%B6%95%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-012",
+          "zone_id": "mz-seoul-11000uq120ps202505310448",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-09-04",
+      "disclosure_approved_on": "2026-12-10"
+    },
+    {
+      "id": "official-5d3aa784234c4273",
+      "title": "면목동 127-26, 조합이 지형도면 등재 요청",
+      "source": "정비사업 정보몽땅 · 면목동 A1구역",
+      "published_on": "2026-12-10",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001509C18&searchCode=SJ&searchValue=%EA%B5%AD%ED%86%A0%EC%9D%B4%EC%9A%A9%EC%A0%95%EB%B3%B4%EC%B2%B4%EA%B3%84%20%EC%A7%80%ED%98%95%EB%8F%84%EB%A9%B4%20%EB%93%B1%EC%9E%AC%20%EC%9A%94%EC%B2%AD",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-031",
+          "zone_id": "mz-notice-resident-031-a1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-09",
+      "disclosure_approved_on": "2026-12-10"
+    },
+    {
+      "id": "official-fa93971e2137bd01",
+      "title": "성산동 A-1, 통합심의 신청 보완사항에 대한 회신 공개",
+      "source": "정비사업 정보몽땅 · 성산동 A-1구역",
+      "published_on": "2026-12-10",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001196y80&searchCode=SJ&searchValue=%EB%B3%B4%EC%99%84%EC%82%AC%ED%95%AD%20%EC%A1%B0%EC%B9%98%EA%B3%84%ED%9A%8D%20%EC%9A%94%EC%B2%AD%EC%97%90%20%EB%8C%80%ED%95%9C%20%ED%9A%8C%EC%8B%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-030",
+          "zone_id": "mz-plan-584518-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-09",
+      "disclosure_approved_on": "2026-12-10"
+    },
+    {
+      "id": "official-b0b42ddce30dd69e",
+      "title": "시흥3동 959 일대, 조합설립 변경신고 처리 알림 공개",
+      "source": "정비사업 정보몽땅 · 시흥동 A-4구역",
+      "published_on": "2026-12-10",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=545900001602I05&searchCode=SJ&searchValue=%EC%A1%B0%ED%95%A9%EC%84%A4%EB%A6%BD%20%EB%B3%80%EA%B2%BD%EC%8B%A0%EA%B3%A0%20%EC%B2%98%EB%A6%AC%20%EC%95%8C%EB%A6%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-028",
+          "zone_id": "mz-plan-594346-a-4",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-08",
+      "disclosure_approved_on": "2026-12-10"
+    },
+    {
+      "id": "official-816c3b87f8632a0c",
+      "title": "등촌2동 제1-3구역, 조합설립동의서 전자검인 신청",
+      "source": "정비사업 정보몽땅 · 제1-3구역",
+      "published_on": "2026-12-10",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=500900001301P17&searchCode=SJ&searchValue=%EC%A1%B0%ED%95%A9%EC%84%A4%EB%A6%BD%EB%8F%99%EC%9D%98%EC%84%9C%20%EC%A0%84%EC%9E%90%20%EA%B2%80%EC%9D%B8",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-005",
+          "zone_id": "mz-seoul-11000uq120ps202503310014",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-10",
+      "disclosure_approved_on": "2026-12-10"
+    },
+    {
+      "id": "official-b0d3f999543eb1ab",
+      "title": "번동1구역, 11월 공사진행사항 공개",
+      "source": "정비사업 정보몽땅 · 번동1구역",
+      "published_on": "2026-12-10",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59&searchCode=SJ&searchValue=%EB%B2%88%EB%8F%991%EA%B5%AC%EC%97%AD%2011%EC%9B%94%20%EA%B3%B5%EC%82%AC%EC%A7%84%ED%96%89%EC%82%AC%ED%95%AD",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-info-305900000750u59",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-11-30",
+      "disclosure_approved_on": "2026-12-10"
+    },
+    {
+      "id": "official-acb0542937fdc099",
+      "title": "면목역1구역, 지장물 차단·정비기반시설·풍동실험 협력업체 입찰",
+      "source": "면목역1구역 가로주택정비사업조합",
+      "published_on": "2026-12-10",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895336&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310160",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "supporting_sources": [
+        {
+          "title": "정비기반시설",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895303&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22"
+        },
+        {
+          "title": "풍동실험",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895206&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22"
+        }
+      ]
+    },
+    {
+      "id": "official-edb87589cb7b63ae",
+      "title": "면목역1구역, 석면해체·제거 감리 및 정비기반시설 공사감리 업체 입찰",
+      "source": "면목역1구역 가로주택정비사업조합",
+      "published_on": "2026-12-10",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895679&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310160",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "official-770fee1b4d4ffc0e",
+      "title": "마장2구역, 정비사업전문관리업자 입찰공고 · 12월 30일 마감",
+      "source": "마장동 460번지 일대 가로주택정비사업조합",
+      "published_on": "2026-12-10",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895586&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-042",
+          "zone_id": "mz-plan-607655-a2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "official-bfb0a21c0e1c1f43",
+      "title": "마장1구역(466번지), 조합원 변경 인가 고시",
+      "source": "성동구",
+      "published_on": "2026-12-10",
+      "url": "https://www.sd.go.kr/main/downloadBbsFile.do?key=1321&atchmnflNo=328027&bbsNo=170&nttNo=364026#page=56",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-042",
+          "zone_id": "mz-plan-607655-a1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "notice_number": "성동구 고시 제2026-166호",
+      "event_on": "2026-12-04"
+    },
     {
       "id": "official-eac2098946bc57c5",
       "title": "면목동 127-26 A1, 사업구역 확대 안건 임시총회 공고 등록",
@@ -149,6 +456,50 @@
       "notice_number": "서울특별시 고시 제2026-714호"
     },
     {
+      "id": "official-61ccfe22f2e038cd",
+      "title": "번동5구역, 11월 공사진행사항 공개",
+      "source": "정비사업 정보몽땅 · 번동5구역 가로주택정비사업",
+      "published_on": "2026-12-09",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=11%EC%9B%94%20%EA%B3%B5%EC%82%AC%EC%A7%84%ED%96%89%EC%82%AC%ED%95%AD",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310174",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-11-30",
+      "disclosure_approved_on": "2026-12-10"
+    },
+    {
+      "id": "official-b65f4a2b579e099d",
+      "title": "면목역6구역, 지장물 차단·정비기반시설·풍동실험 협력업체 입찰",
+      "source": "면목역6구역 가로주택정비사업조합",
+      "published_on": "2026-12-09",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01891363&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310440",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "supporting_sources": [
+        {
+          "title": "정비기반시설",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01891357&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22"
+        },
+        {
+          "title": "풍동실험",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01891341&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22"
+        }
+      ]
+    },
+    {
       "id": "official-aded615826890f2a",
       "title": "국세청, 모아타운 등 소규모 정비구역의 사도 지분을 나눠 판 기획부동산 10곳 조사",
       "source": "국세청",
@@ -247,6 +598,24 @@
       "verified_on": "2026-12-10",
       "event_on": "2026-12-07",
       "disclosure_approved_on": "2026-12-09"
+    },
+    {
+      "id": "official-7274c82698da99ab",
+      "title": "번동5구역, 사업시행계획 변경인가 신청 관련 조치계획 제출",
+      "source": "정비사업 정보몽땅 · 번동5구역 가로주택정비사업",
+      "published_on": "2026-12-08",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=%EA%B8%B0%EA%B4%80(%EB%B6%80%EC%84%9C)%20%ED%98%91%EC%9D%98%20%EA%B2%B0%EA%B3%BC%20%EC%A1%B0%EC%B9%98%EA%B3%84%ED%9A%8D%20%EC%A0%9C%EC%B6%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310174",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "event_on": "2026-12-07",
+      "disclosure_approved_on": "2026-12-10"
     },
     {
       "id": "official-213b55ecf8a3b7c7",
@@ -653,6 +1022,24 @@
         }
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "id": "official-2a97227d242f606f",
+      "title": "마장2구역(460번지), 조합장·감사·이사 변경 인가 고시",
+      "source": "성동구",
+      "published_on": "2026-12-03",
+      "url": "https://www.sd.go.kr/main/downloadBbsFile.do?key=1321&atchmnflNo=327100&bbsNo=170&nttNo=363773#page=26",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-042",
+          "zone_id": "mz-plan-607655-a2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-11",
+      "notice_number": "성동구 고시 제2026-159호",
+      "event_on": "2026-11-26"
     },
     {
       "id": "official-1bb90091efb29eee",

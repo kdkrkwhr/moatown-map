@@ -1,5 +1,13 @@
 # 데이터 출처와 수집 범위
 
+## 2026.12.11 통합심의 결과와 사업장 공고
+
+- 연결된 사업장 108곳의 최근 공개문서를 대조했다. 12월 10~11일에 등록·결재·수정된 기록 110건 중 선정 절차, 설계, 공사 진행 등 19건을 구역에 연결했다. 서울시·자치구 고시와 시행자 입찰공고를 포함해 공식 소식 21건, 언론 보도 2건을 추가했다. 소식의 게시일과 총회·심의 등 실제 발생일은 각각 기록했다. [12월 11일 검수 기록](../moatown-data/snapshots/2026-12-11/review.json)
+- **서대문구 연희동 520**은 12월 10일 관리계획안이 수정의결됐다. 계획은 기존 444세대에서 550세대(임대 55)로 늘며 최고 17층, 상한용적률 240%다. 10월 주민공람 당시 A-1의 529세대는 종전 계획으로 보존했다. 서울시는 인접 재개발조합과 협의해 경계를 조정할 예정이라고 밝혔다. [서울시 발표](https://www.seoul.go.kr/news/news_report.do?nttNo=472042)
+- **마포구 망원동 454-3 A-3**은 마포구 사업시행계획인가 고시의 218세대(토지등소유자 분양 151, 일반분양 21, 임대 44, 보류지 2)와 최고 25층·72m를 반영했다. 12월 11일 시행자가 새 시공자 입찰을 공고해 2023년 DL건설 시공권 확보 발표는 종전 이력으로 옮겼다. 이번 입찰 마감은 2027년 1월 11일 15시다. [마포구 인가 고시](https://eminwon.mapo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=20492&subCheck=Y) · [코람코자산신탁 입찰공고](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897845&bidPbancOrd=000)
+- **성동구 마장1구역(466번지)·마장2구역(460번지)**은 조합 변경인가를 각각 12월 4일, 11월 26일에 받았다. 1구역은 조합원, 2구역은 조합 임원 변경 건이다. 구보의 사업시행구역 면적(6,054.6㎡, 8,850.89㎡)과 관리계획상 공동주택 획지 면적을 구분해 수록했다. [성동구보 제2497호 56~57쪽](https://www.sd.go.kr/main/downloadBbsFile.do?key=1321&atchmnflNo=328027&bbsNo=170&nttNo=364026#page=56) · [성동구보 제2494호 26~27쪽](https://www.sd.go.kr/main/downloadBbsFile.do?key=1321&atchmnflNo=327100&bbsNo=170&nttNo=363773#page=26)
+- **중랑구 면목역1·6구역**은 지장물 차단, 정비기반시설, 풍동실험 협력업체 입찰공고를 연결했다. 면목역1구역의 석면해체·제거 감리 및 정비기반시설 공사감리 입찰도 추가했다. **면목본동3구역**은 12월 10일 공개된 9월 4일자 자료에서 설계자 진양엔지니어링 건축사사무소를 확인했다. [면목역1구역 입찰공고](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01895679&bidPbancOrd=000) · [면목역6구역 입찰공고](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891363&bidPbancOrd=000) · [면목본동3구역 공개목록](https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001271F22&searchCode=SJ&searchValue=%EC%A7%84%EC%96%91%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81)
+
 ## 2026.12.10 서울시보 고시와 사업장 공개자료
 
 - 서울시보 제4198호의 모아타운 관련 고시 4건을 대조했다. 지도 수록 대상지는 143곳에서 144곳으로 늘었고 세부구역은 341곳이다. 대상지 4곳과 세부구역 19곳을 갱신했다. 공식 소식 18건과 언론 소식 1건을 추가했다. [서울시보 제4198호](https://www.seoul.go.kr/func/seoulsibo/detailview.do?cn_seq=27750) · [검수 기록](../moatown-data/snapshots/2026-12-10/review.json)

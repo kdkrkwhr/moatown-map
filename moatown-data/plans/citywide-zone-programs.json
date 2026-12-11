@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-11",
   "zones": {
     "mz-junghwa-2-2": {
       "floors": 35,
@@ -110,16 +110,22 @@
       "note": "도시계획상 구역별 공급 구상이며, 이 표에서 구역별 최고층과 동수는 특정되지 않는다."
     },
     "mz-plan-587121-a-3": {
-      "floors": 15,
+      "floors": 25,
       "units": 218,
-      "height_m": null,
-      "building_count": null,
-      "kind": "association_project_profile",
-      "scope": "망원동 454-3",
-      "source_url": "https://cleanup.seoul.go.kr/cafe/mastr-cleanup-bsnsSumry/execute.do?cafeId=440900000989h25&stepSeCode=102&div=sumry",
-      "source_as_of": null,
-      "evidence": "정비사업 정보몽땅 사업개요 건축시설계획에 지상 15층이 기재되어 있다. 분양·임대 면적 구간별 공급량의 합계는 218세대다.",
-      "note": "조합 공개 사업개요 기준이며 게시 기준일과 최종 인가안 일치 여부는 미확인이다."
+      "height_m": 72,
+      "building_count": 5,
+      "kind": "approved_project_plan",
+      "scope": "망원동 454-3 사업시행구역",
+      "source_url": "https://eminwon.mapo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=20492&subCheck=Y",
+      "source_as_of": "2026-06-18",
+      "checked_on": "2026-12-11",
+      "building_count_evidence": {
+        "source_url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01897845&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=24",
+        "source_as_of": "2026-12-11",
+        "kind": "bid_without_verified_selection"
+      },
+      "evidence": "마포구 사업시행계획인가 218세대·최고 25층·72m. 12월 시공자 입찰공고에서 공동주택 5개 동을 확인.",
+      "note": "건축물별 높이와 배치도는 별도 자료가 필요하다."
     },
     "mz-plan-587121-a-6": {
       "floors": 15,
