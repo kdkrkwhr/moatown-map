@@ -2,6 +2,67 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-13T07:02:29+09:00",
+      "sources": [
+        {
+          "name": "서울시보 최신 호 및 발행일 목록",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/list.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 공고 최신 목록",
+          "url": "https://www.seoul.go.kr/news/news_notice.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 보도자료 최신 목록",
+          "url": "https://www.seoul.go.kr/news/news_report.do",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 모아타운 취소현황",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 종전 모아타운 선정 명부",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "정비사업 정보몽땅 연결 사업장 최근 공개 목록 102곳",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001538a33",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 사당동 A-2-2 공개목록",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=590900000840l93&searchCode=SJ&searchValue=%EC%9A%B4%EC%98%81%EA%B3%84%ED%9A%8D%20%EB%B0%8F%20%EC%B6%94%EC%A7%84%ED%98%84%ED%99%A9",
+          "status": "checked"
+        },
+        {
+          "name": "토지이음 최신 고시 목록",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
+          "status": "checked"
+        },
+        {
+          "name": "마포구 고시공고 목록",
+          "url": "https://www.mapo.go.kr/site/main/board/gosi/list",
+          "status": "failed"
+        },
+        {
+          "name": "나라장터 자양1동 2구역 법률자문 공고 원문",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881882&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+          "status": "checked"
+        },
+        {
+          "name": "나라장터 자양1동 2구역 세무협력 공고 원문",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01881885&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=22",
+          "status": "checked"
+        }
+      ],
+      "published_changes": 4
+    },
+    {
       "checked_at": "2026-12-11T17:02:20+09:00",
       "sources": [
         {
