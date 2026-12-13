@@ -1,8 +1,26 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-13",
+  "collected_on": "2026-12-14",
   "items": [
+    {
+      "id": "official-d33ec04cea07a381",
+      "title": "자양1동 226-1 A-3구역, 11월 29일 제7차 이사회 회의록 공개",
+      "source": "정비사업 정보몽땅 · 자양1동 226-1 3구역",
+      "published_on": "2026-12-13",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001568N81&searchCode=SJ&searchValue=%EC%A0%9C7%EC%B0%A8%20%EC%9D%B4%EC%82%AC%ED%9A%8C%20%ED%9A%8C%EC%9D%98%EB%A1%9D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-006",
+          "zone_id": "mz-plan-640708-a-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-14",
+      "event_on": "2026-11-29",
+      "disclosure_approved_on": "2026-12-13"
+    },
     {
       "id": "official-7144d962009ef578",
       "title": "자양동 648 사업시행구역3, 제6차 이사회 소집 공고",

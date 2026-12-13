@@ -2,6 +2,72 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-14T07:03:39+09:00",
+      "sources": [
+        {
+          "name": "서울시보 제4198호와 최신호 대조",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/detailview.do?cn_seq=27750",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운·모아주택 보도자료 목록",
+          "url": "https://www.seoul.go.kr/news/news_report.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운 공고 검색",
+          "url": "https://www.seoul.go.kr/news/news_notice.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운 선정 명부",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 모아타운 취소현황",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 연결 사업장 공개 목록 111곳 및 자양1동 A-3",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001568N81",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 조합 입찰공고 최근 100건",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/lscr.do?pageSize=100&cpage=1&searchCode=SJ",
+          "status": "checked"
+        },
+        {
+          "name": "광진구 고시공고 목록",
+          "url": "https://www.gwangjin.go.kr/portal/bbs/B0000003/list.do?menuNo=200192",
+          "status": "checked"
+        },
+        {
+          "name": "DART 최근공시 유가증권시장",
+          "url": "https://dart.fss.or.kr/dsac001/mainY.do",
+          "status": "checked"
+        },
+        {
+          "name": "토지이음 고시 목록",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
+          "status": "failed"
+        },
+        {
+          "name": "나라장터 자양1동 226-1 3구역 세무업무 입찰 원문",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881874&bidPbancOrd=000",
+          "status": "failed"
+        },
+        {
+          "name": "나라장터 자양1동 226-1 3구역 법률자문 입찰 원문",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881872&bidPbancOrd=000",
+          "status": "failed"
+        }
+      ],
+      "published_changes": 1
+    },
+    {
       "checked_at": "2026-12-13T07:02:29+09:00",
       "sources": [
         {
