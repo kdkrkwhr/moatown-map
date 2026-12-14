@@ -1,8 +1,93 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-14",
+  "collected_on": "2026-12-15",
   "items": [
+    {
+      "id": "official-13dce49ca4be628a",
+      "title": "신월1동 137-1 A-2구역 시공자 선정 입찰공고 · 1월 12일 마감",
+      "source": "정비사업 정보몽땅 · 신월1동 모아타운 2구역",
+      "published_on": "2026-12-14",
+      "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/vscr.do?cpage=1&othbcListSn=1110213&searchCode=&searchValue=",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-067",
+          "zone_id": "mz-plan-584443-a2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-15"
+    },
+    {
+      "id": "official-b81147eb6e3ab6be",
+      "title": "자양1동 772-1 A-1구역, 제1차 정기총회 소집 공고",
+      "source": "정비사업 정보몽땅 · 자양1동 772-1 A-1",
+      "published_on": "2026-12-14",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001566a95&searchCode=SJ&searchValue=%EC%A0%9C1%EC%B0%A8%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C%20%EC%86%8C%EC%A7%91%20%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-15",
+      "disclosure_approved_on": "2026-12-14"
+    },
+    {
+      "id": "official-5b6830ebb738d265",
+      "title": "자양1동 772-1 A-2구역, 2026년도 정기총회 소집 공고",
+      "source": "정비사업 정보몽땅 · 자양1동 772-1 A-2",
+      "published_on": "2026-12-14",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001567E17&searchCode=SJ&searchValue=2026%EB%85%84%EB%8F%84%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C%20%EC%86%8C%EC%A7%91%20%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-15",
+      "disclosure_approved_on": "2026-12-14"
+    },
+    {
+      "id": "official-ff1b0354b5f41075",
+      "title": "망원동 456 A-6구역, 제6회 토지등소유자 전체회의 개최 공고",
+      "source": "정비사업 정보몽땅 · 망원동 456",
+      "published_on": "2026-12-14",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001005m09&searchCode=SJ&searchValue=%EC%A0%9C6%ED%9A%8C%20%ED%86%A0%EC%A7%80%EB%93%B1%EC%86%8C%EC%9C%A0%EC%9E%90%20%EC%A0%84%EC%B2%B4%ED%9A%8C%EC%9D%98%20%EA%B0%9C%EC%B5%9C%20%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-031",
+          "zone_id": "mz-plan-587121-a-6",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-15",
+      "disclosure_approved_on": "2026-12-14"
+    },
+    {
+      "id": "official-e9d9db0cbc1c777a",
+      "title": "창전동 46-1, 11월 29일 통합건축심의 관련 임시총회 자료 공개",
+      "source": "정비사업 정보몽땅 · 창전동 46-1",
+      "published_on": "2026-12-14",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001470u43&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%9E%84%EC%8B%9C%EC%B4%9D%ED%9A%8C%28%ED%86%B5%ED%95%A9%EA%B1%B4%EC%B6%95%EC%8B%AC%EC%9D%98%29",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-020",
+          "zone_id": "mz-seoul-11000uq120ps202505310397",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-15",
+      "event_on": "2026-11-29",
+      "disclosure_approved_on": "2026-12-14"
+    },
     {
       "id": "official-d33ec04cea07a381",
       "title": "자양1동 226-1 A-3구역, 11월 29일 제7차 이사회 회의록 공개",

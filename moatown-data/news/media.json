@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-11",
+  "collected_on": "2026-12-15",
   "items": [
+    {
+      "id": "media-5882ebeecd8542bb",
+      "title": "쌍문동 모아타운 2-5구역, 조합설립 창립총회 개최",
+      "source": "뉴스1",
+      "published_on": "2026-12-14",
+      "url": "https://www.news1.kr/realestate/general/6385540",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-051",
+          "zone_id": "mz-plan-596685-2-5",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-15",
+      "event_on": "2026-12-12"
+    },
     {
       "id": "media-14b664d8e9c4ef32",
       "title": "모아통합기획 정식 접수 현황과 주민 동의 절차 쟁점",
