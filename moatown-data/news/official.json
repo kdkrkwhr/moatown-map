@@ -1,8 +1,80 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-15",
+  "collected_on": "2026-12-16",
   "items": [
+    {
+      "id": "official-b5f57f7a73e72a6c",
+      "title": "망우동 509 A-1구역, 11월 14일 정기총회 의사록 공개",
+      "source": "정비사업 정보몽땅 · 망우동 509 A-1구역",
+      "published_on": "2026-12-16",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001288k93&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C%20%EC%9D%98%EC%82%AC%EB%A1%9D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-010",
+          "zone_id": "mz-notice-resident-010-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-16",
+      "event_on": "2026-11-14",
+      "disclosure_approved_on": "2026-12-16"
+    },
+    {
+      "id": "official-daac85673d65bad8",
+      "title": "수유동 2-5구역 설계자 선정 입찰 취소 공고",
+      "source": "정비사업 정보몽땅 · 수유동 2-5구역",
+      "published_on": "2026-12-15",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900001558V39&searchCode=SJ&searchValue=%EC%84%A4%EA%B3%84%EC%9E%90%20%EC%84%A0%EC%A0%95%20%EC%9E%85%EC%B0%B0%20%EC%B7%A8%EC%86%8C%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-038",
+          "zone_id": "mz-notice-public-038-a-5",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-16",
+      "event_on": "2026-12-15",
+      "disclosure_approved_on": "2026-12-15"
+    },
+    {
+      "id": "official-2a92b3da0ba04a1d",
+      "title": "번동 2-1구역 사업시행계획인가 신청 1차 보완 요청",
+      "source": "정비사업 정보몽땅 · 번동 2-1구역",
+      "published_on": "2026-12-15",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000911F66&searchCode=SJ&searchValue=%EC%82%AC%EC%97%85%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D%EC%9D%B8%EA%B0%80%20%EC%8B%A0%EC%B2%AD%EC%97%90%20%EB%94%B0%EB%A5%B8%20%EB%B3%B4%EC%99%84%281%EC%B0%A8%29%20%EC%82%AC%ED%95%AD%20%EC%95%8C%EB%A6%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-035",
+          "zone_id": "mz-seoul-11000uq120ps202505310289",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-16",
+      "event_on": "2026-12-11",
+      "disclosure_approved_on": "2026-12-15"
+    },
+    {
+      "id": "official-5a6f7eca0671a6b6",
+      "title": "번동 2-3구역 조합설립인가 경미한 변경신고 수리 알림",
+      "source": "정비사업 정보몽땅 · 번동 2-3구역",
+      "published_on": "2026-12-15",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900001088e64&searchCode=SJ&searchValue=%EB%B2%88%EB%8F%992-3%EA%B5%AC%EC%97%AD%20%EA%B0%80%EB%A1%9C%EC%A3%BC%ED%83%9D%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85%20%EC%A1%B0%ED%95%A9%EC%84%A4%EB%A6%BD%EC%9D%B8%EA%B0%80%20%EA%B2%BD%EB%AF%B8%ED%95%9C%20%EB%B3%80%EA%B2%BD%EC%8B%A0%EA%B3%A0%20%EC%88%98%EB%A6%AC%20%EC%95%8C%EB%A6%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-035",
+          "zone_id": "mz-seoul-11000uq120ps202505310308",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-16",
+      "event_on": "2026-12-15",
+      "disclosure_approved_on": "2026-12-15"
+    },
     {
       "id": "official-13dce49ca4be628a",
       "title": "신월1동 137-1 A-2구역 시공자 선정 입찰공고 · 1월 12일 마감",
