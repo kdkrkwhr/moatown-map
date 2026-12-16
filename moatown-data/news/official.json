@@ -1,8 +1,80 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-16",
+  "collected_on": "2026-12-17",
   "items": [
+    {
+      "id": "official-5bb0df11a4c0ef95",
+      "title": "등촌2동 515-44·520-3 모아타운 관리계획 변경안 주민공람",
+      "source": "강서구 고시·공고",
+      "published_on": "2026-12-16",
+      "url": "https://www.gangseo.seoul.kr/gs040301/view?mgtNo=69389",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-005",
+          "zone_id": null,
+          "match_basis": "verified_notice_and_project_scope"
+        }
+      ],
+      "verified_on": "2026-12-17",
+      "notice_number": "서울특별시 강서구 공고 제2026-2241호",
+      "notice_on": "2026-12-16"
+    },
+    {
+      "id": "official-fd97be76ade3a3bd",
+      "title": "번동1구역 사업시행계획 변경인가서 공개",
+      "source": "정비사업 정보몽땅 · 번동1구역",
+      "published_on": "2026-12-16",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59&searchCode=SJ&searchValue=%EC%82%AC%EC%97%85%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D%20%EB%B3%80%EA%B2%BD%20%EC%9D%B8%EA%B0%80%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-info-305900000750u59",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-17",
+      "event_on": "2026-12-15",
+      "disclosure_approved_on": "2026-12-16"
+    },
+    {
+      "id": "official-1f363ed0c95d4f48",
+      "title": "중동 78 구역, 관리계획 변경을 위한 공공공지 활용 대안 제출",
+      "source": "정비사업 정보몽땅 · 중동 78",
+      "published_on": "2026-12-16",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%EA%B3%B5%EA%B3%B5%EA%B3%B5%EC%A7%80%20%ED%99%9C%EC%9A%A9%EB%B0%A9%EC%95%88%20%EB%8C%80%EC%95%88%20%EC%A0%9C%EC%8B%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-033",
+          "zone_id": "mz-seoul-11000uq120ps202505310585",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-17",
+      "event_on": "2026-12-04",
+      "disclosure_approved_on": "2026-12-16"
+    },
+    {
+      "id": "official-3283e70f2fa188c0",
+      "title": "자양1동 772-1 A-2구역 조합사무실 이전 공지",
+      "source": "정비사업 정보몽땅 · 자양1동 772-1 A-2구역",
+      "published_on": "2026-12-16",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001567E17&searchCode=SJ&searchValue=%EC%A1%B0%ED%95%A9%EC%82%AC%EB%AC%B4%EC%8B%A4%20%EC%9D%B4%EC%A0%84%20%EA%B3%B5%EC%A7%80%20%EC%95%88%EB%82%B4%EB%AC%B8",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-17",
+      "event_on": "2026-12-16",
+      "disclosure_approved_on": "2026-12-16"
+    },
     {
       "id": "official-b5f57f7a73e72a6c",
       "title": "망우동 509 A-1구역, 11월 14일 정기총회 의사록 공개",
