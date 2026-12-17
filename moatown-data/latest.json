@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-11",
+  "snapshot_date": "2026-12-18",
   "timezone": "Asia/Seoul",
   "coverage": {
     "status": "partial",
@@ -28,8 +28,8 @@
     "zone_reference_boundaries": 237,
     "legal_boundary_features": 0,
     "zone_records_with_plan_numbers": 311,
-    "towns_with_management_plan_notices": 90,
-    "management_plan_notice_records": 170,
+    "towns_with_management_plan_notices": 91,
+    "management_plan_notice_records": 171,
     "zones_with_contractor": 73,
     "zones_with_unit_types": 3,
     "indexed_parcels": 896467,
@@ -80,7 +80,7 @@
     "seoul_gazette_4016": "https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20241017085543_69127.pdf"
   },
   "files": {
-    "towns": "snapshots/2026-12-11/towns.json",
+    "towns": "snapshots/2026-12-18/towns.json",
     "zones": "snapshots/2026-12-11/zones.json",
     "boundaries": "snapshots/2026-12-10/boundaries.geojson",
     "excluded": "snapshots/2026-11-27/citywide-links/excluded.json",
@@ -673,7 +673,7 @@
       "mt-202603-resident-035"
     ],
     "hashes": {
-      "towns": "efa84f5d5b6e6bb133d571c2f53df24e54b38d5a7d637dcd070fcde2ad101bd7",
+      "towns": "f6a8a7ca8fa58a91fdc4e63a1691f1762394a56be274df964049cc03c187b8b7",
       "zones": "915fe974581b6ab07c180a5e84610505e6bf9978b5fc10f66d7eecd8ded45491",
       "boundaries": "64deee56e7ca3d4b9ab3a5aa30dc5cf68a5bab7fd4825e006749aa1a421a43c8",
       "buildings": "5ede1a0d06df6023698865cb69f6c1737d483706b0654f69e48d78a3ef7fdd16",

@@ -1,8 +1,134 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-17",
+  "collected_on": "2026-12-18",
   "items": [
+    {
+      "id": "official-73ba21558dc0f822",
+      "title": "시흥3동 972 모아타운 관리계획 승인·지형도면 고시",
+      "source": "서울시보 제4199호",
+      "published_on": "2026-12-17",
+      "url": "https://www.seoul.go.kr/func/seoulsibo/fileDownload.do?fileName=seoulsibo_20261216154950_69444.pdf#page=201",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-023",
+          "zone_id": null,
+          "match_basis": "verified_notice_and_project_scope"
+        }
+      ],
+      "verified_on": "2026-12-18",
+      "notice_number": "서울특별시 고시 제2026-724호",
+      "notice_on": "2026-12-17"
+    },
+    {
+      "id": "official-00fda242d8f8bac0",
+      "title": "자양1동 772-1 A-2 제5차 대의원회 회의록 공개",
+      "source": "정비사업 정보몽땅 · 자양1동 772-1 A-2구역",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001567E17&searchCode=SJ&searchValue=%EC%A0%9C%205%EC%B0%A8%20%EB%8C%80%EC%9D%98%EC%9B%90%ED%9A%8C%20%ED%9A%8C%EC%9D%98%EB%A1%9D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-18",
+      "event_on": "2026-12-11",
+      "disclosure_approved_on": "2026-12-17"
+    },
+    {
+      "id": "official-aaae4b9985ea4067",
+      "title": "자양1동 772-1 A-2 제4차 대의원회 회의록 공개",
+      "source": "정비사업 정보몽땅 · 자양1동 772-1 A-2구역",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001567E17&searchCode=SJ&searchValue=%EC%A0%9C%204%EC%B0%A8%20%EB%8C%80%EC%9D%98%EC%9B%90%ED%9A%8C%20%ED%9A%8C%EC%9D%98%EB%A1%9D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-18",
+      "event_on": "2026-12-03",
+      "disclosure_approved_on": "2026-12-17"
+    },
+    {
+      "id": "official-86805bc3d5b8ad38",
+      "title": "면목역4구역 제14차 대의원회 기록 공개",
+      "source": "정비사업 정보몽땅 · 면목역4구역",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900000986p53&searchCode=SJ&searchValue=%EB%A9%B4%EB%AA%A9%EC%97%AD4%EA%B5%AC%EC%97%AD%20%EA%B0%80%EB%A1%9C%EC%A3%BC%ED%83%9D%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85%EC%A1%B0%ED%95%A9%20%EC%A0%9C14%EC%B0%A8%20%EB%8C%80%EC%9D%98%EC%9B%90%ED%9A%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310439",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-18",
+      "event_on": "2026-12-16",
+      "disclosure_approved_on": "2026-12-17"
+    },
+    {
+      "id": "official-1675f3d4292d0d35",
+      "title": "번동1구역 2026년 제10차 이사회 관련 자료 공개",
+      "source": "정비사업 정보몽땅 · 번동1구역",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59&searchCode=SJ&searchValue=26%EB%85%84%2010%EC%B0%A8%20%EC%9D%B4%EC%82%AC%ED%9A%8C%EC%9D%98",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-info-305900000750u59",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-18",
+      "event_on": "2026-12-17",
+      "disclosure_approved_on": "2026-12-17"
+    },
+    {
+      "id": "official-c8537cf115a97b26",
+      "title": "번동5구역 제48차 이사회 관련 자료 공개",
+      "source": "정비사업 정보몽땅 · 번동5구역",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=%EC%A0%9C48%EC%B0%A8%20%EC%9D%B4%EC%82%AC%ED%9A%8C%EC%9D%98",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310174",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-18",
+      "event_on": "2026-12-17",
+      "disclosure_approved_on": "2026-12-17"
+    },
+    {
+      "id": "official-b5be39fe0b6f6514",
+      "title": "등촌2동 모아타운 관리계획 변경수립 계약서 공개",
+      "source": "정비사업 정보몽땅 · 등촌2동",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=500900001372z61&searchCode=SJ&searchValue=%EB%93%B1%EC%B4%8C2%EB%8F%99%20%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%A3%BC%ED%83%9D%EC%A0%95%EB%B9%84%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D%20%EB%B3%80%EA%B2%BD%EC%88%98%EB%A6%BD%EA%B3%84%EC%95%BD%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-005",
+          "zone_id": null,
+          "match_basis": "verified_notice_and_project_scope"
+        }
+      ],
+      "verified_on": "2026-12-18",
+      "event_on": "2026-12-17",
+      "disclosure_approved_on": "2026-12-17"
+    },
     {
       "id": "official-5bb0df11a4c0ef95",
       "title": "등촌2동 515-44·520-3 모아타운 관리계획 변경안 주민공람",

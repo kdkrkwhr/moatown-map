@@ -2,6 +2,62 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-18T07:01:10+09:00",
+      "sources": [
+        {
+          "name": "서울시보 제4199호 원문",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/fileDownload.do?fileName=seoulsibo_20261216154950_69444.pdf#page=201",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운·모아주택 보도자료 목록",
+          "url": "https://www.seoul.go.kr/news/news_report.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운 공고 검색",
+          "url": "https://www.seoul.go.kr/news/news_notice.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운 선정 명부",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 모아타운 대상지 취소현황",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 조합 입찰공고 최근 100건",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/lscr.do?pageSize=100&cpage=1&searchCode=SJ",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 연결 사업장 최근 공개 목록 111곳",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59",
+          "status": "checked"
+        },
+        {
+          "name": "토지이음 고시 목록 · 서울 대상 대조 미완료",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
+          "status": "failed"
+        },
+        {
+          "name": "DART 최근공시 유가증권시장",
+          "url": "https://dart.fss.or.kr/dsac001/mainY.do",
+          "status": "failed"
+        },
+        {
+          "name": "나라장터 공개 입찰공고",
+          "url": "https://www.g2b.go.kr/",
+          "status": "failed"
+        }
+      ],
+      "published_changes": 7
+    },
+    {
       "checked_at": "2026-12-17T07:00:45+09:00",
       "sources": [
         {
