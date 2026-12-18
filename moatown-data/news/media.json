@@ -1,8 +1,40 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-15",
+  "collected_on": "2026-12-19",
   "items": [
+    {
+      "id": "media-4a72ea9c61002f16",
+      "title": "면목동 86-3 모아타운 4개 구역 사업시행인가 보도",
+      "source": "아시아투데이",
+      "published_on": "2026-12-18",
+      "url": "https://ww4.asiatoday.co.kr/kn/view.php?key=20261218010007600",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310160",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310161",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310439",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310440",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-19",
+      "event_on": "2026-12-17"
+    },
     {
       "id": "media-5882ebeecd8542bb",
       "title": "쌍문동 모아타운 2-5구역, 조합설립 창립총회 개최",

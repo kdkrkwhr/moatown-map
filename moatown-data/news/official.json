@@ -1,8 +1,116 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-18",
+  "collected_on": "2026-12-19",
   "items": [
+    {
+      "id": "official-afc703b4673df2cd",
+      "title": "면목역6구역 사업시행계획인가 알림 공개",
+      "source": "정비사업 정보몽땅 · 면목역6구역",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900000932H68&searchCode=SJ&searchValue=%EC%82%AC%EC%97%85%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D%EC%9D%B8%EA%B0%80%20%EC%95%8C%EB%A6%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310440",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-19",
+      "event_on": "2026-12-17",
+      "disclosure_approved_on": "2026-12-18"
+    },
+    {
+      "id": "official-cc5adebc079c56e5",
+      "title": "번동2구역 사업시행계획 변경인가 처리 알림 공개",
+      "source": "정비사업 정보몽땅 · 번동2구역",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000768h78&searchCode=SJ&searchValue=%EC%82%AC%EC%97%85%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D%EB%B3%80%EA%B2%BD%EC%9D%B8%EA%B0%80%20%EC%B2%98%EB%A6%AC%20%EC%95%8C%EB%A6%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310171",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-19",
+      "event_on": "2026-12-16",
+      "disclosure_approved_on": "2026-12-18"
+    },
+    {
+      "id": "official-83c3da83ccb9155f",
+      "title": "번동3구역 사업시행계획 변경인가 처리 알림 공개",
+      "source": "정비사업 정보몽땅 · 번동3구역",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000786L24&searchCode=SJ&searchValue=%EC%82%AC%EC%97%85%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D%EB%B3%80%EA%B2%BD%EC%9D%B8%EA%B0%80%20%EC%B2%98%EB%A6%AC%20%EC%95%8C%EB%A6%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310172",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-19",
+      "event_on": "2026-12-15",
+      "disclosure_approved_on": "2026-12-18"
+    },
+    {
+      "id": "official-8c184dd037285aaf",
+      "title": "천연동 89-16 A-1 시공자 공사도급계약서 공개",
+      "source": "정비사업 정보몽땅 · 천연동 89-16 A-1",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=410900001351X74&searchCode=SJ&searchValue=%EC%8B%9C%EA%B3%B5%EC%9E%90%20%EA%B3%B5%EC%82%AC%EB%8F%84%EA%B8%89%EA%B3%84%EC%95%BD%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-083",
+          "zone_id": "mz-plan-606937-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-19",
+      "event_on": "2026-12-18",
+      "disclosure_approved_on": "2026-12-18"
+    },
+    {
+      "id": "official-9e8f782cf8e76690",
+      "title": "자양1동 772-1 A-1 설계자 선정 관련 자료 공개 안내",
+      "source": "정비사업 정보몽땅 · 자양1동 772-1 A-1",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001566a95&searchCode=SJ&searchValue=%EC%84%A4%EA%B3%84%EC%9E%90%20%EC%84%A0%EC%A0%95%20%EA%B4%80%EB%A0%A8%20%EC%9E%90%EB%A3%8C%20%EA%B3%B5%EA%B0%9C%20%EC%95%88%EB%82%B4",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-19",
+      "event_on": "2026-12-17",
+      "disclosure_approved_on": "2026-12-18"
+    },
+    {
+      "id": "official-5d78940267c3a0cf",
+      "title": "자양1동 772-1 A-1 정비사업전문관리업자 선정 관련 자료 공개 안내",
+      "source": "정비사업 정보몽땅 · 자양1동 772-1 A-1",
+      "published_on": "2026-12-17",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001566a95&searchCode=SJ&searchValue=%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85%EC%A0%84%EB%AC%B8%EA%B4%80%EB%A6%AC%EC%97%85%EC%9E%90%20%EC%84%A0%EC%A0%95%20%EA%B4%80%EB%A0%A8%20%EC%9E%90%EB%A3%8C%20%EA%B3%B5%EA%B0%9C%20%EC%95%88%EB%82%B4",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-19",
+      "event_on": "2026-12-17",
+      "disclosure_approved_on": "2026-12-18"
+    },
     {
       "id": "official-73ba21558dc0f822",
       "title": "시흥3동 972 모아타운 관리계획 승인·지형도면 고시",

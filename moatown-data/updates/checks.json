@@ -2,6 +2,62 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2026-12-19T07:02:01+09:00",
+      "sources": [
+        {
+          "name": "서울시 모아타운 선정 명부",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 모아타운 대상지 취소현황",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 보도자료 최신 목록",
+          "url": "https://www.seoul.go.kr/news/news_report.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시·자치구 도시계획 열람공고 및 결정고시 12월 2주",
+          "url": "https://news.seoul.go.kr/citybuild/archives/544624?listPage=1",
+          "status": "checked"
+        },
+        {
+          "name": "중랑구 새올 고시·공고 목록",
+          "url": "https://eminwon.jungnang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmt&pageIndex=1&not_ancmt_se_code=01,02,04",
+          "status": "failed"
+        },
+        {
+          "name": "정비사업 정보몽땅 조합 입찰공고 최근 100건",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/lscr.do?pageSize=100&cpage=1&searchCode=SJ",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 연결 사업장 공개 목록 106곳",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900000932H68",
+          "status": "checked"
+        },
+        {
+          "name": "토지이음 고시 목록 · 서울 대상 대조 미완료",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
+          "status": "failed"
+        },
+        {
+          "name": "DART 최근공시 유가증권시장",
+          "url": "https://dart.fss.or.kr/dsac001/mainY.do",
+          "status": "checked"
+        },
+        {
+          "name": "나라장터 면목역6구역 입찰 공고 조회",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891357&bidPbancOrd=001",
+          "status": "failed"
+        }
+      ],
+      "published_changes": 7
+    },
+    {
       "checked_at": "2026-12-18T07:01:10+09:00",
       "sources": [
         {
