@@ -1,8 +1,80 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-19",
+  "collected_on": "2026-12-20",
   "items": [
+    {
+      "id": "official-c985aeffc112fdc6",
+      "title": "자양1동 226-1 A-3구역 정비사업전문관리업자 입찰 내역 공고",
+      "source": "정비사업 정보몽땅 · 자양1동 226-1 A-3",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001568N81&searchCode=SJ&searchValue=%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85%EC%A0%84%EB%AC%B8%EA%B4%80%EB%A6%AC%EC%97%85%EC%9E%90%20%EC%9E%85%EC%B0%B0%20%EB%82%B4%EC%97%AD%20%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-006",
+          "zone_id": "mz-plan-640708-a-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-20",
+      "event_on": "2026-12-18",
+      "disclosure_approved_on": "2026-12-19"
+    },
+    {
+      "id": "official-632e9bc2c6507813",
+      "title": "자양1동 226-1 A-3구역 설계자 입찰 내역 공고",
+      "source": "정비사업 정보몽땅 · 자양1동 226-1 A-3",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001568N81&searchCode=SJ&searchValue=%EC%84%A4%EA%B3%84%EC%9E%90%20%EC%9E%85%EC%B0%B0%20%EB%82%B4%EC%97%AD%20%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-006",
+          "zone_id": "mz-plan-640708-a-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-20",
+      "event_on": "2026-12-16",
+      "disclosure_approved_on": "2026-12-19"
+    },
+    {
+      "id": "official-ded192635a79ed06",
+      "title": "천연동 89-16 A-1구역 시공자 금전소비대차계약서 공개",
+      "source": "정비사업 정보몽땅 · 천연동 89-16 A-1",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=410900001351X74&searchCode=SJ&searchValue=%EA%B8%88%EC%A0%84%EC%86%8C%EB%B9%84%EB%8C%80%EC%B0%A8%EA%B3%84%EC%95%BD%EC%84%9C_%EC%8B%9C%EA%B3%B5%EC%9E%90",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-083",
+          "zone_id": "mz-plan-606937-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-20",
+      "event_on": "2026-12-18",
+      "disclosure_approved_on": "2026-12-18"
+    },
+    {
+      "id": "official-e375149635398867",
+      "title": "대조동 A3구역 사업구역 내 분할·국공유지 측량 의뢰 문서 공개",
+      "source": "정비사업 정보몽땅 · 대조동 A3",
+      "published_on": "2026-12-18",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=380900001330r41&searchCode=SJ&searchValue=%EB%8C%80%EC%A1%B0%EB%8F%99A3%EA%B5%AC%EC%97%AD%20%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85%20%EA%B5%AC%EC%97%AD%EB%82%B4%20%EB%B6%84%ED%95%A0%EC%B8%A1%EB%9F%89%20%EB%B0%8F%20%EA%B5%AD%EA%B3%B5%EC%9C%A0%EC%A7%80%20%EC%B8%A1%EB%9F%89%20%EC%9D%98%EB%A2%B0%EC%9D%98%20%EA%B1%B4",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-072",
+          "zone_id": "mz-plan-601717-a3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-20",
+      "event_on": "2026-12-04",
+      "disclosure_approved_on": "2026-12-18"
+    },
     {
       "id": "official-afc703b4673df2cd",
       "title": "면목역6구역 사업시행계획인가 알림 공개",
