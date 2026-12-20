@@ -32,7 +32,8 @@ for(const zone of zones){
   if(!group || !registerId(zoneIds,zone.id))throw Error('세부구역 또는 상위 대상지 ID 확인 필요 '+zone.id);
   group.push(zone);
 }
-const brief=briefBuilder({manifest,towns,zones,
+const log=new URL('updates/checks.json',manifestUrl);
+const brief=briefBuilder({manifest,towns,zones,checks:existsSync(log)?readJson(log):null,
   official:readJson(new URL('news/official.json',manifestUrl)),media:readJson(new URL('news/media.json',manifestUrl))});
 const output=path=>new URL('..'+path,import.meta.url);
 const signature=(html,json)=>createHash('sha256').update(html).update(json).digest('hex');

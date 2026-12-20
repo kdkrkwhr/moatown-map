@@ -73,7 +73,20 @@ function topics(html,url){
   });
 }
 
-export function briefBuilder({manifest,towns,zones,official,media}){
+// A check run describes the map's publication log. Its time never verifies an individual fact.
+function latestCheck(checks,source_url){
+  if(checks?.schema_version!==1 || !Array.isArray(checks.runs))return null;
+  const run=checks.runs.filter(r=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(r?.checked_at) &&
+    day(r.checked_at.slice(0,10)) && Number.isFinite(Date.parse(r.checked_at)) && Array.isArray(r.sources))
+    .sort((a,b)=>Date.parse(b.checked_at)-Date.parse(a.checked_at))[0];
+  if(!run)return null;
+  const {checked_at,sources,published_changes}=run;
+  const count=status=>sources.filter(s=>text(s?.name) && s.status===status).length;
+  return {source_url,checked_at,sources_checked:count('checked'),sources_failed:count('failed'),
+    published_changes:Number.isInteger(published_changes) && published_changes>=0?published_changes:null};
+}
+
+export function briefBuilder({manifest,towns,zones,official,media,checks}){
   const posts=stories(official,'official'),reports=stories(media,'media');
   const snapshot={snapshot_date:day(manifest.snapshot_date),coverage:manifest.coverage?.status??null};
   return function brief(url,html,town,zone){
@@ -88,7 +101,7 @@ export function briefBuilder({manifest,towns,zones,official,media}){
         return {...page,type:'news',official:feed('official',official,posts),media:feed('media',media,reports)};
       }
       return {...page,type:'map',...snapshot,source_url:dataUrl('latest.json'),town_count:towns.length,zone_count:zones.length,
-        limitations:manifest.coverage?.limitations??[]};
+        limitations:manifest.coverage?.limitations??[],latest_check:latestCheck(checks,dataUrl('updates/checks.json'))};
     }
     const title=[town.district,town.name,zone?.name].map(text).filter(Boolean).join(' · ');
     const stage=stageFact(town,zone);

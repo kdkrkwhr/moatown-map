@@ -17,7 +17,7 @@ function fixture(t){
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   for(const path of ['CNAME','index.html','news.html','qa.html','project-url.mjs','detail-format.mjs',
     'scripts/build-sitemap.mjs','scripts/project-html.mjs','scripts/context-brief.mjs',
-    'glossary-translator.mjs','moatown-data/latest.json','moatown-data/news','moatown-data/'+manifest.files.towns,
+    'glossary-translator.mjs','moatown-data/latest.json','moatown-data/news','moatown-data/updates/checks.json','moatown-data/'+manifest.files.towns,
     'moatown-data/'+manifest.files.zones]){
     cpSync(new URL(path,root),join(dir,path),{recursive:true});
   }
@@ -162,6 +162,63 @@ test('site-specific evidence, escaping and independent official posts survive a 
   assert.equal(json('briefs/towns/a/index.json').stage,null);
   assert.doesNotMatch(child().summary,/착공/);
   assert.equal(child().recent_official.id,'post');
+});
+
+test('a feed refresh updates the news and exact site even with an unchanged map snapshot',t=>{
+  const {build,json,read,write}=example(t);
+  const path='moatown-data/news/official.json',detail='briefs/towns/a/b/index.json';
+  const post={id:'first',title:'기존 공고',url:official,classification:'project',published_on:'2026-12-12',
+    verified_on:'2026-12-13',related_sites:[{town_id:'a',zone_id:'b'}]};
+  const feed={source_type:'official',collected_on:'2026-12-14',items:[post]};
+  write(path,feed);
+  build();
+  const previous=json(detail),parent=read('briefs/towns/a/index.json');
+  assert.equal(previous.recent_official.id,'first');
+  const next={...post,id:'second',title:'추가 공고',url:'https://www.seoul.go.kr/notice?id=2',
+    published_on:'2026-12-18',verified_on:'2026-12-20'};
+  feed.items.push(next);
+  feed.collected_on='2026-12-21';
+  write(path,feed);
+  build();
+  const expected={id:'second',title:'추가 공고',source_url:next.url,published_on:'2026-12-18',verified_on:'2026-12-20'};
+  assert.deepEqual(json('briefs/news.json').official.latest,expected);
+  assert.equal(json('briefs/news.json').official.collected_on,'2026-12-21');
+  assert.deepEqual(json(detail),{...previous,recent_official:expected});
+  assert.equal(read('briefs/towns/a/index.json'),parent);
+  next.verified_on='2026-12-21';
+  write(path,feed);
+  build();
+  assert.equal(json(detail).recent_official.verified_on,'2026-12-21');
+  assert.equal(json('briefs/news.json').official.latest.verified_on,'2026-12-21');
+  next.verified_on=null;
+  write(path,feed);
+  build();
+  assert.deepEqual(json(detail),previous);
+  assert.equal(json('briefs/news.json').official.latest.id,'first');
+});
+
+test('check-only refreshes report partial failures separately from story and stage verification',t=>{
+  const {build,json,read,write}=example(t);
+  const path='moatown-data/updates/checks.json',map='briefs/index.json';
+  const checks={schema_version:1,runs:[]};
+  write(path,checks);
+  build();
+  const news=read('briefs/news.json'),detail=read('briefs/towns/a/b/index.json');
+  const previous=json(map);
+  assert.equal(previous.latest_check,null);
+  const run={checked_at:'2026-12-21T07:03:39+09:00',published_changes:4,
+    sources:[{name:'명부',url:official,status:'failed'},{name:'시보',url:official,status:'checked'}]};
+  checks.runs.push({...run,checked_at:'2026-12-21T07:04:00'},run,{...run,checked_at:'2026-12-20T22:00:00Z'});
+  write(path,checks);
+  build();
+  assert.deepEqual(json(map),{...previous,latest_check:{source_url:site+'/moatown-data/updates/checks.json',
+    checked_at:run.checked_at,sources_checked:1,sources_failed:1,published_changes:4}});
+  run.published_changes=null;
+  write(path,checks);
+  build();
+  assert.equal(json(map).latest_check.published_changes,null);
+  assert.equal(read('briefs/news.json'),news);
+  assert.equal(read('briefs/towns/a/b/index.json'),detail);
 });
 
 test('empty, inferred, non-official or undated stages stay unknown without borrowing other dates',t=>{
