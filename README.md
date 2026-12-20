@@ -64,6 +64,38 @@ flowchart TD
 완성된 스냅샷을 검증한 뒤 `moatown-data/latest.json`을 변경합니다. Pages 배포 시 최신 명부에서 대상지와 세부구역별 정적 상세 페이지(`/towns/<townId>/`, `/towns/<townId>/<zoneId>/`)와 사이트맵을 생성합니다. 첫 HTML에 추진 단계, 자료 기준일과 원문 링크가 들어가며, 지도가 준비되면 같은 주소에서 탐색을 계속할 수 있습니다. 기존 쿼리 링크도 지원합니다. 로컬 미리보기 전에는 `node scripts/build-sitemap.mjs`를 실행합니다.
 
 
+## AI 컨텍스트 브리프 v1
+
+첫 공개 이후 추가한 기능입니다. ‘AI 컨텍스트 브리프’는 이 사이트에서 사용하는 공개 페이지 요약의 이름입니다. 공인 표준이나 특정 안경·검색 서비스의 자동 인식을 전제하지 않습니다. 모델 호출 없이 수록 자료에서 생성하며 관심구역, 열람 기록, 주소 검색 내용은 사용하지 않습니다.
+
+각 대표 페이지의 첫 HTML에서 아래와 같은 링크를 찾고, `href`를 **요청한 사이트의 루트** 기준으로 해석해 GET으로 가져옵니다. 응답은 UTF-8 JSON입니다. JavaScript는 필요하지 않습니다.
+
+```html
+<link id="context-brief" rel="alternate" type="application/json" title="AI 컨텍스트 브리프" href="/briefs/index.json">
+```
+
+| 대표 경로 | JSON 경로 | `type` |
+|---|---|---|
+| `/` | `/briefs/index.json` | `map` |
+| `/towns/<townId>/` | `/briefs/towns/<townId>/index.json` | `town` |
+| `/towns/<townId>/<zoneId>/` | `/briefs/towns/<townId>/<zoneId>/index.json` | `zone` |
+| `/news.html` | `/briefs/news.json` | `news` |
+| `/qa.html` | `/briefs/qa.json` | `qa` |
+
+모든 브리프에 `version`(정수 1), `page_url`(공개 canonical), `type`, `title`, `summary`가 있습니다. 클라이언트는 지원하는 버전인지, `page_url`이 해당 페이지의 canonical과 일치하는지 확인합니다. 필터·검색·탭·3D·취소 이력은 별도 대표 페이지로 생성하지 않습니다.
+
+- 지도와 구역의 `source_url`은 공개 데이터 파일입니다. `snapshot_date`는 수록본 기준일이며 `coverage: "partial"`은 전수 확인이 끝나지 않았다는 뜻입니다. 지도에는 수록 건수와 `limitations`도 있습니다.
+- 구역은 `town_id`와 세부구역일 때만 있는 `zone_id`로 식별합니다. `stage`는 해당 레코드의 명시적 관리계획 또는 사업 추진 단계입니다. `value`, 공식 원문 `source_url`, 원자료 기준일 `source_as_of`(일 또는 월), 확인일 `checked_on`, 기록된 경우 적용 범위 `scope`를 제공합니다. 대상지 승인고시는 같은 이름의 신규 고시가 하나일 때 그 원문으로도 대조합니다.
+- `recent_official`은 같은 ID 조합에 직접 연결된 공식 소식 중 확인 가능한 최근 한 건입니다. 상위 대상지에는 하위 구역 전용 소식을 넣지 않습니다. 소식 제목에서 단계를 추론하지 않습니다.
+- 사업 소식은 `official`과 `media`별로 피드 `source_url`, 수집일 `collected_on`, 게시일순 첫 확인 항목 `latest`를 제공합니다. 소식에는 `id`, `title`, 원문 `source_url`, 게시일 `published_on`, 확인일 `verified_on`이 있습니다.
+- Q&A의 `topics`는 각 주제의 첫 질문과 답변 첫 문단, 해당 문답의 첫 출처 및 주제 링크를 제공합니다. `checked_on`은 푸터의 `data-topics`가 지정한 문답 그룹 확인일입니다.
+
+날짜는 `YYYY-MM-DD` 형식이며 월만 기록된 원자료에는 `YYYY-MM`을 유지합니다. 미확인 값은 `null` 또는 생략으로 표시합니다. 원문이나 확인일이 없는 단계와 소식은 제외합니다. `null`을 사업 취소, 무변화, 소식 부재로 해석하지 마세요.
+
+입력 자료나 문답 수정 후 저장소 루트에서 `node scripts/build-sitemap.mjs`를 실행하면 상세 HTML, 브리프, 사이트맵과 robots가 함께 생성됩니다. HTML·모듈을 바꿨다면 아래 캐시 동기화를 먼저 실행합니다. `node --test tests/context-brief.test.mjs`로 정적 링크와 실제 응답을 검사합니다.
+
+`briefs/`와 `towns/`는 Git에서 제외한 생성물입니다. 명부에서 빠진 경로는 이전 사이트맵과 상세 HTML 끝의 해시로 확인합니다. 이전 빌드가 만든 HTML과 JSON이 모두 그대로인 경우에만 두 파일을 정리합니다.
+
 ## 로컬 확인
 
 저장소 루트에서 `python3 -m http.server 8000`을 실행한 다음 `http://localhost:8000/`을 엽니다. 네이버 배경지도를 로컬에서 확인하려면 해당 주소를 Maps 애플리케이션의 Web 서비스 URL에 등록해야 합니다. 지도·소식·Q&A 페이지의 HTML, CSS, 모듈 또는 여기에서 참조하는 `assets/` 이미지를 수정한 후에는 `node scripts/sync-assets.mjs`를 실행하고 변경된 참조를 함께 커밋합니다. `node --test`는 공개 페이지와 하위 모듈, 이미지의 캐시 태그도 검사합니다.
