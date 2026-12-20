@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=0405f8320936';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=0405f8320936';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=0405f8320936';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=0405f8320936';
-import {projectParams,setProjectPath} from './project-url.mjs?v=0405f8320936';
+import {makeCheckCard} from './buyer-check.mjs?v=981b38f395cf';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=981b38f395cf';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=981b38f395cf';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=981b38f395cf';
+import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=981b38f395cf';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=0405f8320936';
-export {showReferencePin} from './map-engine.mjs?v=0405f8320936';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=0405f8320936';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=0405f8320936';
-import {mountAddressLookup} from './address-reference.mjs?v=0405f8320936';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=0405f8320936';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=0405f8320936';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=0405f8320936';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=981b38f395cf';
+export {showReferencePin} from './map-engine.mjs?v=981b38f395cf';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=981b38f395cf';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=981b38f395cf';
+import {mountAddressLookup} from './address-reference.mjs?v=981b38f395cf';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=981b38f395cf';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=981b38f395cf';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=981b38f395cf';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -185,7 +185,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     sources:[r.source_url],official_links:[{title:'서울시 대상지 취소현황',url:r.source_url}]
   }]));
   const zoneById=new Map(zones.map(z=>[z.id,z]));
-  const watches=mountWatches(townById,zoneById);
+  const watches=mountWatches(townById,zoneById,manifest.coverage);
   const planStats=planIntervals(towns);
   planStats.samples=durationSamples(towns,zones,manifest.snapshot_date);
   let newsItems=[];
@@ -533,6 +533,9 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     document.querySelector('.skip').href=location.pathname+location.search+'#explorer';
     const canonical=projectUrl(town,zone).href;
     document.querySelector('link[rel="canonical"]').href=canonical;
+    const brief=briefPath(new URL(canonical));
+    if(brief)get('context-brief').setAttribute('href',brief);
+    else get('context-brief').removeAttribute('href');
     document.querySelector('meta[property="og:url"]').content=canonical;
     document.querySelector('meta[property="og:title"]').content=document.title;
     get('list-view').hidden=Boolean(town);get('detail-view').hidden=!town;
@@ -674,7 +677,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   pilot.fromUrl(current);
   renderPublication(get('publication-content'),manifest.snapshot_date);
   const sourceChecks=loadCheckRuns(document.baseURI);
-  loadNews(document.baseURI).then(report=>{
+  loadNews(document.baseURI).catch(()=>({items:[],failed:Object.keys(sourceLabels),feeds:{}})).then(report=>{
     const {items}=report;
     watches.loaded(report);sourceChecks.then(log=>renderPublication(get('publication-content'),manifest.snapshot_date,report,log));
     newsItems=items;
@@ -782,6 +785,12 @@ if(typeof document!=='undefined'){
   })
     .catch(()=>{document.getElementById('map-status').textContent='네이버 지도 연결에 실패했습니다. 목록에서 구역을 확인할 수 있습니다.';return null;});
   loadSnapshot(document.baseURI).then(data=>mount(data,sdk,mapAccess.signal)).catch(error=>{
+    const watchOpen=document.getElementById('watch-open');
+    watchOpen.disabled=false;
+    watchOpen.onclick=()=>{
+      document.getElementById('watch-status').textContent='지도 자료를 불러오지 못해 단계 변화를 확인할 수 없어요. 저장된 기준은 유지됩니다.';
+      document.getElementById('watch-dialog').showModal();
+    };
     const published=document.querySelector('.published-project');
     document.getElementById('detail-view').hidden=!published;document.getElementById('list-view').hidden=Boolean(published);
     displaySheetHeight(1);document.getElementById('back-results').hidden=true;

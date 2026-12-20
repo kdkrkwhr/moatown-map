@@ -1,5 +1,5 @@
-import {addressChecks,makeCheckCard} from './buyer-check.mjs?v=0405f8320936';
-import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=0405f8320936';
+import {addressChecks,makeCheckCard} from './buyer-check.mjs?v=981b38f395cf';
+import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=981b38f395cf';
 export function parseLot(value){
   const match=/^(?:서울(?:특별시|시)?\s+)?(?:([가-힣]+구)\s+)?([가-힣\d·.]+(?:동|가|로))\s+(산\s*)?(\d{1,4})(?:-(\d{1,4}))?(?:번지)?$/.exec(value.trim());
   if(!match || Number(match[4])===0)return null;

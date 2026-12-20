@@ -8,10 +8,20 @@ export function projectUrl(town,zone,root='https://moatownmap.com/'){
   return url;
 }
 
+const projectPath=/^\/towns\/([\w-]+)(?:\/([\w-]+))?\/?$/;
+
+// Only canonical public pages have a static JSON alternate.
+export function briefPath({pathname,search,hash}){
+  if(search || hash)return null;
+  if(pathname==='/news.html' || pathname==='/qa.html')return '/briefs'+pathname.replace(/\.html$/,'.json');
+  if(pathname==='/' || (projectPath.test(pathname) && pathname.endsWith('/')))return '/briefs'+pathname+'index.json';
+  return null;
+}
+
 // Old map links carry the selection in the query. Published detail pages use the path.
 export function projectParams(url){
   const params=new URLSearchParams(url.search);
-  const match=/^\/towns\/([\w-]+)(?:\/([\w-]+))?\/?$/.exec(url.pathname);
+  const match=projectPath.exec(url.pathname);
   if(match){
     params.set('town',match[1]);
     params.delete('zone');

@@ -9,6 +9,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>서울 모아타운 현황지도</title>
   <link rel="canonical" href="https://moatownmap.com/">
+  <link id="context-brief" rel="alternate" type="application/json" title="AI 컨텍스트 브리프" href="/briefs/index.json">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/moatownmap-logo.png">
   <meta property="og:type" content="website">
@@ -18,8 +19,8 @@
   <meta property="og:image" content="https://moatownmap.com/assets/seoul-panorama.webp">
   <meta property="og:image:alt" content="서울 시가지 전경">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="stylesheet" href="./styles.css?v=0405f8320936">
-  <script type="module" src="./app.mjs?v=0405f8320936"></script>
+  <link rel="stylesheet" href="./styles.css?v=981b38f395cf">
+  <script type="module" src="./app.mjs?v=981b38f395cf"></script>
 </head>
 <body data-loading="true">
 <a class="skip" href="#explorer">대상지 탐색으로 바로가기</a>
@@ -91,7 +92,7 @@
                 <button type="button" id="apply-stage">검색 결과 보기</button>
               </div>
             </details>
-            <button type="button" id="watch-open" aria-haspopup="dialog">관심 구역<span id="watch-count" hidden></span></button>
+            <button type="button" id="watch-open" aria-haspopup="dialog" disabled>관심 구역<span id="watch-count" hidden></span></button>
             <button type="button" id="recent-filter" aria-pressed="false" aria-describedby="recent-help" disabled>최근 변동</button>
             <button type="button" id="layer-open" aria-haspopup="dialog" aria-controls="layer-dialog"><span data-tool-icon="layers"></span>레이어·범례</button>
           </div>
@@ -168,7 +169,12 @@
   <p id="address-answer" role="status"></p><div id="address-checklist"></div><button type="button" id="locate-lot" hidden>지도 옆에서 체크리스트 보기</button>
   <small>서울 25개 구 필지 내부 대표점 · 2026.11.24 조회 · <a href="https://land.seoul.go.kr/land/map/land/map.do" target="_blank" rel="noopener">서울부동산정보광장</a></small>
 </dialog>
-<dialog id="watch-dialog" aria-labelledby="watch-heading"><div class="dialog-head"><h2 id="watch-heading">관심 구역</h2><form method="dialog"><button>닫기</button></form></div><p>이 브라우저에만 저장돼요. 다시 방문하면 관심 구역에 새로 수록된 공식 소식을 확인할 수 있어요.</p><div id="watch-results"></div></dialog>
+<dialog id="watch-dialog" aria-labelledby="watch-heading">
+  <div class="dialog-head"><h2 id="watch-heading">관심 구역</h2><form method="dialog"><button>닫기</button></form></div>
+  <p>이 브라우저에 저장한 단계와 현재 공식 자료를 비교해요. ‘소식 읽음 처리’는 비교 기준을 바꾸지 않아요.</p>
+  <div id="watch-status" role="status" aria-atomic="true"></div>
+  <div id="watch-results"></div>
+</dialog>
 <dialog id="pilot-viewer" aria-labelledby="pilot-title">
   <div id="pilot-frame">
     <header class="pilot-heading">

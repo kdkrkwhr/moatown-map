@@ -1,5 +1,5 @@
 import {formatValue,projectMetadata,projectStage,awardHistories,contractorProcedure,procedureParticipants,procedureSchedule} from '../detail-format.mjs';
-import {projectUrl} from '../project-url.mjs';
+import {briefPath,projectUrl} from '../project-url.mjs';
 import {translateStage} from '../glossary-translator.mjs';
 
 const escape=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -70,6 +70,7 @@ export function projectHtml(template,town,zone,children,snapshot,root){
     +'<h3>공식 출처</h3>'+(sources.length?list(sources):'<p>구역별 원문 미확인</p>')
     +(links.length?'<h3>'+(zone?'상위 대상지':'세부 사업구역')+'</h3>'+list(links):'')+'</article>';
   return template
+    .replace('href="/briefs/index.json"',()=> 'href="'+escape(briefPath(url))+'"')
     .replace(/<title>[^<]*<\/title>/,()=>'<title>'+escape(title)+'</title>')
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g,(_,start)=>start+escape(description))
     .replace(/(<meta property="og:title" content=")[^"]*/,(_,start)=>start+escape(title))
