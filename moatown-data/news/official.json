@@ -1,8 +1,60 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-20",
+  "collected_on": "2026-12-22",
   "items": [
+    {
+      "id": "official-90ba2749b3fae8f9",
+      "title": "면목역4구역 사업시행계획인가 알림 공개",
+      "source": "정비사업 정보몽땅 · 면목역4구역",
+      "published_on": "2026-12-21",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900000986p53&searchCode=SJ&searchValue=%EC%82%AC%EC%97%85%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D%EC%9D%B8%EA%B0%80",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-010",
+          "zone_id": "mz-seoul-11000uq120ps202505310439",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-22",
+      "event_on": "2026-12-17",
+      "disclosure_approved_on": "2026-12-21"
+    },
+    {
+      "id": "official-0e4e8000879d626d",
+      "title": "방화2동 592-1 A-3구역 정비사업전문관리업자 선정 입찰공고",
+      "source": "정비사업 정보몽땅 · 방화2동 592-1 A-3",
+      "published_on": "2026-12-21",
+      "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/vscr.do?cpage=1&othbcListSn=1112358&searchCode=&searchValue=&signguCd=",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-007",
+          "zone_id": "mz-seoul-11000uq120ps202503310025",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-22",
+      "event_on": "2026-12-14"
+    },
+    {
+      "id": "official-021ef29ff45f82fd",
+      "title": "방화2동 592-1 A-3구역 설계자 선정 입찰공고",
+      "source": "정비사업 정보몽땅 · 방화2동 592-1 A-3",
+      "published_on": "2026-12-21",
+      "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/vscr.do?cpage=1&othbcListSn=1112355&searchCode=&searchValue=&signguCd=",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-007",
+          "zone_id": "mz-seoul-11000uq120ps202503310025",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-22",
+      "event_on": "2026-12-14"
+    },
     {
       "id": "official-c985aeffc112fdc6",
       "title": "자양1동 226-1 A-3구역 정비사업전문관리업자 입찰 내역 공고",
