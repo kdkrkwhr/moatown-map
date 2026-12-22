@@ -1,4 +1,4 @@
-import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=a50809b9ab1a';
+import booleanPointInPolygon from './vendor/turf/boolean-point-in-polygon.mjs?v=d21a4fd2d7f9';
 
 const LENGTH = 42, WIDTH = 14, UNITS_PER_FLOOR = 4;
 // Small margins keep the minimum distances intact after projection to WGS84.

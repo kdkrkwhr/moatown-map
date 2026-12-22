@@ -106,8 +106,20 @@ export function findPlaces(question,towns,zones,selection){
   }
   // Keep the server's strict ID/code checks. Normalize only a resolved self-reference,
   // never a competing code, an unrelated district or a duplicate under another parent.
-  if(selected && rows.length===1 && rows[0].zone===selected && !navigating){
-    return {kind:'current',question:text.replace(zoneToken,'이 구역')};
+  if(!navigating && rows.length && (zcode || namedZones.length)){
+    const question=text.replace(zoneToken,'이 구역');
+    if(selected && rows.length===1){
+      const [row]=rows;
+      if(row.zone===selected)return {kind:'current',question};
+      // A bare sibling code is local to the selected parent. Named places still need a choice.
+      const lead=location.split('#')[0];
+      if(zcode && !scoped && !refers && row.town===parent &&
+        /^(?:그럼|그러면|그렇다면|근데|그런데|그리고|이번엔|이번에는|혹시|지금|현재|다음은|바로옆|옆에있는|그옆|또)*$/.test(lead) &&
+        !/비교|아니|맞아|맞나요|#인가요|#이야[?!.]*$|제외|대신|같은구역|다른동/.test(location)){
+        return {kind:'sibling',row,question};
+      }
+    }
+    return {kind:'places',rows,question};
   }
   return list(rows);
 }

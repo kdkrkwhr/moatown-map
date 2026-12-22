@@ -119,6 +119,20 @@ test('fit padding compensates only the part of the panel that covers the map',as
   assert.ok(tall.bottom>650 && tall.left<10);
   assert.ok(phone.height-tall.top-tall.bottom>0);
 });
+test('only an obscured selection shifts to the nearest free map position without zoom',async()=>{
+  const {chatDisplacement}=await import('../map-engine.mjs');
+  const box=(left,top,right,bottom)=>({left,top,right,bottom});
+  const canvas=box(300,50,1300,850),chat=box(850,150,1280,820);
+  assert.equal(chatDisplacement(canvas,chat,box(600,300,750,350)),null);
+  assert.equal(chatDisplacement(canvas,chat,box(1340,300,1360,340)),null);
+  assert.deepEqual(chatDisplacement(canvas,chat,box(830,300,890,350)),{x:-48,y:0});
+  assert.deepEqual(chatDisplacement(canvas,chat,box(1000,135,1080,165)),{x:0,y:-23});
+  const phone=box(0,48,390,850),sheet=box(8,310,382,828),pin=box(140,380,220,420);
+  assert.deepEqual(chatDisplacement(phone,sheet,pin),{x:0,y:-118});
+  const tool=box(740,280,830,390);
+  assert.deepEqual(chatDisplacement(canvas,chat,box(830,300,890,350),[tool]),{x:-48,y:-78});
+  assert.equal(chatDisplacement(phone,sheet,pin,[box(0,48,390,310)]),null);
+});
 test('straight-line distances include a consistently rounded walking estimate',async()=>{
   const {distanceText}=await import('../map-engine.mjs');
   assert.equal(distanceText(340),'직선 약 340m · 도보 약 5분');

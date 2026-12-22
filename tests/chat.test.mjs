@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createCatalog,validateRequest} from '../chat-core.mjs';
-import {askQuestion,endpointFor,openChat} from '../chat-widget.mjs';
+import {askQuestion,endpointFor,openChat,planTurn,withOutlook} from '../chat-widget.mjs';
+import {findPlaces as locate} from '../chat-places.mjs';
 
 const url='https://www.seoul.go.kr/notice?id=7';
 const proof={source_url:url,source_as_of:'2026-10',checked_on:'2026-11-02'};
@@ -193,6 +194,107 @@ test('the map launcher opens a non-modal panel independent of detail and mobile 
   assert.doesNotMatch(read('chat-widget.mjs'),/localStorage|sessionStorage|innerHTML|OPENAI_API_KEY/);
 });
 
+test('only an unambiguous sibling question under the selected parent can switch automatically',()=>{
+  const data=fixture();
+  const a2={...zone,id:'a2',name:'예시동 A2구역',drawing_code:'A2'};
+  const a3={...zone,id:'a3',name:'예시동 A3구역',drawing_code:'A3'};
+  const elsewhere={...a3,town_id:'other',name:'다른동 A3구역',id:'other3'};
+  const zones=[a2,a3,elsewhere];
+  const match=q=>locate(q,data.towns,zones,{townId:'a',zoneId:'a2'});
+  assert.equal(match('현재 2구역은 어떻게 될까?').kind,'current');
+  assert.equal(match('이 구역의 전망은?').kind,'current');
+  for(const q of ['그럼 3구역은?','A-3구역 시공사는?', '제 3 구역은 언제 착공할까?','3구역은 지금 어느 단계인가요?']){
+    const hit=match(q);
+    assert.equal(hit.kind,'sibling');
+    assert.equal(hit.row.zone.id,'a3');
+    assert.equal(hit.row.town.id,'a');
+    assert.match(hit.question,/이 구역/);
+  }
+  assert.equal(match('다른동 3구역은?').kind,'places');
+  assert.equal(match('다른동 3구역은?').rows[0].zone.id,'other3');
+  assert.equal(match('3구역 찾아줘').kind,'places');
+  assert.equal(match('여기가 3구역인가요?').kind,'places');
+  assert.notEqual(match('다른 마을 3구역은?').kind,'sibling');
+  assert.equal(match('2구역과 3구역 비교해 줘').kind,'clarify');
+  assert.equal(locate('3구역은?',data.towns,zones).kind,'clarify');
+  zones.push({...a3,id:'b3',name:'예시동 B3구역',drawing_code:'B3'});
+  assert.deepEqual(match('그럼 3구역은?').rows.map(r=>r.zone.id),['a3','b3']);
+  assert.equal(match('그럼 A3구역은?').row.zone.id,'a3');
+});
+test('Sinwol 102-33 A2 and A3 follow their own evidence even with names repeated under 173',()=>{
+  const read=path=>JSON.parse(readFileSync(new URL('../moatown-data/'+path,import.meta.url),'utf8'));
+  const manifest=read('latest.json'),towns=read(manifest.files.towns),zones=read(manifest.files.zones);
+  const town=towns.find(t=>t.name==='신월동 102-33');
+  const at=code=>zones.find(z=>z.town_id===town.id && z.drawing_code===code);
+  const a2=at('A2'),a3=at('A3'),selection={townId:town.id,zoneId:a2.id};
+  const initial=locate('현재 2구역은 어떻게 될까?',towns,zones,selection);
+  assert.equal(initial.kind,'current');
+  const next=locate('그럼 3구역은?',towns,zones,selection);
+  assert.equal(next.kind,'sibling');
+  assert.equal(next.row.zone.id,a3.id);
+  const other=locate('신월동 173 2구역은?',towns,zones,selection);
+  assert.equal(other.kind,'places');
+  assert.ok(other.rows.length && other.rows.every(r=>r.town.id!==town.id));
+  assert.match(planTurn(other.question,undefined,true).question,/단계/);
+  // Pin the notice scenarios independently of tomorrow's news feed.
+  const notice=(id,z,title)=>({...post,id,title,related_sites:[{town_id:town.id,zone_id:z.id}]});
+  const official={source_type:'official',items:[
+    notice('bid',a2,'A-2구역 시공자 선정 입찰공고'),notice('meeting',a3,'3구역 조합원 임시총회 개최 공고')
+  ]};
+  const prepare=createCatalog({manifest,towns,zones,official});
+  const answer=(z,question)=>withOutlook(prepare({townId:town.id,zoneId:z.id,question,explain:true}),prepare);
+  const news=r=>r.entries.find(e=>e.topic==='news');
+  assert.match(news(answer(a2,initial.question)).fact.value,/입찰/);
+  const follow=planTurn(next.question,{subject:'현재 추진 단계',topic:'process',opinion:true},true);
+  assert.match(news(answer(a3,follow.question)).fact.value,/임시총회/);
+  const noAward={...a2,selected_contractor:null};
+  const withoutSelection=createCatalog({manifest,towns,zones:zones.map(z=>z===a2?noAward:z),official});
+  const contractor=withOutlook(withoutSelection({...selection,question:'그럼 시공사는?',explain:true}),withoutSelection);
+  assert.equal(contractor.entries.find(e=>e.topic==='contractor').fact,null);
+  assert.match(news(contractor).hint,/최종 선정/);
+});
+test('a follow-up carries only a topic and a fixed subject, with fresh explicit subjects taking priority',()=>{
+  const previous={subject:'선정 시공사',topic:'contractor',opinion:false};
+  assert.match(planTurn('그럼 이 구역은?',previous,true).question,/시공사/);
+  assert.match(planTurn('그 근거는?',previous).question,/시공사/);
+  const next=planTurn('언제쯤 착공할까?',previous);
+  assert.equal(next.subject,'착공');
+  assert.equal(next.context,undefined);
+  assert.doesNotMatch(next.question,/시공사/);
+  const repeat=planTurn('그럼 이 구역은?',{topic:'process',subject:'착공',opinion:true},true);
+  assert.match(repeat.question,/착공 전망/);
+  assert.match(planTurn('이 구역은?',undefined,true).question,/단계/);
+  assert.equal(planTurn('그럼 주민공람은?',previous).subject,'주민공람');
+});
+test('outlook combines verified stage and exact-scope news without using headlines as stage evidence',()=>{
+  const data=fixture();
+  function forecast(){
+    const prepare=createCatalog(data);
+    return withOutlook(prepare({...input,question:'언제쯤 착공할까?',explain:true}),prepare,'착공');
+  }
+  const first=forecast();
+  assert.match(first.outlook.progress,/통합심의/);
+  assert.match(first.outlook.risk,/사업비/);
+  assert.match(first.outlook.timing,/착공 시점을 확정할 수 없/);
+  assert.equal(first.entries[0].fact.checked_on,proof.checked_on);
+  assert.equal(first.entries[1].fact.value,'1구역 총회');
+  assert.equal(first.entries[1].fact.checked_on,'2026-11-11');
+  assert.match(first.entries[1].hint,/의결/);
+  assert.match(first.entries[1].hint,/단계 확인일 이후/);
+  data.zones[0].stage='사업시행계획인가';
+  assert.match(forecast().outlook.progress,/이주와 철거/);
+  for(const stage of ['조합설립인가 취소','조합설립인가 반려','사업시행계획 폐지']){
+    data.zones[0].stage=stage;
+    assert.ok(forecast().outlook.limited);
+    assert.equal(forecast().outlook.progress,undefined);
+  }
+  delete data.zones[0].field_evidence.stage;
+  data.official.items=data.official.items.filter(item=>item.id==='wrong');
+  const missing=forecast();
+  assert.ok(missing.entries.every(e=>!e.fact));
+  assert.match(missing.outlook.limited,/확인되지 않아/);
+  assert.throws(()=>withOutlook(first,()=>({...first,zoneId:'c'})),/Mismatched/);
+});
 test('the map chat follows selection, rejects stale replies and clears on Escape without trapping focus',async t=>{
   class Element{
     constructor(){this.children=[];this.value='';this.attrs={};}
@@ -295,6 +397,38 @@ test('the map chat follows selection, rejects stale replies and clears on Escape
   assert.match(textOf(log),/자료 미확인/);
   assert.doesNotMatch(textOf(log),/확인 중/);
   assert.equal(get('chat-status').textContent,'');
+  // Issue a complete exchange against a simulated copy of the existing server contract.
+  const oldPost=globalThis.fetch,requests=[];
+  meta.content='https://api.invalid/api/chat';
+  get('chat-close').onclick();
+  chat=show();
+  chat.setSelection(town,zone);
+  const prepare=createCatalog(data);
+  globalThis.fetch=async(_,options)=>{
+    const request=JSON.parse(options.body);
+    requests.push(request);
+    return Response.json(prepare(request));
+  };
+  for(const q of ['현재 1구역은 어떻게 될까?','그럼 시공사는?','언제쯤 착공할까?','그럼 2구역은?']){
+    field.value=q;
+    await form.onsubmit(enter);
+    assert.equal(get('chat-status').textContent,'');
+  }
+  assert.deepEqual(requests.map(r=>r.zoneId),['b','b','b','c']);
+  assert.deepEqual(picked,['a','c']);
+  assert.equal(log.children.length,4);
+  assert.match(requests[3].question,/착공 전망/);
+  assert.doesNotMatch(JSON.stringify(requests[3]),/언제쯤|시공사|history|총회/);
+  assert.match(textOf(log.children[0]),/예시 1구역/);
+  assert.match(textOf(log.children[3]),/예시 2구역/);
+  assert.match(textOf(log.children[3]),/지연 변수/);
+  assert.doesNotMatch(textOf(log.children[3]),/1구역 총회/);
+  chat.setSelection(town,zone);
+  assert.equal(log.children.length,0);
+  field.value='이 구역은?';
+  await form.onsubmit(enter);
+  assert.doesNotMatch(requests.at(-1).question,/착공|전망/);
+  globalThis.fetch=oldPost;
   field.value='오늘 날씨 어때?';
   await form.onsubmit(enter);
   assert.match(get('chat-status').textContent,/주민공람/);

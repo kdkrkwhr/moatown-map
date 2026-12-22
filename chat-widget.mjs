@@ -1,6 +1,6 @@
-import {createCatalog,messages,suggested,validateRequest} from './chat-core.mjs?v=a50809b9ab1a';
-import {validExplanation,guideFor,blockedQuestion,opinionQuestion} from './chat-guide.mjs?v=a50809b9ab1a';
-import {findPlaces,nearby} from './chat-places.mjs?v=a50809b9ab1a';
+import {createCatalog,messages,questionLimit,suggested,validateRequest} from './chat-core.mjs?v=d21a4fd2d7f9';
+import {validExplanation,guideFor,blockedQuestion,opinionQuestion,followQuestion} from './chat-guide.mjs?v=d21a4fd2d7f9';
+import {findPlaces,nearby} from './chat-places.mjs?v=d21a4fd2d7f9';
 
 function el(tag,text,cls){
   const node=document.createElement(tag);
@@ -50,22 +50,150 @@ export async function askQuestion(prepare,input,{endpoint='',post=fetch,signal}=
   return {...expected,entries,followUp,notice,explanation:result.explanation};
 }
 
+// Remember a subject from a fixed vocabulary, never an earlier prompt, factual value or date.
+const subjects=[
+  [/공고|뉴스|소식|입찰|공지/,'최근 공식 소식'],[/시공사|시공업체|건설사/,'선정 시공사'],
+  [/세대|가구/,'계획 세대수'],[/착공/,'착공'],[/준공/,'준공'],[/입주/,'입주'],
+  [/철거/,'철거'],[/이주/,'이주'],[/통합심의|건축심의/,'심의'],[/조합설립/,'조합설립'],
+  [/사업시행계획인가|사업인가/,'사업시행계획인가'],[/주민공람/,'주민공람'],
+  [/절차|과정|순서/,'추진 절차'],[/단계|진행|추진|현황|상태|어디까지/,'현재 추진 단계']
+];
+const byTopic={process:'현재 추진 단계',contractor:'선정 시공사',units:'계획 세대수',news:'최근 공식 소식',
+  association:'조합 역할',review:'주민공람',boundary:'경계',view:'입체 보기',basics:'모아타운'};
+const asksOutlook=q=>opinionQuestion(q) || /(?:어떻게|어찌)(?:돼|되|될)|잘될|전개될|가능할까|진행될지|앞으로|향후|시점/.test(q);
+
+export function planTurn(question,previous,targeted=false){
+  const q=question.normalize('NFKC').replace(/\s+/g,'');
+  const direct=guideFor(q,undefined,false);
+  const explicit=subjects.find(([pattern])=>pattern.test(q))?.[1] ??
+    (direct && !(direct.opinion && direct.topic==='process')?byTopic[direct.topic]:undefined);
+  const rest=q.replace(/^(?:그럼|그러면|그렇다면|그리고|근데|그런데|이번엔|혹시)/,'')
+    .replace(/(?:현재|지금)?(?:이|이쪽|그|해당|현재|지금|선택한|선택된|보고있는|누른|찍은|우리)(?:세부|사업)?구역/,'');
+  const bare=(targeted || rest!==q) && /^(?:은|는|이|을|의|좀|도|이요|요|알려줘|알려주세요|궁금해|궁금해요)*[.!?]*$/.test(rest)
+    || (targeted && /이구역(?:은|는|도|이요|요)?[.!?]*$/.test(q));
+  const follow=previous && !explicit && (bare || /근거|출처|^(그건|그거|그게|그때|그다음|그래서)/.test(q) ||
+    (!targeted && (followQuestion(q) || asksOutlook(q))));
+  const subject=explicit || (follow && previous.subject) || (bare?'현재 추진 단계':undefined);
+  const outlook=asksOutlook(q) || Boolean(bare && follow && previous.opinion);
+  const hints=[];
+  if(!explicit && subject)hints.push(subject);
+  if(outlook && !opinionQuestion(q))hints.push('전망');
+  const expanded=hints.length?question+' ('+hints.join(' ')+')':question;
+  return {question:expanded.length<=questionLimit?expanded:question,subject,context:follow?previous.topic:undefined};
+}
+
+// Conditions come from the general sequence in qa.html. Never infer a milestone from a headline.
+const zoneSteps=[
+  [/^(동의서 징구( 예정)?|주민동의 확보 중|조합설립 동의서 검인 전|조합설립 진행 중|조합설립인가 전 주민공람|조합창립총회 완료)$/,
+    '주민 동의와 설립 절차가 갖춰지면 조합설립인가로 이어질 수 있어요.',
+    '동의서 보완이나 계획 조정이 필요하면 길어질 수 있어요.','관할 구청의 조합설립인가 공고'],
+  [/^조합설립(변경)?인가$/,
+    '조합이 사업계획을 구체화하면 통합심의로 이어질 수 있어요.',
+    '설계 변경이나 사업비 조율이 길어지면 심의 일정도 늦어질 수 있어요.','통합심의 접수·결과와 조합 총회 공고'],
+  [/^(건축심의( 준비)?|통합심의 신청)$/,
+    '심의에서 계획이 받아들여지면 사업시행계획을 구체화할 수 있어요.',
+    '심의 신청과 통과는 달라요. 보완 요청이 있으면 재검토에 시간이 걸릴 수 있어요.','심의 결과와 보완 조건'],
+  [/^(통합심의 완료|사업시행계획인가 진행 중)$/,
+    '심의 조건을 반영해 인가를 받으면 이주 준비로 이어질 수 있어요.',
+    '계획 보완이나 사업비 변경이 생기면 인가와 이주가 늦어질 수 있어요.','사업시행계획인가 고시'],
+  [/^(사업시행계획인가|철거신고)$/,
+    '이주와 철거가 마무리되면 착공으로 이어질 수 있어요.',
+    '이주 협의와 철거 일정에 따라 착공 시점이 달라져요.','철거 진행 상황과 착공 신고 자료'],
+  [/^착공$/,
+    '공사가 계획대로 진행되면 준공과 입주가 다음 이정표예요.',
+    '공정과 준공 검사 결과에 따라 입주 시점이 달라져요.','공사 진행 자료와 준공·입주 공고']
+];
+function nextStep(stage,zone){
+  if(!stage)return {limited:'공식 단계가 확인되지 않아 진행 속도나 다음 시점을 판단하기 어려워요.',
+    check:'지도 상세의 추진·일정과 관할 구청의 최신 고시를 대조해 보세요.'};
+  if(/취소|반려|폐지|철회|재조사|해제|보류/.test(stage))return {
+    limited:'‘'+stage+'’ 기록이 있어 일반적인 순서대로 진행된다고 보기 어려워요. 이후 재추진 여부도 별도 근거가 필요해요.',
+    check:'해당 결정의 적용 범위와 후속 신청·변경 고시가 있는지 확인해 보세요.'};
+  let step;
+  if(zone)step=zoneSteps.find(([pattern])=>pattern.test(stage))?.slice(1);
+  else if(/^관리계획 (승인|변경)고시$/.test(stage))step=[
+    '고시된 계획을 바탕으로 개별 구역의 사업이 진행될 수 있어요.',
+    '동네 전체의 승인만으로 각 구역의 조합 설립이나 착공 시점을 알 수 없어요.','지도 세부구역 탭의 개별 추진 단계'];
+  else if(/^(대상지 선정|관리계획 수립 중|관리계획 수립안 주민공람|관리계획 통합심의 통과)$/.test(stage))step=[
+    '계획안이 확정되면 관리계획 승인·고시로 이어질 수 있어요.',
+    '주민 의견이나 심의 조건에 따라 계획안이 바뀔 수 있어요.','관리계획 승인·고시와 최종 도면'];
+  if(!step)return {limited:'‘'+stage+'’만으로는 다음 단계와 일정을 좁히기 어려워요.',
+    check:'지도 상세에서 사업 방식과 최신 고시의 적용 범위를 확인해 보세요.'};
+  const [progress,risk,check]=step;
+  return {progress,risk,check:check+'부터 확인해 보세요.'};
+}
+
+function noticeHint(title){
+  if(!title)return '';
+  if(/취소|정정|철회|변경/.test(title))return '변경 전후의 범위와 적용일을 원문에서 대조해 보세요.';
+  if(/입찰|시공사|선정/.test(title))return '모집·입찰과 최종 선정은 달라요. 선정 결과가 따로 공고됐는지 살펴보세요.';
+  if(/총회/.test(title))return '총회 안건이 실제로 의결됐는지는 결과 공고에서 확인하세요.';
+  if(/공람|설명회/.test(title))return '공개한 안은 바뀔 수 있어 최종 고시와 대조해야 해요.';
+  return '공고의 대상과 효력 발생일을 확인하세요. 게시일이 곧 단계 변경일은 아니에요.';
+}
+
+export function withOutlook(answer,prepare,subject){
+  if(!answer.townId)return answer;
+  const contractor=answer.entries.some(e=>e.topic==='contractor' && !e.fact);
+  const forecast=answer.guide?.opinion;
+  if(!forecast && (!contractor || answer.entries.some(e=>e.topic==='news')))return answer;
+  // Reuse the same snapshot, URL, date and exact parent/zone checks without another API request.
+  const {townId,zoneId}=answer;
+  const local=prepare({townId,zoneId,question:forecast?'현재 추진 단계와 최근 공식 소식은?':'시공자 입찰 공고'});
+  if(local.townId!==townId || local.zoneId!==zoneId || local.snapshot!==answer.snapshot)throw Error('Mismatched outlook');
+  const stage=local.entries.find(e=>e.topic==='stage'),latest=local.entries.find(e=>e.topic==='news');
+  if(!forecast){
+    if(!/시공자|시공사|건설사|시공업체/.test(latest.fact?.value??''))return answer;
+    return {...answer,entries:[...answer.entries,{...latest,label:'관련 입찰 공고 · 선정 근거 아님',
+      hint:noticeHint(latest.fact.value)}]};
+  }
+  const entries=[stage,...answer.entries.filter(e=>e.topic!=='stage' && e.topic!=='news')];
+  const related=answer.entries.find(e=>e.topic==='news');
+  if(related && JSON.stringify(related.fact)!==JSON.stringify(latest.fact))entries.push({...related,label:'질문에 해당하는 공식 소식'});
+  const newer=stage.fact && latest.fact && latest.fact.published_on>stage.fact.checked_on;
+  const hint=(newer?'단계 확인일 이후에 게시된 소식이에요. ':'')+noticeHint(latest.fact?.value);
+  entries.push({...latest,label:'지도 수록본 · 최근 공식 소식',hint});
+  const outlook=nextStep(stage.fact?.value,Boolean(zoneId));
+  if(['착공','준공','입주','철거','이주','심의','조합설립','사업시행계획인가'].includes(subject)){
+    outlook.timing='단계 기록과 공고 게시일만으로 '+subject+' 시점을 확정할 수 없어요.';
+  }
+  return {...answer,entries,outlook};
+}
+
 export function renderAnswer(question,answer,submit){
   const turn=el('section',null,'chat-turn');
   turn.append(el('p',question,'chat-prompt'));
+  if(answer.zoneId)turn.append(el('small',answer.title,'chat-scope'));
   const reply=el('div',null,'chat-reply');
-  const {guide,explanation}=answer;
-  if(guide){
+  const {guide,outlook}=answer;
+  const explanation=outlook?.limited?null:answer.explanation;
+  if(guide && (!outlook || explanation)){
     reply.append(el('span',explanation?'AI 해설 · 근거 기반':'자료 안내','chat-label'),
       el('p',explanation?.summary??guide.text));
+  }
+  if(outlook){
+    const box=el('div',null,'chat-outlook');
+    box.append(el('span','조건부 전망 · 추정','chat-label'));
+    if(outlook.timing)box.append(el('p',outlook.timing));
+    if(outlook.limited)box.append(el('p',outlook.limited));
+    else{
+      for(const [label,text] of [['진전 조건',outlook.progress],['지연 변수',outlook.risk]]){
+        const row=el('p',null,label==='진전 조건'?'chat-progress':'chat-risk');
+        row.append(el('strong',label),el('span',text));
+        box.append(row);
+      }
+      if(explanation)box.append(el('p',explanation.outlook,'chat-opinion'));
+    }
+    reply.append(box);
   }
   if(guide?.opinion && answer.entries.some(e=>e.fact)){
     reply.append(el('span','공식 자료로 확인된 사실','chat-label'));
   }
-  for(const {label,topic,fact} of answer.entries){
+  for(const {label,topic,fact,hint} of answer.entries){
     const item=el('div',null,'chat-fact');
     const failed=topic==='news' && answer.feedFailed;
-    const statement=failed?'소식 불러오기 오류':!fact?'자료 미확인':topic==='news'?fact.value:
+    const loading=topic==='news' && answer.feedLoading;
+    const statement=loading?'공식 소식 불러오는 중':failed?'소식 불러오기 오류':!fact?'자료 미확인':topic==='news'?fact.value:
       topic==='units'?'계획 자료에 '+fact.value+'로 기록돼 있어요.':
       topic==='contractor'?'선정 자료에 '+fact.value+'로 기록돼 있어요.':
       '수록 자료에서 확인한 단계는 ‘'+fact.value+'’입니다.';
@@ -77,8 +205,10 @@ export function renderAnswer(question,answer,submit){
       const link=el('a','공식 원문 · '+new URL(fact.source_url).hostname+' ↗');
       link.href=fact.source_url;link.target='_blank';link.rel='noopener noreferrer';
       item.append(link);
+      if(hint)item.append(el('small',hint));
     }else{
-      item.append(el('small',failed?'지금은 공식 소식을 불러올 수 없어요.':
+      item.append(el('small',loading?'소식 목록이 준비되면 다시 질문해 주세요.':failed?'지금은 공식 소식을 불러올 수 없어요.':
+        topic==='news'?'선택 범위에 일치하는 공식 소식을 수록본에서 찾지 못했어요.':
         topic==='contractor'?'선정 결과를 뒷받침할 공식 근거가 부족해요. 미선정이라는 뜻은 아니에요.':
         '현재 수록본에 출처와 확인일을 갖춘 근거가 없어요.'));
       const link=el('a',topic==='news'?'공식 소식 목록 보기':'수록 범위 보기');
@@ -88,16 +218,21 @@ export function renderAnswer(question,answer,submit){
     reply.append(item);
   }
   if(guide){
-    if(guide.opinion){
+    if(guide.opinion && !outlook){
       reply.append(el('span','조건부 전망 · 추정','chat-label'),
         el('p',explanation?.outlook??'후속 심의나 계획 변경에 따라 일정이 달라질 수 있어요. 현재 자료로 시점을 확정하기는 어려워요.'));
     }
-    reply.append(el('span','다음에 살펴볼 것','chat-label'),el('p',explanation?.next??guide.next));
+    reply.append(el('span','다음에 살펴볼 것','chat-label'),el('p',outlook?.check??explanation?.next??guide.next));
     if(explanation)reply.append(el('small','판단 근거 · '+explanation.basis.map(k=>k==='guide'?guide.label:answer.entries.find(e=>e.topic===k).label).join(' · ')));
     const link=el('a','문답에서 보기 · '+guide.label);
     link.href='./qa.html#'+guide.group;
     link.target='_blank';link.rel='noopener noreferrer';
     reply.append(link,el('small','문답 확인일 '+guide.reviewed));
+    if(outlook && guide.group!=='basics'){
+      const steps=el('a','일반 절차 확인 · 모아타운과 모아주택');
+      steps.href='./qa.html#basics';steps.target='_blank';steps.rel='noopener noreferrer';
+      reply.append(steps);
+    }
     if(guide.url){
       const source=el('a','공식 안내 · '+new URL(guide.url).hostname+' ↗');
       source.href=guide.url;source.target='_blank';source.rel='noopener noreferrer';reply.append(source);
@@ -124,8 +259,8 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
   byId('chat-context').textContent='수록본 '+manifest.snapshot_date+
     (manifest.coverage?.status==='complete'?'':' · 일부 자료만 수록');
   byId('chat-privacy').textContent=(endpoint?'질문·주제·선택 ID만 전송해요. ':'브라우저에서만 답해요. ')+
-    '개인정보는 빼 주세요. 닫거나 구역을 바꾸면 대화가 지워져요.';
-  let active,locating,selection,context,choices=[],pending,composing=false;
+    '개인정보는 빼 주세요. 채팅으로 같은 대상지의 다른 구역을 물으면 대화가 이어져요. 닫으면 지워져요.';
+  let active,locating,selection,memory,switchTo,choices=[],pending,composing=false;
   function stopLocation(){
     if(locating)locating.disabled=false;
     locating=null;
@@ -134,9 +269,16 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
     status.textContent=message;
     status.setAttribute('data-state',state);
   }
-  function clear(){
-    active?.abort();active=null;stopLocation();context=undefined;choices=[];pending=undefined;
-    log.replaceChildren();feedback();field.value='';composing=false;
+  function clear(keepTurns=false){
+    active?.abort();active=null;stopLocation();choices=[];pending=undefined;
+    if(keepTurns){
+      // Archived buttons must not apply a previous zone's action to the new one.
+      for(const b of log.querySelectorAll('.chat-option,.chat-follow'))b.disabled=true;
+    }else{
+      memory=undefined;
+      log.replaceChildren();
+    }
+    feedback();field.value='';composing=false;
     for(const b of buttons)b.disabled=false;
     log.removeAttribute('aria-busy');
     scroll.parentElement.scrollTop=scroll.scrollTop=panel.scrollTop=0;
@@ -145,7 +287,7 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
     const next=parent?.id && (!child || (child.id && child.town_id===parent.id))
       ?{townId:parent.id,zoneId:child?.id??null}:null;
     if(selection!==undefined && selection?.townId===next?.townId && selection?.zoneId===next?.zoneId)return;
-    clear();
+    clear(Boolean(switchTo && next?.zoneId===switchTo && next.townId===selection?.townId));
     selection=next;
     byId('chat-empty').hidden=Boolean(next);
     byId('chat-selection').hidden=!next;
@@ -168,12 +310,17 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
     b.type='button';b.onclick=run;
     return b;
   }
-  function choose(row,intent){
+  function choose(row,intent,automatic=false){
     if(active || panel.hidden || !row)return;
     const {town,zone}=row;
-    selectPlace(town.id,zone?.id??null);
+    const sibling=zone && selection?.zoneId && town.id===selection.townId && zone.town_id===town.id;
+    const prior=sibling?memory:undefined;
+    switchTo=sibling?zone.id:undefined;
+    try{selectPlace(town.id,zone?.id??null,automatic);}
+    finally{switchTo=undefined;}
     if(selection?.townId!==town.id || selection.zoneId!==(zone?.id??null))return;
     choices=[];pending=undefined;
+    if(intent?.resolved)return send(intent.original,intent.resolved,prior,true);
     if(intent)return submit(intent);
     feedback('지도로 이동했어요. 추진 단계나 다음 절차를 물어보세요.','info');
   }
@@ -232,8 +379,7 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
     if(active || panel.hidden || composing)return;
     stopLocation();
     const question=raw.trim(),normalized=question.replace(/\r?\n/g,' '),q=normalized.normalize('NFKC').replace(/\s+/g,'');
-    const input={question:normalized,...selection,explain:true,...(context?{context}:{})};
-    const issue=validateRequest(input);
+    const issue=validateRequest({question:normalized,...selection,explain:true});
     if(issue)return feedback(messages[issue]);
     feedback();
     if(blockedQuestion(q))return feedback(messages.topic);
@@ -245,31 +391,22 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       return choose(choices[n-1],pending);
     }
     const places=findPlaces(normalized,towns,zones,selection);
-    const topic=guideFor(q,context,!!selection);
-    const outlook=opinionQuestion(q) || /(?:어떻게|어찌)(?:돼|되|될)|잘될|전개될|가능할까|진행될지|앞으로|향후/.test(q);
-    const intent=outlook?'이곳의 다음 단계와 전망은?':
+    const intent=asksOutlook(q)?'이곳의 다음 단계와 전망은?':
       /시공사|건설사/.test(q)?suggested.contractor:/세대|가구/.test(q)?suggested.units:
       /소식|공고|입찰/.test(q)?suggested.news:/단계|진행|추진|현황/.test(q)?suggested.stage:undefined;
     if(places?.kind==='clarify'){
       choices=[];pending=intent??suggested.stage;
       return feedback('어느 세부구역을 말씀하시나요? 지도에서 한 곳을 선택하거나 동 이름과 구역 코드를 함께 알려 주세요.','info');
     }
-    if(places?.kind==='current'){
-      // Display the user's original wording; only the validated reference changes on the wire.
-      choices=[];pending=undefined;
-      delete input.context;
-      input.question=places.question??normalized;
-      if(outlook && !opinionQuestion(q))input.question+=' (전망)';
-      else if(!outlook && !guideFor(q,undefined,true) &&
-        /구역(?:은|는|이|을|의|좀|도|이요|요|알려줘|알려주세요|궁금해|궁금해요|어디까지왔어)*[.!?]*$/.test(input.question.replace(/\s+/g,''))){
-        input.question+=' 현재 추진 단계는?';
-      }
-    }else if(places){
+    const resolved=places?.question?{original:question,resolved:places.question}:undefined;
+    if(places?.kind==='sibling')return choose(places.row,resolved,true);
+    if(places?.kind==='current')return send(question,places.question??normalized,memory,true);
+    if(places){
       if(places.rows?.length===0){
         choices=[];pending=undefined;
         return feedback('수록 명부에서 일치하는 구역을 찾지 못했어요. 구·동 이름이나 상위 대상지로 다시 찾아보세요.');
       }
-      pending=intent??pending??(places.rows?.some(r=>r.zone)?suggested.stage:undefined);
+      pending=resolved??intent??(typeof pending==='string'?pending:undefined)??(places.rows?.some(r=>r.zone)?suggested.stage:undefined);
       return showPlaces(question,places.rows,pending);
     }
     if(!selection && (/시공사|세대수|최근소식|지금단계|현재단계|이구역|여기단계|진행상황/.test(q) &&
@@ -277,7 +414,13 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       pending=intent??suggested.stage;
       return feedback('어느 구역을 볼까요? “화곡동”처럼 구·동 이름을 입력하면 후보를 보여 드릴게요.','info');
     }
-    if(!topic && !selection)return feedback(messages.topic);
+    return send(question,normalized,memory,false);
+  }
+  async function send(question,text,previous,targeted){
+    const plan=planTurn(text,previous,targeted);
+    const input={question:plan.question,...selection,explain:true,...(plan.context?{context:plan.context}:{})};
+    if(!selection && !guideFor(plan.question.replace(/\s+/g,''),plan.context,false))return feedback(messages.topic);
+    choices=[];pending=undefined;
     const controller=active=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),10000);
     for(const b of buttons)b.disabled=true;
@@ -289,11 +432,14 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       const answer=await askQuestion(prepare,input,{endpoint,signal:controller.signal});
       if(controller!==active || panel.hidden)return;
       if(answer.error){feedback([answer.notice,messages[answer.error]].filter(Boolean).join(' '));return;}
-      answer.feedFailed=!official && answer.entries.some(e=>e.topic==='news');
-      feedback(answer.feedFailed?'공식 소식 불러오기 오류예요. 잠시 후 다시 시도하세요.':'');
-      context=answer.guide?.topic;
-      pending=undefined;
-      appendTurn(renderAnswer(question,answer,submit),question);
+      const display=withOutlook(answer,prepare,plan.subject);
+      const hasNews=display.entries.some(e=>e.topic==='news');
+      display.feedFailed=official===null && hasNews;
+      display.feedLoading=official===undefined && hasNews;
+      feedback(display.feedFailed?'공식 소식 불러오기 오류예요. 잠시 후 다시 시도하세요.':'');
+      const topic=answer.guide?.topic;
+      memory={topic,subject:plan.subject??byTopic[topic],opinion:answer.guide?.opinion};
+      appendTurn(renderAnswer(question,display,submit),question);
     }catch{if(active===controller)feedback(messages.unavailable);}
     finally{
       clearTimeout(timeout);

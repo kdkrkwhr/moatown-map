@@ -1,6 +1,6 @@
-import {createMarkerClusters} from './marker-clusters.mjs?v=a50809b9ab1a';
-import {contractorName} from './project-search.mjs?v=a50809b9ab1a';
-import {contractorProcedure} from './detail-format.mjs?v=a50809b9ab1a';
+import {createMarkerClusters} from './marker-clusters.mjs?v=d21a4fd2d7f9';
+import {contractorName} from './project-search.mjs?v=d21a4fd2d7f9';
+import {contractorProcedure} from './detail-format.mjs?v=d21a4fd2d7f9';
 const SDK='https://oapi.map.naver.com/openapi/v3/maps.js';
 export function loadMaps(onAuthError){
   window.navermap_authFailure=onAuthError;
@@ -31,6 +31,29 @@ export function fitPadding(canvas,panel,dock){
   const top=dock?.height && dock.bottom>canvas.top?Math.max(0,dock.bottom-canvas.top):0;
   const edge=Math.max(0,Math.min(50,Math.round(Math.min(canvas.width-left-right,canvas.height-top-bottom)*.12)));
   return {top:edge+top,right:edge+right,bottom:edge+bottom,left:edge+left};
+}
+// All rectangles are in viewport pixels. Only a real overlap with chat permits a pan.
+export function chatDisplacement(canvas,chat,mark,controls=[]){
+  const overlaps=(box,dx=0,dy=0,gap=0)=>mark.right+dx>box.left-gap && mark.left+dx<box.right+gap &&
+    mark.bottom+dy>box.top-gap && mark.top+dy<box.bottom+gap;
+  if(!overlaps(canvas) || !overlaps(chat))return null;
+  const gap=8;
+  const obstacles=[chat,...controls.filter(r=>r.right>r.left && r.bottom>r.top)];
+  // The nearest free position lies along an edge of the panel, another control or the map.
+  const xs=[0,canvas.left+gap-mark.left,canvas.right-gap-mark.right];
+  const ys=[0,canvas.top+gap-mark.top,canvas.bottom-gap-mark.bottom];
+  for(const r of obstacles){
+    xs.push(r.left-gap-mark.right,r.right+gap-mark.left);
+    ys.push(r.top-gap-mark.bottom,r.bottom+gap-mark.top);
+  }
+  let best=null;
+  for(const x of xs)for(const y of ys){
+    if(mark.left+x<canvas.left+gap || mark.right+x>canvas.right-gap ||
+       mark.top+y<canvas.top+gap || mark.bottom+y>canvas.bottom-gap ||
+       obstacles.some(r=>overlaps(r,x,y,gap)))continue;
+    if(!best || x*x+y*y<best.x*best.x+best.y*best.y)best={x,y};
+  }
+  return best;
 }
 export function distanceText(metres){
   const rounded=Math.round(metres);
@@ -211,6 +234,42 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
     }
     clusters.render(candidates);
   }
+  function anchor(id){
+    const pin=shapes.get(id)?.pin??zonePins.get(id)??pins.get(id);
+    if(!pin)return;
+    const p=map.getProjection()?.fromCoordToOffset(pin.getPosition());
+    const canvas=container.getBoundingClientRect();
+    if(!p || !(p.x>=0 && p.x<=canvas.width && p.y>=0 && p.y<=canvas.height))return;
+    const x=canvas.left+p.x,y=canvas.top+p.y;
+    const label=pin.getIcon().content?.getBoundingClientRect?.();
+    const point={left:x-3,right:x+3,top:y-3,bottom:y+3};
+    const mark=label?.width && label.height?
+      {left:Math.min(label.left,x),right:Math.max(label.right,x),top:Math.min(label.top,y),bottom:Math.max(label.bottom,y)}:point;
+    return {canvas,mark,point};
+  }
+  function inView(id){return Boolean(anchor(id));}
+  let pendingReveal;
+  function revealSelection(){
+    if(chat.hidden || addressPoint || measuring || signal?.aborted)return;
+    const {current}=view();
+    if(!current.townId)return;
+    if(pendingReveal)cancelAnimationFrame(pendingReveal);
+    pendingReveal=requestAnimationFrame(()=>{
+      pendingReveal=null;
+      if(chat.hidden || addressPoint || measuring || signal?.aborted || current!==view().current)return;
+      const target=anchor(current.zoneId??current.townId);
+      if(!target)return;
+      const {canvas,mark,point}=target,panel=chat.getBoundingClientRect();
+      const controls=[...document.querySelectorAll('#map-search-dock,.map-stage .map-tools,.map-stage .map-style-picker,.map-stage #cadastral')]
+        .map(el=>el.getBoundingClientRect());
+      const move=chatDisplacement(canvas,panel,mark,controls)??chatDisplacement(canvas,panel,point,controls);
+      if(!move)return;
+      const projection=map.getProjection();
+      const center=projection.fromCoordToOffset(map.getCenter());
+      const next=projection.fromOffsetToCoord?.(new m.Point(center.x-move.x,center.y-move.y));
+      if(next)map.setCenter(next);
+    });
+  }
   function fit(){
     if(signal?.aborted)return;
     const {current,rows,filtered}=view();
@@ -302,12 +361,17 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
     chatHidden=chat.hidden;
     const sheetChanged=entries.some(entry=>entry.target!==chat) && $('map-search-dock').offsetHeight;
     const {current}=view();
+    if(!addressPoint && current.townId && (toggled || !chat.hidden)){
+      // Do not track the marker on every reply, keyboard resize, manual pan or close.
+      if(toggled && !chat.hidden)revealSelection();
+      return;
+    }
     if(current.keepViewport && !addressPoint)return;
-    if((toggled && current.townId) || (panelHidden===wasHidden && (canvasChanged || sheetChanged)))fit();
+    if(panelHidden===wasHidden && (canvasChanged || sheetChanged))fit();
   });
   for(const element of [container,$('explorer'),$('map-search-dock'),chat])resize.observe(element);
   signal?.addEventListener('abort',()=>resize.disconnect(),{once:true});
   document.fonts?.ready.then(()=>{clusters.resetSizes();render();});
   settings();fit();render();
-  return {fit,render,settings,clearAddress,showAddress};
+  return {fit,render,settings,clearAddress,showAddress,inView,revealSelection};
 }

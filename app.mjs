@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=a50809b9ab1a';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=a50809b9ab1a';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=a50809b9ab1a';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=a50809b9ab1a';
-import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=a50809b9ab1a';
+import {makeCheckCard} from './buyer-check.mjs?v=d21a4fd2d7f9';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=d21a4fd2d7f9';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=d21a4fd2d7f9';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=d21a4fd2d7f9';
+import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=d21a4fd2d7f9';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=a50809b9ab1a';
-export {showReferencePin} from './map-engine.mjs?v=a50809b9ab1a';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=a50809b9ab1a';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=a50809b9ab1a';
-import {mountAddressLookup} from './address-reference.mjs?v=a50809b9ab1a';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=a50809b9ab1a';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=a50809b9ab1a';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=a50809b9ab1a';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=d21a4fd2d7f9';
+export {showReferencePin} from './map-engine.mjs?v=d21a4fd2d7f9';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=d21a4fd2d7f9';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=d21a4fd2d7f9';
+import {mountAddressLookup} from './address-reference.mjs?v=d21a4fd2d7f9';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=d21a4fd2d7f9';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=d21a4fd2d7f9';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=d21a4fd2d7f9';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -189,7 +189,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   const planStats=planIntervals(towns);
   planStats.samples=durationSamples(towns,zones,manifest.snapshot_date);
   let newsItems=[];
-  let chatFeed=null,chat=null;
+  let chatFeed,chat=null;
   const newsCounts=new Map();
   get('map-totals').textContent=new Set(towns.map(town=>town.district)).size+'개 자치구 · 선정 대상지 '+towns.length+'곳';
   const groups=groupSubAreas(towns,zones);
@@ -395,15 +395,17 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     if(chat || launcher.disabled)return;
     launcher.disabled=true;
     try{
-      const {openChat}=await import('./chat-widget.mjs?v=a50809b9ab1a');
+      const {openChat}=await import('./chat-widget.mjs?v=d21a4fd2d7f9');
       if(!addressCard.hidden)clearAddress();
       // Read the current IDs after the lazy import, even if the user moved on while it loaded.
       chat=openChat(launcher,{manifest,towns,zones,feed:()=>chatFeed,
         town:townById.get(current.townId),zone:zoneById.get(current.zoneId),
-        selectPlace(townId,zoneId){
+        selectPlace(townId,zoneId,sibling=false){
           if(!townById.has(townId) || (zoneId && zoneById.get(zoneId)?.town_id!==townId))return;
-          select(townId,zoneId);
-          chatPanel.focus({preventScroll:true});
+          const keep=Boolean(sibling && current.townId===townId && zoneId && map?.inView(zoneId));
+          const focus=sibling && document.activeElement===get('chat-question')?get('chat-question'):chatPanel;
+          select(townId,zoneId,null,undefined,'',keep);
+          focus.focus({preventScroll:true});
         },
         findPlace(){
           if(current.cancellation)reset();
@@ -639,7 +641,8 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     setSheetHeight(preview?0:mobile.matches && (initialTab || contractor && !townId)?2:1);
     if(mobile.matches && (townId || cancellation))search.blur();
     writeUrl();renderPanel(initialTab);renderLayers();
-    if(!keepViewport)fitView();
+    if(keepViewport)map?.revealSelection();
+    else fitView();
     const focusTarget=award?detail.querySelector('.award-focus'):zoneId && !preview?detail.querySelector('#pane-areas [aria-current="true"]'):detail.querySelector('h2');
     if(chat && !explorer.getClientRects().length)chatPanel.focus({preventScroll:true});
     else focusTarget?.focus({preventScroll:true});
