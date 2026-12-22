@@ -57,6 +57,13 @@ test('every published HTML has one reachable JSON for its canonical, without run
     const html=await response.text(),head=html.split('</head>')[0];
     assert.ok(head.includes('<link rel="canonical" href="'+url+'">'),url);
     assert.ok(head.includes('<meta property="og:url" content="'+url+'">'),url);
+    if(path==='/' || path.startsWith('/towns/')){
+      const endpoints=[...head.matchAll(/<meta name="moatown-chat-endpoint" content="([^"]*)">/g)];
+      assert.deepEqual(endpoints.map(m=>m[1]),['https://chat.moatownmap.com/api/chat'],url);
+      assert.match(html,/id="chat-toggle"[^>]*aria-expanded="false"[^>]*>\s*<img src="\/assets\/moatownmap-logo\.png"/,url);
+      assert.doesNotMatch(html,/지도 범례|레이어·범례/,url);
+      assert.match(html,/id="chat-panel"/,url);
+    }
     const links=head.match(/<link [^>]*type="application\/json"[^>]*>/g)??[];
     assert.equal(links.length,1,url);
     assert.match(links[0],/rel="alternate"/);

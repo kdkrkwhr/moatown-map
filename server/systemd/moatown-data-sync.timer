@@ -1,0 +1,15 @@
+[Unit]
+Description=Sync Moatown chat data at 07:00 and recheck late publications until noon in Seoul
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 Asia/Seoul
+OnCalendar=*-*-* 07:30:00 Asia/Seoul
+OnCalendar=*-*-* 08:30:00 Asia/Seoul
+OnCalendar=*-*-* 10:00:00 Asia/Seoul
+OnCalendar=*-*-* 12:00:00 Asia/Seoul
+AccuracySec=1s
+Persistent=true
+Unit=moatown-data-sync.service
+
+[Install]
+WantedBy=timers.target

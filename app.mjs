@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=981b38f395cf';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=981b38f395cf';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=981b38f395cf';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=981b38f395cf';
-import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=981b38f395cf';
+import {makeCheckCard} from './buyer-check.mjs?v=4d16c846c775';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=4d16c846c775';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=4d16c846c775';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=4d16c846c775';
+import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=4d16c846c775';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=981b38f395cf';
-export {showReferencePin} from './map-engine.mjs?v=981b38f395cf';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=981b38f395cf';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=981b38f395cf';
-import {mountAddressLookup} from './address-reference.mjs?v=981b38f395cf';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=981b38f395cf';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=981b38f395cf';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=981b38f395cf';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=4d16c846c775';
+export {showReferencePin} from './map-engine.mjs?v=4d16c846c775';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=4d16c846c775';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=4d16c846c775';
+import {mountAddressLookup} from './address-reference.mjs?v=4d16c846c775';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=4d16c846c775';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=4d16c846c775';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=4d16c846c775';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -169,14 +169,14 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
       return response.json();
     }).catch(()=>{unplacedPrograms=null;return {};});
   }
-  const mapGuides=[...document.querySelectorAll('details.legend,details.stage-filters')];
+  const stageFilter=get('stage-filter-box');
   document.addEventListener('click',event=>{
-    for(const guide of mapGuides)if(guide.open && !guide.contains(event.target))guide.open=false;
+    if(stageFilter.open && !stageFilter.contains(event.target))stageFilter.open=false;
   });
   document.addEventListener('keydown',event=>{
-    if(event.key!=='Escape')return;
-    const guide=mapGuides.find(item=>item.open);
-    if(guide){guide.open=false;guide.querySelector('summary').focus();}
+    if(event.key!=='Escape' || !stageFilter.open)return;
+    stageFilter.open=false;
+    stageFilter.querySelector('summary').focus();
   });
   const townById=new Map(towns.map(t=>[t.id,t]));
   const cancellations=new Map(excluded.map(r=>[r.address_raw,{
@@ -189,6 +189,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   const planStats=planIntervals(towns);
   planStats.samples=durationSamples(towns,zones,manifest.snapshot_date);
   let newsItems=[];
+  let chatFeed=null,chat=null;
   const newsCounts=new Map();
   get('map-totals').textContent=new Set(towns.map(town=>town.district)).size+'개 자치구 · 선정 대상지 '+towns.length+'곳';
   const groups=groupSubAreas(towns,zones);
@@ -306,6 +307,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     showPanel.focus({preventScroll:true});
   });
   function reopenPanel(){
+    if(chat && !explorer.getClientRects().length)chat.close(false);
     if(mobile.matches && !addressCard.hidden)clearAddress();
     setPanelVisible(true);
   }
@@ -371,11 +373,54 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   setSheetHeight(initialHeight());
   mobile.addEventListener('change',()=>setSheetHeight(initialHeight()));
   const addressCard=get('buyer-map-card'),addressDetails=get('buyer-map-details'),mapChecks=get('buyer-map-checks');
+  const launcher=get('chat-toggle'),chatPanel=get('chat-panel');
+  const launcherName=launcher.querySelector('.sr-only'),openLabel=launcher.title;
+  // The mobile results sheet changes height as the user searches, drags, or selects a project.
+  function positionLauncher(){
+    const sheet=addressCard.hidden?explorer:addressCard;
+    const rect=sheet.getBoundingClientRect(),stage=launcher.parentElement.getBoundingClientRect();
+    const covered=mobile.matches && rect.right>stage.right-68;
+    launcher.style.setProperty('--sheet-edge',covered?Math.ceil(stage.bottom-rect.top)+'px':'0px');
+    // Keep the layer button reachable when only a thin strip of map is visible.
+    launcher.classList.toggle('beside-layers',covered && rect.top-stage.top<126);
+    launcher.hidden=covered && rect.top-stage.top<76;
+  }
+  if(typeof ResizeObserver!=='undefined'){
+    const stack=new ResizeObserver(positionLauncher);
+    for(const element of [explorer,addressCard,launcher.parentElement])stack.observe(element);
+  }else window.addEventListener('resize',positionLauncher);
+  mobile.addEventListener('change',positionLauncher);
+  positionLauncher();
+  launcher.addEventListener('click',async()=>{
+    if(chat || launcher.disabled)return;
+    launcher.disabled=true;
+    try{
+      const {openChat}=await import('./chat-widget.mjs?v=4d16c846c775');
+      if(!addressCard.hidden)clearAddress();
+      // Read the current IDs after the lazy import, even if the user moved on while it loaded.
+      chat=openChat(launcher,{manifest,towns,zones,feed:()=>chatFeed,
+        town:townById.get(current.townId),zone:zoneById.get(current.zoneId),
+        findPlace(){
+          if(current.cancellation)reset();
+          reopenPanel();
+          search.focus({preventScroll:true});
+        },
+        onClose(){
+          chat=null;positionLauncher();
+          if(launcher.hidden)sheet.focus({preventScroll:true});
+        }
+      });
+      launcherName.textContent=launcher.title=openLabel;
+    }catch{
+      launcherName.textContent=launcher.title='모아타운 AI 챗봇 다시 열기';
+    }finally{launcher.disabled=false;}
+  });
   function clearAddress(){map?.clearAddress();addressCard.hidden=true;mapChecks.replaceChildren();}
   get('buyer-map-close').onclick=()=>{clearAddress();renderLayers();get('address-open')?.focus();};
   function fitView(){map?.fit();}
   function renderLayers(){map?.render();}
   mountAddressLookup(townById,zoneById,boundaries,result=>{
+    chat?.close(false);
     if(mobile.matches)setSheetHeight(0);
     map?.showAddress(result);
     get('buyer-map-title').textContent=result.label;
@@ -523,6 +568,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     toastTimer=setTimeout(()=>{toast.textContent='';},3200);
   }
   function renderPanel(initialTab){
+    chat?.setSelection(townById.get(current.townId),zoneById.get(current.zoneId));
     setPanelVisible(true);
     const town=townById.get(current.townId)??cancellations.get(current.cancellation),zone=zoneById.get(current.zoneId);
     const metadata=projectMetadata(town,zone,manifest.snapshot_date);
@@ -589,7 +635,8 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     if(mobile.matches && (townId || cancellation))search.blur();
     writeUrl();renderPanel(initialTab);renderLayers();fitView();
     const focusTarget=award?detail.querySelector('.award-focus'):zoneId && !preview?detail.querySelector('#pane-areas [aria-current="true"]'):detail.querySelector('h2');
-    focusTarget?.focus({preventScroll:true});
+    if(chat && !explorer.getClientRects().length)chatPanel.focus({preventScroll:true});
+    else focusTarget?.focus({preventScroll:true});
   }
   get('back-results').addEventListener('click',()=>{
     const {townId,zoneId,cancellation,award}=current;
@@ -655,8 +702,8 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSchedules();});
   district.addEventListener('change',()=>updateFilters(false));
   get('clear-filters').addEventListener('click',reset);
-  get('stage-filter-box').addEventListener('toggle',()=>{if(mobile.matches && get('stage-filter-box').open)setSheetHeight(2);});
-  get('apply-stage').addEventListener('click',()=>{get('stage-filter-box').open=false;if(mobile.matches)setSheetHeight(1);get('stage-filter-box').querySelector('summary').focus();});
+  stageFilter.addEventListener('toggle',()=>{if(mobile.matches && stageFilter.open)setSheetHeight(2);});
+  get('apply-stage').addEventListener('click',()=>{stageFilter.open=false;if(mobile.matches)setSheetHeight(1);stageFilter.querySelector('summary').focus();});
   get('reset-map').addEventListener('click',reset);
   function restoreMap(){
     readUrl();setSheetHeight(initialHeight());renderList();renderPanel();
@@ -679,6 +726,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   const sourceChecks=loadCheckRuns(document.baseURI);
   loadNews(document.baseURI).catch(()=>({items:[],failed:Object.keys(sourceLabels),feeds:{}})).then(report=>{
     const {items}=report;
+    chatFeed=report.failed.includes('official')?null:{source_type:'official',items:items.filter(i=>i.type==='official')};
     watches.loaded(report);sourceChecks.then(log=>renderPublication(get('publication-content'),manifest.snapshot_date,report,log));
     newsItems=items;
     for(const item of items){

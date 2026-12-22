@@ -1,0 +1,19 @@
+[Unit]
+Description=Validate and publish the Moatown chat data bundle
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=moatown-chat
+Group=moatown-chat
+WorkingDirectory=/opt/moatown-chat/current
+Environment=MOATOWN_CHAT_DATA_DIR=/var/lib/moatown-chat/catalog
+ExecStart=/usr/bin/node server/sync-data.mjs sync --scheduled
+TimeoutStartSec=10min
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/moatown-chat/catalog

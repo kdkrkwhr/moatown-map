@@ -1,6 +1,6 @@
-import {createMarkerClusters} from './marker-clusters.mjs?v=981b38f395cf';
-import {contractorName} from './project-search.mjs?v=981b38f395cf';
-import {contractorProcedure} from './detail-format.mjs?v=981b38f395cf';
+import {createMarkerClusters} from './marker-clusters.mjs?v=4d16c846c775';
+import {contractorName} from './project-search.mjs?v=4d16c846c775';
+import {contractorProcedure} from './detail-format.mjs?v=4d16c846c775';
 const SDK='https://oapi.map.naver.com/openapi/v3/maps.js';
 export function loadMaps(onAuthError){
   window.navermap_authFailure=onAuthError;
@@ -25,11 +25,12 @@ export function mapSettings(search){
 }
 export function fitPadding(canvas,panel,dock){
   const overlaps=panel && panel.left<canvas.right && panel.right>canvas.left && panel.top<canvas.bottom && panel.bottom>canvas.top;
-  const left=overlaps && panel.width<canvas.width*.8 && panel.height>=canvas.height*.8?Math.max(0,panel.right-canvas.left):0;
-  const bottom=overlaps && !left?Math.max(0,canvas.bottom-panel.top):0;
+  const right=overlaps && panel.left>canvas.left+canvas.width*.4?canvas.right-panel.left:0;
+  const left=overlaps && !right && panel.width<canvas.width*.8 && panel.height>=canvas.height*.8?Math.max(0,panel.right-canvas.left):0;
+  const bottom=overlaps && !left && !right?Math.max(0,canvas.bottom-panel.top):0;
   const top=dock?.height && dock.bottom>canvas.top?Math.max(0,dock.bottom-canvas.top):0;
-  const edge=Math.max(0,Math.min(50,Math.round(Math.min(canvas.width-left,canvas.height-top-bottom)*.12)));
-  return {top:edge+top,right:edge,bottom:edge+bottom,left:edge+left};
+  const edge=Math.max(0,Math.min(50,Math.round(Math.min(canvas.width-left-right,canvas.height-top-bottom)*.12)));
+  return {top:edge+top,right:edge+right,bottom:edge+bottom,left:edge+left};
 }
 export function distanceText(metres){
   const rounded=Math.round(metres);
@@ -52,7 +53,9 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
   const setVisible=(overlay,visible)=>{if(Boolean(overlay.getMap())!==visible)overlay.setMap(visible?map:null);};
   const marker=(position,content,zIndex,title,clickable=false)=>new m.Marker({position,title,zIndex,clickable,icon:{content,anchor:new m.Point(0,0)}});
   let addressMarker,addressPoint,addressIds=new Set(),measuring=false,measureStart,measureLayers=[];
-  const padding=()=>fitPadding(container.getBoundingClientRect(),$('explorer').getBoundingClientRect(),$('map-search-dock').getBoundingClientRect());
+  const chat=$('chat-panel');
+  const padding=()=>fitPadding(container.getBoundingClientRect(),
+    (chat.hidden?$('explorer'):chat).getBoundingClientRect(),$('map-search-dock').getBoundingClientRect());
   const clusters=createMarkerClusters(m,map,container,{setVisible,padding,measuring:()=>measuring,measure,
     choose(member){if(member.district)selectDistrict(member.district);else select(member.townId,member.zoneId);}
   });
@@ -286,7 +289,7 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
   $('zoom-in').disabled=$('zoom-out').disabled=false;
   $('zoom-in').onclick=()=>map.setZoom(map.getZoom()+1,true);
   $('zoom-out').onclick=()=>map.setZoom(map.getZoom()-1,true);
-  let panelHidden=$('explorer').hidden;
+  let panelHidden=$('explorer').hidden,chatHidden=chat.hidden;
   const resize=new ResizeObserver(entries=>{
     if(signal?.aborted)return;
     const canvasChanged=entries.some(entry=>entry.target===container);
@@ -294,9 +297,13 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
     const wasHidden=panelHidden;
     panelHidden=$('explorer').hidden;
     // A panel toggle changes the available space while the user is exploring the same map view.
-    if(panelHidden===wasHidden && (canvasChanged || $('map-search-dock').offsetHeight))fit();
+    // Opening the panel should reveal the selection. A reply or keyboard resize must not undo a manual pan or zoom.
+    const toggled=chatHidden!==chat.hidden;
+    chatHidden=chat.hidden;
+    const sheetChanged=entries.some(entry=>entry.target!==chat) && $('map-search-dock').offsetHeight;
+    if((toggled && view().current.townId) || (panelHidden===wasHidden && (canvasChanged || sheetChanged)))fit();
   });
-  for(const element of [container,$('explorer'),$('map-search-dock')])resize.observe(element);
+  for(const element of [container,$('explorer'),$('map-search-dock'),chat])resize.observe(element);
   signal?.addEventListener('abort',()=>resize.disconnect(),{once:true});
   document.fonts?.ready.then(()=>{clusters.resetSizes();render();});
   settings();fit();render();

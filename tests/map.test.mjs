@@ -110,6 +110,11 @@ test('fit padding compensates only the part of the panel that covers the map',as
   assert.equal(fitPadding(map,box(0,560,1200,220)).bottom,270);
   const phone=box(0,42,390,802),dock=box(0,42,390,105);
   assert.deepEqual(fitPadding(phone,box(8,675,374,146),dock),{top:152,right:47,bottom:216,left:47});
+  // Open chat takes the place of the mobile sheet, or a strip on the right on a wide map.
+  assert.deepEqual(fitPadding(map,box(812,242,372,510)),{top:50,right:438,bottom:50,left:50});
+  assert.deepEqual(fitPadding(map,box(704,93,480,660)),{top:50,right:546,bottom:50,left:50});
+  const chat=fitPadding(phone,box(8,264,374,557),dock);
+  assert.ok(chat.bottom>580 && chat.top+chat.bottom<phone.height);
   const tall=fitPadding(phone,box(8,165,374,656),dock);
   assert.ok(tall.bottom>650 && tall.left<10);
   assert.ok(phone.height-tall.top-tall.bottom>0);

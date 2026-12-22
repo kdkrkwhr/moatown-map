@@ -24,10 +24,11 @@ jobs:
           node-version: 24
       - run: node scripts/build-sitemap.mjs
       - run: node --test
+      - run: node scripts/package-release.mjs pages "$RUNNER_TEMP/moatown-pages"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: ${{ runner.temp }}/moatown-pages
 
   deploy:
     needs: build

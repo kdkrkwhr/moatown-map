@@ -1,11 +1,11 @@
-import {dayNumber} from '../detail-format.mjs';
+import {dayNumber} from '../detail-format.mjs?v=4d16c846c775';
 
 const text=value=>typeof value==='string'?value.trim():'';
 const day=value=>dayNumber(value)!==null && !value.includes('.')?value:null;
 const officialHosts=new Set(['www.nowon.kr','www.lh.or.kr','www.gangseo.seoul.kr',
   'mas.smc.seoul.kr','dongjak.eminwon.seoul.kr','dart.fss.or.kr']);
 
-function sourceUrl(value,official=true){
+export function sourceUrl(value,official=true){
   if(!/^https:\/\/[^\s\\]+$/i.test(text(value)) || !URL.canParse(value))return null;
   const url=new URL(value);
   if(url.username || url.password || url.port)return null;
