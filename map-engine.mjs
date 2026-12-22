@@ -1,6 +1,6 @@
-import {createMarkerClusters} from './marker-clusters.mjs?v=74d5468c64f1';
-import {contractorName} from './project-search.mjs?v=74d5468c64f1';
-import {contractorProcedure} from './detail-format.mjs?v=74d5468c64f1';
+import {createMarkerClusters} from './marker-clusters.mjs?v=a50809b9ab1a';
+import {contractorName} from './project-search.mjs?v=a50809b9ab1a';
+import {contractorProcedure} from './detail-format.mjs?v=a50809b9ab1a';
 const SDK='https://oapi.map.naver.com/openapi/v3/maps.js';
 export function loadMaps(onAuthError){
   window.navermap_authFailure=onAuthError;
@@ -66,7 +66,8 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
     if(procedure)caption.append(node('small','map-procedure',procedure.stage));
     return caption;
   }
-  function selectLayer(townId,zoneId){if(!measuring)select(townId,zoneId);}
+  // A polygon or pin was hit in the current viewport. Choosing a list item is a navigation instead.
+  function selectLayer(townId,zoneId){if(!measuring)select(townId,zoneId,true);}
   for(const feature of boundaries.features){
     const {entity_id:id,entity_type:type,boundary_status}=feature.properties;
     const isTown=type==='town',record=(isTown?townById:zoneById).get(id);
@@ -296,12 +297,13 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
     if(canvasChanged){clusters.resetSizes();map.autoResize();render();}
     const wasHidden=panelHidden;
     panelHidden=$('explorer').hidden;
-    // A panel toggle changes the available space while the user is exploring the same map view.
-    // Opening the panel should reveal the selection. A reply or keyboard resize must not undo a manual pan or zoom.
+    // Keep resizing the map canvas, but a selection sheet must not undo a direct map click.
     const toggled=chatHidden!==chat.hidden;
     chatHidden=chat.hidden;
     const sheetChanged=entries.some(entry=>entry.target!==chat) && $('map-search-dock').offsetHeight;
-    if((toggled && view().current.townId) || (panelHidden===wasHidden && (canvasChanged || sheetChanged)))fit();
+    const {current}=view();
+    if(current.keepViewport && !addressPoint)return;
+    if((toggled && current.townId) || (panelHidden===wasHidden && (canvasChanged || sheetChanged)))fit();
   });
   for(const element of [container,$('explorer'),$('map-search-dock'),chat])resize.observe(element);
   signal?.addEventListener('abort',()=>resize.disconnect(),{once:true});

@@ -1,6 +1,6 @@
-import {createCatalog,messages,suggested,validateRequest} from './chat-core.mjs?v=74d5468c64f1';
-import {validExplanation,guideFor,blockedQuestion,opinionQuestion} from './chat-guide.mjs?v=74d5468c64f1';
-import {findPlaces,nearby} from './chat-places.mjs?v=74d5468c64f1';
+import {createCatalog,messages,suggested,validateRequest} from './chat-core.mjs?v=a50809b9ab1a';
+import {validExplanation,guideFor,blockedQuestion,opinionQuestion} from './chat-guide.mjs?v=a50809b9ab1a';
+import {findPlaces,nearby} from './chat-places.mjs?v=a50809b9ab1a';
 
 function el(tag,text,cls){
   const node=document.createElement(tag);
@@ -58,6 +58,9 @@ export function renderAnswer(question,answer,submit){
   if(guide){
     reply.append(el('span',explanation?'AI 해설 · 근거 기반':'자료 안내','chat-label'),
       el('p',explanation?.summary??guide.text));
+  }
+  if(guide?.opinion && answer.entries.some(e=>e.fact)){
+    reply.append(el('span','공식 자료로 확인된 사실','chat-label'));
   }
   for(const {label,topic,fact} of answer.entries){
     const item=el('div',null,'chat-fact');
@@ -241,17 +244,32 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       if(!choices[n-1])return feedback('목록에 있는 번호를 입력하거나 대상지를 눌러 주세요.');
       return choose(choices[n-1],pending);
     }
-    const places=findPlaces(q,towns,zones,selection);
+    const places=findPlaces(normalized,towns,zones,selection);
     const topic=guideFor(q,context,!!selection);
-    const intent=opinionQuestion(q)?'이곳의 다음 단계와 전망은?':
+    const outlook=opinionQuestion(q) || /(?:어떻게|어찌)(?:돼|되|될)|잘될|전개될|가능할까|진행될지|앞으로|향후/.test(q);
+    const intent=outlook?'이곳의 다음 단계와 전망은?':
       /시공사|건설사/.test(q)?suggested.contractor:/세대|가구/.test(q)?suggested.units:
       /소식|공고|입찰/.test(q)?suggested.news:/단계|진행|추진|현황/.test(q)?suggested.stage:undefined;
-    if(places){
+    if(places?.kind==='clarify'){
+      choices=[];pending=intent??suggested.stage;
+      return feedback('어느 세부구역을 말씀하시나요? 지도에서 한 곳을 선택하거나 동 이름과 구역 코드를 함께 알려 주세요.','info');
+    }
+    if(places?.kind==='current'){
+      // Display the user's original wording; only the validated reference changes on the wire.
+      choices=[];pending=undefined;
+      delete input.context;
+      input.question=places.question??normalized;
+      if(outlook && !opinionQuestion(q))input.question+=' (전망)';
+      else if(!outlook && !guideFor(q,undefined,true) &&
+        /구역(?:은|는|이|을|의|좀|도|이요|요|알려줘|알려주세요|궁금해|궁금해요|어디까지왔어)*[.!?]*$/.test(input.question.replace(/\s+/g,''))){
+        input.question+=' 현재 추진 단계는?';
+      }
+    }else if(places){
       if(places.rows?.length===0){
-        choices=[];
+        choices=[];pending=undefined;
         return feedback('수록 명부에서 일치하는 구역을 찾지 못했어요. 구·동 이름이나 상위 대상지로 다시 찾아보세요.');
       }
-      pending=intent??pending;
+      pending=intent??pending??(places.rows?.some(r=>r.zone)?suggested.stage:undefined);
       return showPlaces(question,places.rows,pending);
     }
     if(!selection && (/시공사|세대수|최근소식|지금단계|현재단계|이구역|여기단계|진행상황/.test(q) &&
