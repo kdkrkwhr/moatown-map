@@ -1,4 +1,4 @@
-import {dayNumber} from '../detail-format.mjs?v=4d16c846c775';
+import {dayNumber} from '../detail-format.mjs?v=74d5468c64f1';
 
 const text=value=>typeof value==='string'?value.trim():'';
 const day=value=>dayNumber(value)!==null && !value.includes('.')?value:null;

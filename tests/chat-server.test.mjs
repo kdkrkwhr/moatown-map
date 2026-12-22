@@ -63,6 +63,39 @@ async function run(t,overrides={},usageFile=store(t,overrides.clock)){
   };
   return Object.assign(send,{close});
 }
+test('guided answers use bounded evidence, bill general questions and reject invented claims',async t=>{
+  const file=store(t), calls=[];
+  let reply={summary:'동네와 개별 사업을 나누어 보세요.',next:'계획을 살펴보세요.',outlook:'',basis:['guide']};
+  const options=serverOptions({...config,OPENAI_MODEL:'gpt-6-luna',MOATOWN_CHAT_MAX_INPUT_TOKENS:'2048',
+    MOATOWN_CHAT_MAX_OUTPUT_TOKENS:'1024'},async(_,opts)=>{
+    calls.push(JSON.parse(opts.body));return Response.json(success(reply));
+  });
+  const send=await run(t,options,file);
+  const general={explain:true,question:'모아타운과 모아주택은 뭐가 다른가요?'};
+  const a=await send(general);
+  assert.equal(a.status,200);
+  assert.deepEqual(a.body.explanation,reply);
+  assert.equal(readUsage(file).tokens,3072);
+  assert.equal(calls[0].store,false);
+  assert.ok(calls[0].input.includes(general.question));
+  assert.ok(!calls[0].input.includes('http'));
+  assert.equal((await send({...general,coordinates:[127,37]})).status,400);
+  assert.equal((await send({...general,question:'연락처 알려줘'})).status,400);
+  assert.equal(calls.length,1);
+  const request={...input,explain:true,question:'이게 어떻게 될 것 같아?'};
+  reply={summary:'인가 단계예요.',next:'후속 공고를 확인하세요.',outlook:'계획이 바뀌면 일정도 달라질 수 있어요.',basis:['stage']};
+  const b=await send(request);
+  assert.equal(b.status,200);
+  assert.equal(b.body.entries[0].fact.value,'사업시행계획인가');
+  assert.ok(calls[1].input.includes('사업시행계획인가'));
+  assert.ok(!calls[1].input.includes(input.zoneId));
+  for(const bad of [{basis:['contractor']},{next:'https://example.invalid'},{outlook:'2028년 입주 확정'},{summary:'이미 착공했어요.'}]){
+    const before=reply;reply={...reply,...bad};
+    assert.equal((await send(request)).status,503);
+    reply=before;
+  }
+  assert.equal(readUsage(file).tokens,6*3072);
+});
 test('no server secret access in mock mode, no live defaults or insecure endpoints',()=>{
   const env={MOATOWN_CHAT_USAGE_FILE:'test.sqlite',get OPENAI_API_KEY(){assert.fail('unexpected credential access');}};
   assert.deepEqual(serverOptions(env),{...localOptions,usageFile:'test.sqlite'});

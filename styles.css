@@ -1074,8 +1074,7 @@ a.town-item { color: inherit; text-decoration: none; }
 #chat-close { display:grid; flex:none; place-items:center; margin-left:auto; width:44px; height:44px; color:var(--sub); border-radius:50%; }
 #chat-close .tool-icon { width:23px; height:23px; }
 #chat-close:hover { background:var(--wash); }
-#chat-empty { margin:auto; max-width:360px; text-align:center; padding:20px; text-wrap:balance; }
-#chat-empty img { display:block; margin:0 auto 20px; }
+#chat-empty { padding:8px 0 18px; text-wrap:pretty; }
 #chat-empty h3 { font-size:1.25rem; font-weight:750; }
 .chat-suggestions p { font-weight:730; font-size:1.0625rem; }
 #chat-empty p { margin:10px 0 20px; font-size:.9375rem; color:var(--sub); line-height:1.6; }
@@ -1103,10 +1102,20 @@ a.town-item { color: inherit; text-decoration: none; }
 .chat-fact + .chat-fact { border-top:1px solid var(--line); }
 .chat-fact a { width:fit-content; padding:10px 0; min-height:44px; font-size:.875rem; font-weight:600; }
 #chat-form { position:sticky; bottom:0; flex:none; border-top:1px solid #e7edf3; padding:13px 16px; background:white; }
-#chat-status:not(:empty) { font-size:.875rem; margin-bottom:8px; color:var(--navy); max-height:4.5em; overflow:auto; }
+#chat-status:not(:empty) { font-size:.9rem; margin-bottom:8px; padding:9px 11px; border-radius:10px; background:#edf5ff; color:#164884; font-weight:650; line-height:1.45; max-height:6.5em; overflow:auto; }
+#chat-status[data-state="error"]:not(:empty) { background:#fff2dd; color:#783400; border-left:4px solid #be5700; }
+#chat-keys { margin-top:5px; color:#415d76; font-size:.75rem; }
+.chat-prompt { white-space:pre-wrap; overflow-wrap:anywhere; }
+.chat-reply { padding-block:12px; line-height:1.55; font-size:.9375rem; overflow-wrap:anywhere; }
+.chat-label { display:block; color:#144e94; font-weight:750; font-size:.8125rem; margin:10px 0 4px; }
+.chat-label:first-child { margin-top:0; }
+.chat-reply > a { display:block; padding:10px 0; font-size:.865rem; color:#124e99; text-decoration:underline; }
+.chat-option { display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; padding:10px; margin-top:7px; min-height:44px; text-align:left; border-radius:10px; background:white; color:#154883; border:1px solid #c3d7ee; font-weight:650; }
+.chat-option:hover { background:#e6f1ff; }
+.chat-option small { white-space:nowrap; }
 .chat-compose { display:flex; align-items:center; padding:3px; border:1px solid #afc3d5; border-radius:16px; }
 .chat-compose:focus-within { border-color:var(--blue); box-shadow:0 0 0 2px #dcecff; }
-#chat-question { flex:1; min-width:0; height:44px; padding:0 11px; border:0; outline:none; border-radius:12px; font-size:1rem; }
+#chat-question { flex:1; min-width:0; height:56px; padding:6px 10px; resize:none; border:0; outline:none; border-radius:12px; font:inherit; font-size:1rem; line-height:1.35; }
 #chat-form button { background:var(--blue); color:white; border-radius:13px; display:grid; place-items:center; width:44px; height:44px; }
 #chat-form button .tool-icon { width:23px; height:23px; stroke-width:2; }
 #chat-privacy { margin-top:8px; color:#566d7d; font-size:.75rem; }
@@ -1153,7 +1162,6 @@ a.town-item { color: inherit; text-decoration: none; }
   #chat-privacy { margin-top:4px; }
 }
 @media(max-height:520px) {
-  #chat-empty img { display:none; }
   #chat-empty { padding-block:10px; }
   #chat-panel { --panel-edge:12px; }
 }
@@ -1170,8 +1178,8 @@ a.town-item { color: inherit; text-decoration: none; }
   #chat-context { font-size:.75rem; }
 }
 @container chat (max-height:380px) {
-  #chat-empty img,.chat-suggestions p { display:none; }
-  #chat-empty[hidden] + .chat-body { display:block; flex:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+  .chat-suggestions p,#chat-keys { display:none; }
+  .chat-body { display:block; flex:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
   .chat-scroll { overflow:visible; }
   .chat-head,#chat-selection { padding-block:3px; }
   #chat-form { padding-block:6px; }
@@ -1179,7 +1187,7 @@ a.town-item { color: inherit; text-decoration: none; }
 }
 @container chat (max-height:235px) {
   #chat-form { position:static; }
-  #chat-empty[hidden] + .chat-body { min-height:95px; }
+  .chat-body { min-height:95px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   #chat-panel { animation:chat-open .16s ease-out; }

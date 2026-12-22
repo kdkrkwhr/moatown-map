@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=4d16c846c775';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=4d16c846c775';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=4d16c846c775';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=4d16c846c775';
-import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=4d16c846c775';
+import {makeCheckCard} from './buyer-check.mjs?v=74d5468c64f1';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=74d5468c64f1';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=74d5468c64f1';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=74d5468c64f1';
+import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=74d5468c64f1';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=4d16c846c775';
-export {showReferencePin} from './map-engine.mjs?v=4d16c846c775';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=4d16c846c775';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=4d16c846c775';
-import {mountAddressLookup} from './address-reference.mjs?v=4d16c846c775';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=4d16c846c775';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=4d16c846c775';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=4d16c846c775';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=74d5468c64f1';
+export {showReferencePin} from './map-engine.mjs?v=74d5468c64f1';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=74d5468c64f1';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=74d5468c64f1';
+import {mountAddressLookup} from './address-reference.mjs?v=74d5468c64f1';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=74d5468c64f1';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=74d5468c64f1';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=74d5468c64f1';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -395,11 +395,16 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     if(chat || launcher.disabled)return;
     launcher.disabled=true;
     try{
-      const {openChat}=await import('./chat-widget.mjs?v=4d16c846c775');
+      const {openChat}=await import('./chat-widget.mjs?v=74d5468c64f1');
       if(!addressCard.hidden)clearAddress();
       // Read the current IDs after the lazy import, even if the user moved on while it loaded.
       chat=openChat(launcher,{manifest,towns,zones,feed:()=>chatFeed,
         town:townById.get(current.townId),zone:zoneById.get(current.zoneId),
+        selectPlace(townId,zoneId){
+          if(!townById.has(townId) || (zoneId && zoneById.get(zoneId)?.town_id!==townId))return;
+          select(townId,zoneId);
+          chatPanel.focus({preventScroll:true});
+        },
         findPlace(){
           if(current.cancellation)reset();
           reopenPanel();

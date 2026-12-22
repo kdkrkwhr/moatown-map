@@ -122,6 +122,44 @@ test('offline is default and the client never renders a substituted citation, sc
   assert.equal((await call(r=>r.entries.reverse())).entries[0].topic,'news');
   assert.equal((await askQuestion(prepare,input,{endpoint,post:async()=>new Response(null,{status:429})})).error,'limit');
 });
+test('local area matching and distance sorting preserve town/zone identity',async()=>{
+  const {findPlaces,nearby}=await import('../chat-places.mjs');
+  const read=p=>JSON.parse(readFileSync(new URL('../moatown-data/'+p,import.meta.url),'utf8'));
+  const manifest=read('latest.json'),towns=read(manifest.files.towns),zones=read(manifest.files.zones);
+  const places=q=>findPlaces(q,towns,zones);
+  const hits=places('서울 강서구 화곡동 사업이 궁금해').rows;
+  assert.ok(hits.length>=4 && hits.every(r=>r.town.district==='강서구' && r.town.name.includes('화곡')));
+  assert.ok(places('강서구에 있는 모아타운 목록').rows.length>=hits.length);
+  assert.equal(places('목록에서 화곡동 354 찾아줘').rows.length,1);
+  const zone=places('면목역 6구역은 진행 어때?').rows;
+  assert.equal(zone.length,1);
+  assert.equal(zone[0].town.id,zone[0].zone.town_id);
+  assert.match(zone[0].zone.name,/면목역 6구역/);
+  assert.equal(places('강남구 화곡동').rows.length,0);
+  assert.equal(places('화곡동 1087 세부구역 목록').rows.length,3);
+  assert.equal(places('강서구에 없는동 모아타운').rows.length,0);
+  assert.equal(places('화곡동에 있는 A1-1구역').rows.length,1);
+  assert.equal(places('여기에서 가까운 곳 알려 줘').kind,'location');
+  assert.equal(places('우리 동네 주변 사업은?').kind,'location');
+  const [longitude,latitude]=hits[0].town.representative_point.coordinates;
+  const near=nearby(towns,{latitude,longitude});
+  assert.equal(near[0].town.id,hits[0].town.id);
+  assert.equal(near[0].distance,0);
+  assert.deepEqual(nearby(towns,{latitude:NaN,longitude}),[]);
+});
+
+test('follow-up topics, explicit unknowns and forged prose are checked in the browser',async()=>{
+  const prepare=createCatalog(fixture());
+  const answer=prepare({explain:true,question:'주민공람이 뭐야?'});
+  assert.equal(answer.guide.topic,'review');
+  assert.equal(prepare({explain:true,question:'그러면 왜?',context:'review'}).guide.topic,'review');
+  const q={...input,explain:true,question:'시공사 선정됐어?'};
+  assert.equal(prepare(q).entries[0].fact,null);
+  assert.equal(prepare({...q,question:'시공사 전망은 어때?'}).guide.opinion,true);
+  const forged={...prepare(q),explanation:{basis:['contractor'],summary:'선정됨',next:'확인하세요',outlook:''}};
+  assert.equal((await askQuestion(prepare,q,{endpoint:'https://example.invalid/api/chat',post:async()=>Response.json(forged)})).error,'unavailable');
+});
+
 test('the map launcher opens a non-modal panel independent of detail and mobile layer controls',()=>{
   const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
   const html=read('index.html');
@@ -174,24 +212,63 @@ test('the map chat follows selection, rejects stale replies and clears on Escape
   prompt.textContent='단계';
   const get=id=>nodes[id]??=new Element();
   const meta={content:''};
-  for(const name of ['location','document','fetch']){
+  for(const name of ['location','document','fetch','navigator']){
     const previous=Object.getOwnPropertyDescriptor(globalThis,name);
     t.after(()=>{if(previous)Object.defineProperty(globalThis,name,previous);else delete globalThis[name];});
   }
-  globalThis.document={getElementById:get,createElement:()=>new Element(),querySelector:()=>meta};
+  globalThis.document={getElementById:get,createElement:tag=>Object.assign(new Element(),{tag}),querySelector:()=>meta};
   globalThis.location={origin:'https://map.invalid'};
   let focused=false,release,signal;
   globalThis.fetch=(_,options)=>new Promise(resolve=>{signal=options.signal;release=resolve;});
   const data=fixture(),opener=new Element();
   opener.isConnected=true;
   opener.focus=()=>{focused=true;};
-  const show=()=>openChat(opener,{...data,feed:()=>data.official});
+  let picked;
+  const show=()=>openChat(opener,{...data,feed:()=>data.official,selectPlace:(a,b)=>{
+    picked=[a,b];chat.setSelection(data.towns.find(t=>t.id===a),data.zones.find(z=>z.id===b));
+  }});
   const panel=get('chat-panel'),form=get('chat-form'),log=get('chat-log'),field=get('chat-question');
   panel.querySelector=()=>scroll;
   let chat=show();
   assert.equal(panel.hidden,false);
   assert.equal(opener.attrs['aria-expanded'],'true');
-  assert.ok(form.hidden);
+  assert.equal(form.hidden,false);
+  assert.equal(field.disabled,false);
+  let sent=0;
+  form.requestSubmit=()=>sent++;
+  const enter={key:'Enter',preventDefault(){}};
+  field.oncompositionstart();
+  field.onkeydown(enter);
+  field.oncompositionend();
+  field.onkeydown({...enter,isComposing:true});
+  field.onkeydown({...enter,keyCode:229});
+  field.onkeydown({...enter,shiftKey:true});
+  assert.equal(sent,0);
+  field.onkeydown(enter);
+  assert.equal(sent,1);
+  field.value='모아타운은 뭔가요?';
+  await form.onsubmit(enter);
+  assert.equal(log.children.length,1);
+  field.value='내 주변 어디야?';
+  let requested=0;
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{geolocation:{
+    getCurrentPosition(_,denied){requested++;denied();}
+  }}});
+  await form.onsubmit(enter);
+  assert.equal(log.children.length,2);
+  const firstButton=node=>node.tag==='button'?node:node.children?.map(firstButton).find(Boolean);
+  assert.equal(requested,0);
+  firstButton(log.children.at(-1)).onclick();
+  assert.equal(requested,1);
+  assert.match(get('chat-status').textContent,/지역을 입력/);
+  field.value='예시동 찾아줄래';
+  await form.onsubmit(enter);
+  const choice=firstButton(log.children.at(-1));
+  assert.ok(choice);
+  await choice.onclick();
+  assert.deepEqual(picked,['a',null]);
+  chat.setSelection(null,null);
+  prompt.textContent='지금 단계는?';
   await prompt.onclick();
   assert.equal(log.children.length,0);
   chat.setSelection(town,zone);
@@ -212,8 +289,18 @@ test('the map chat follows selection, rejects stale replies and clears on Escape
   assert.equal(body.scrollTop,0);
   assert.ok(!panel.hidden);
   assert.doesNotMatch(get('chat-place').textContent,/예시 1구역/);
+  field.value='시공사는?';
+  await form.onsubmit(enter);
+  const textOf=n=>[n.textContent,...n.children.map(textOf)].join(' ');
+  assert.match(textOf(log),/자료 미확인/);
+  assert.doesNotMatch(textOf(log),/확인 중/);
+  assert.equal(get('chat-status').textContent,'');
+  field.value='오늘 날씨 어때?';
+  await form.onsubmit(enter);
+  assert.match(get('chat-status').textContent,/주민공람/);
   chat.setSelection(data.towns[1],zone);
-  assert.ok(form.hidden);
+  assert.equal(form.hidden,false);
+  assert.equal(get('chat-selection').hidden,true);
   panel.onkeydown({key:'Escape',isComposing:true});
   assert.equal(panel.hidden,false);
   panel.onkeydown({key:'Escape',preventDefault(){},stopPropagation(){}});

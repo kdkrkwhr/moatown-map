@@ -10,7 +10,7 @@ import {packageRelease,publicDataPath,releaseFiles} from '../scripts/package-rel
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const serverCode=['server/chat.mjs','server/responses.mjs','server/usage.mjs','server/catalog.mjs','server/sync-data.mjs',
   'server/systemd/moatown-data-sync.service','server/systemd/moatown-data-sync.timer','chat-core.mjs',
-  'scripts/context-brief.mjs','detail-format.mjs','project-url.mjs'].sort();
+  'scripts/context-brief.mjs','detail-format.mjs','project-url.mjs','chat-guide.mjs'].sort();
 
 test('Pages runs the allowlist packager and uploads only its new output directory',()=>{
   const workflow=read('.github/workflows/pages.yml');

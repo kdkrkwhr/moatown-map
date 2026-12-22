@@ -20,8 +20,8 @@
   <meta property="og:image" content="https://moatownmap.com/assets/seoul-panorama.webp">
   <meta property="og:image:alt" content="서울 시가지 전경">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="stylesheet" href="./styles.css?v=4d16c846c775">
-  <script type="module" src="./app.mjs?v=4d16c846c775"></script>
+  <link rel="stylesheet" href="./styles.css?v=74d5468c64f1">
+  <script type="module" src="./app.mjs?v=74d5468c64f1"></script>
 </head>
 <body data-loading="true">
 <a class="skip" href="#explorer">대상지 탐색으로 바로가기</a>
@@ -148,18 +148,17 @@
         <span id="chat-mode"></span>
         <button type="button" id="chat-close" aria-label="채팅 닫기" title="채팅 닫기"><span data-tool-icon="close"></span></button>
       </header>
-      <div id="chat-empty">
-        <img src="./assets/empty-search.svg?v=67579da3a801" width="142" height="88" alt="">
-        <h3>어느 구역이 궁금하세요?</h3>
-        <p>지도에서 대상지나 세부구역을 선택하면 추진 단계와 최근 소식을 공식 자료로 확인할 수 있어요.</p>
-        <button type="button" id="chat-find"><span data-tool-icon="search"></span>목록에서 찾기</button>
-      </div>
       <div class="chat-body">
         <div id="chat-selection" hidden>
           <span data-tool-icon="pin"></span>
           <div><p id="chat-place" aria-live="polite" aria-atomic="true"></p><p id="chat-context"></p></div>
         </div>
-        <div class="chat-scroll" tabindex="-1" hidden>
+        <div class="chat-scroll" tabindex="-1">
+          <div id="chat-empty">
+            <h3>서울 어디가 궁금하세요?</h3>
+            <p>동네를 알려 주시면 지도에서 찾아드려요. 구역을 고르기 전에도 사업 절차와 전망을 물어보세요.</p>
+            <button type="button" id="chat-find"><span data-tool-icon="search"></span>지도 목록 열기</button>
+          </div>
           <div class="chat-suggestions" role="group" aria-label="추천 질문">
             <p>무엇이 궁금하세요?</p>
             <button type="button">현재 추진 단계는?</button>
@@ -170,13 +169,14 @@
           <div id="chat-log" role="log" aria-label="질문과 답변" aria-relevant="additions"></div>
         </div>
       </div>
-      <form id="chat-form" autocomplete="off" hidden>
-        <p id="chat-status" role="status"></p>
-        <label for="chat-question" class="sr-only">선택한 구역에 관한 질문</label>
+      <form id="chat-form" autocomplete="off">
+        <p id="chat-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <label for="chat-question" class="sr-only">서울 모아타운 질문</label>
         <div class="chat-compose">
-          <input id="chat-question" type="text" placeholder="이 구역에 대해 물어보세요" maxlength="200" required autocomplete="off" spellcheck="false" enterkeyhint="send" aria-describedby="chat-privacy">
+          <textarea id="chat-question" rows="2" maxlength="200" required autocomplete="off" spellcheck="false" enterkeyhint="send" aria-describedby="chat-privacy chat-status chat-keys"></textarea>
           <button type="submit" aria-label="질문 보내기"><span data-tool-icon="send"></span></button>
         </div>
+        <p id="chat-keys">Enter 전송 · Shift+Enter 줄바꿈</p>
         <p id="chat-privacy"></p>
       </form>
     </section>

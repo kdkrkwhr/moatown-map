@@ -6,6 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {readCatalog} from './catalog.mjs';
 import {liveCatalog} from './sync-data.mjs';
 import {responsesAdapter} from './responses.mjs';
+import {evidenceFor,validExplanation} from '../chat-guide.mjs';
 import {dailyBudget,kstDay} from './usage.mjs';
 
 export const minimumNode='24.0.0';
@@ -140,8 +141,14 @@ async function readQuestion(req){
 async function rank(adapter,model,question,answer,limits,signal){
   const topics=answer.entries.map(e=>e.topic);
   const stopped=new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('Timeout')),{once:true}));
-  const {order,followUp}=await Promise.race([stopped,adapter({model,question,topics:[...topics],
+  const guidance=answer.guide?{evidence:evidenceFor(answer),opinion:answer.guide.opinion,scope:answer.zoneId?'zone':answer.townId?'town':'general'}:{};
+  const result=await Promise.race([stopped,adapter({model,question,topics:[...topics],...guidance,
     maxInputTokens:limits.maxInputTokens,maxOutputTokens:limits.maxOutputTokens,signal})]);
+  if(answer.guide){
+    if(!validExplanation(result,answer))throw Error('Invalid explanation');
+    return {...answer,explanation:result};
+  }
+  const {order,followUp}=result;
   if(!Array.isArray(order) || order.length!==topics.length || new Set(order).size!==topics.length ||
      !order.every(t=>topics.includes(t)))throw Error('Invalid topic order');
   if(followUp!=='none' && (!['stage','news','units','contractor'].includes(followUp) || topics.includes(followUp)))
@@ -190,7 +197,8 @@ export function createChatServer({origin,limits,usageFile,model='',adapter=null,
       if(!answer){
         try{answer=catalog(clock())(input);}catch{answer={error:'unavailable'};}
       }
-      const needsTokens=!answer.error && answer.entries.some(e=>e.fact);
+      const needsTokens=!answer.error && (answer.entries.some(e=>e.fact) ||
+        Boolean(answer.guide && (!answer.entries.length || answer.guide.opinion)));
       // Count and debit together at dispatch, after the body has arrived. Never refund on failure.
       if(!reserve(clock(),needsTokens,answer.error?null:ip))return fail(429,'limit');
       if(answer.error==='unavailable')return fail(503,'unavailable');

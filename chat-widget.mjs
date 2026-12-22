@@ -1,4 +1,6 @@
-import {createCatalog,messages,suggested} from './chat-core.mjs?v=4d16c846c775';
+import {createCatalog,messages,suggested,validateRequest} from './chat-core.mjs?v=74d5468c64f1';
+import {validExplanation,guideFor,blockedQuestion,opinionQuestion} from './chat-guide.mjs?v=74d5468c64f1';
+import {findPlaces,nearby} from './chat-places.mjs?v=74d5468c64f1';
 
 function el(tag,text,cls){
   const node=document.createElement(tag);
@@ -29,7 +31,8 @@ export async function askQuestion(prepare,input,{endpoint='',post=fetch,signal}=
   const expected=prepare(input);
   if(expected.error || !endpoint)return expected;
   const response=await post(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({townId:input.townId,zoneId:input.zoneId,question:input.question}),
+    body:JSON.stringify({townId:input.townId,zoneId:input.zoneId,question:input.question,
+      ...(input.explain?{explain:true,context:input.context}:{})}),
     credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
   if(!response.ok)return {error:response.status===429?'limit':'unavailable'};
   const result=await response.json();
@@ -42,17 +45,24 @@ export async function askQuestion(prepare,input,{endpoint='',post=fetch,signal}=
   const entries=order.map(topic=>expected.entries.find(e=>e.topic===topic));
   if(JSON.stringify(entries)!==JSON.stringify(result.entries))return {error:'unavailable',notice};
   const followUp=typeof result.followUp==='string' && Object.hasOwn(suggested,result.followUp)?result.followUp:null;
-  return {...expected,entries,followUp,notice};
+  if(JSON.stringify(result.guide)!==JSON.stringify(expected.guide) ||
+    (result.explanation!==undefined && !validExplanation(result.explanation,expected)))return {error:'unavailable',notice};
+  return {...expected,entries,followUp,notice,explanation:result.explanation};
 }
 
 export function renderAnswer(question,answer,submit){
   const turn=el('section',null,'chat-turn');
   turn.append(el('p',question,'chat-prompt'));
   const reply=el('div',null,'chat-reply');
-  if(answer.notice)reply.append(el('small',answer.notice));
+  const {guide,explanation}=answer;
+  if(guide){
+    reply.append(el('span',explanation?'AI 해설 · 근거 기반':'자료 안내','chat-label'),
+      el('p',explanation?.summary??guide.text));
+  }
   for(const {label,topic,fact} of answer.entries){
     const item=el('div',null,'chat-fact');
-    const statement=!fact?'확인 중':topic==='news'?fact.value:
+    const failed=topic==='news' && answer.feedFailed;
+    const statement=failed?'소식 불러오기 오류':!fact?'자료 미확인':topic==='news'?fact.value:
       topic==='units'?'계획 자료에 '+fact.value+'로 기록돼 있어요.':
       topic==='contractor'?'선정 자료에 '+fact.value+'로 기록돼 있어요.':
       '수록 자료에서 확인한 단계는 ‘'+fact.value+'’입니다.';
@@ -65,13 +75,32 @@ export function renderAnswer(question,answer,submit){
       link.href=fact.source_url;link.target='_blank';link.rel='noopener noreferrer';
       item.append(link);
     }else{
-      item.append(el('small','해당 구역에서 출처와 확인일을 갖춘 근거를 찾지 못했어요.'));
+      item.append(el('small',failed?'지금은 공식 소식을 불러올 수 없어요.':
+        topic==='contractor'?'선정 결과를 뒷받침할 공식 근거가 부족해요. 미선정이라는 뜻은 아니에요.':
+        '현재 수록본에 출처와 확인일을 갖춘 근거가 없어요.'));
       const link=el('a',topic==='news'?'공식 소식 목록 보기':'수록 범위 보기');
-      link.href=topic==='news'?'./moatown-data/news/official.json':'./moatown-data/latest.json';
+      link.href=topic==='news'?'./news.html':'./moatown-data/latest.json';
       link.target='_blank';link.rel='noopener noreferrer';item.append(link);
     }
     reply.append(item);
   }
+  if(guide){
+    if(guide.opinion){
+      reply.append(el('span','조건부 전망 · 추정','chat-label'),
+        el('p',explanation?.outlook??'후속 심의나 계획 변경에 따라 일정이 달라질 수 있어요. 현재 자료로 시점을 확정하기는 어려워요.'));
+    }
+    reply.append(el('span','다음에 살펴볼 것','chat-label'),el('p',explanation?.next??guide.next));
+    if(explanation)reply.append(el('small','판단 근거 · '+explanation.basis.map(k=>k==='guide'?guide.label:answer.entries.find(e=>e.topic===k).label).join(' · ')));
+    const link=el('a','문답에서 보기 · '+guide.label);
+    link.href='./qa.html#'+guide.group;
+    link.target='_blank';link.rel='noopener noreferrer';
+    reply.append(link,el('small','문답 확인일 '+guide.reviewed));
+    if(guide.url){
+      const source=el('a','공식 안내 · '+new URL(guide.url).hostname+' ↗');
+      source.href=guide.url;source.target='_blank';source.rel='noopener noreferrer';reply.append(source);
+    }
+  }
+  if(answer.notice)reply.append(el('small',answer.notice));
   turn.append(reply);
   if(answer.followUp){
     const button=el('button','이어서 질문 · '+suggested[answer.followUp],'chat-follow');
@@ -81,7 +110,7 @@ export function renderAnswer(question,answer,submit){
   return turn;
 }
 
-export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,onClose}){
+export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,selectPlace,onClose}){
   const byId=id=>document.getElementById(id);
   const panel=byId('chat-panel'),form=byId('chat-form'),field=byId('chat-question');
   const log=byId('chat-log'),status=byId('chat-status'),scroll=panel.querySelector('.chat-scroll');
@@ -91,12 +120,20 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,o
   byId('chat-mode').textContent=endpoint?'공식 자료 기반':'로컬 모의 응답';
   byId('chat-context').textContent='수록본 '+manifest.snapshot_date+
     (manifest.coverage?.status==='complete'?'':' · 일부 자료만 수록');
-  byId('chat-privacy').textContent=(endpoint?'질문과 선택 ID만 서버에 보내 AI로 답해요.':'이 브라우저에서만 답해요.')+
-    ' 개인정보는 빼 주세요. 닫거나 구역을 바꾸면 대화가 지워져요.';
-  let active,selection;
+  byId('chat-privacy').textContent=(endpoint?'질문·주제·선택 ID만 전송해요. ':'브라우저에서만 답해요. ')+
+    '개인정보는 빼 주세요. 닫거나 구역을 바꾸면 대화가 지워져요.';
+  let active,locating,selection,context,choices=[],pending,composing=false;
+  function stopLocation(){
+    if(locating)locating.disabled=false;
+    locating=null;
+  }
+  function feedback(message='',state='error'){
+    status.textContent=message;
+    status.setAttribute('data-state',state);
+  }
   function clear(){
-    active?.abort();active=null;
-    log.replaceChildren();status.textContent='';field.value='';
+    active?.abort();active=null;stopLocation();context=undefined;choices=[];pending=undefined;
+    log.replaceChildren();feedback();field.value='';composing=false;
     for(const b of buttons)b.disabled=false;
     log.removeAttribute('aria-busy');
     scroll.parentElement.scrollTop=scroll.scrollTop=panel.scrollTop=0;
@@ -108,32 +145,138 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,o
     clear();
     selection=next;
     byId('chat-empty').hidden=Boolean(next);
-    byId('chat-selection').hidden=scroll.hidden=form.hidden=field.disabled=!next;
-    byId('chat-place').textContent=next?[parent.district,parent.name,child?.name].filter(Boolean).join(' · '):'';
+    byId('chat-selection').hidden=!next;
+    scroll.hidden=form.hidden=field.disabled=false;
+    byId('chat-place').textContent=next?[parent.district,parent.name,child?.name].filter(Boolean).join(' · '):'서울 전체';
+    const labels=next?[suggested.stage,suggested.news,'다음 단계는 어떻게 될까요?',suggested.contractor]:
+      ['모아타운이 뭐예요?','내 주변 찾아보기','서울 구역 목록','사업 절차와 전망은?'];
+    prompts.forEach((b,i)=>b.textContent=labels[i]);
+    field.placeholder=next?'이 구역의 절차나 전망을 물어보세요':'구·동 이름이나 질문을 입력하세요';
   }
-  async function submit(question){
-    if(!selection || active || panel.hidden)return;
+  function appendTurn(turn,question){
+    if(log.childElementCount>=5)log.firstElementChild.remove();
+    log.append(turn);
+    if(field.value.trim()===question)field.value='';
+    const area=scroll.parentElement.clientHeight?scroll.parentElement:scroll;
+    area.scrollTop+=turn.getBoundingClientRect().top-area.getBoundingClientRect().top-8;
+  }
+  function action(text,run){
+    const b=el('button',text,'chat-option');
+    b.type='button';b.onclick=run;
+    return b;
+  }
+  function choose(row,intent){
+    if(active || panel.hidden || !row)return;
+    const {town,zone}=row;
+    selectPlace(town.id,zone?.id??null);
+    if(selection?.townId!==town.id || selection.zoneId!==(zone?.id??null))return;
+    choices=[];pending=undefined;
+    if(intent)return submit(intent);
+    feedback('지도로 이동했어요. 추진 단계나 다음 절차를 물어보세요.','info');
+  }
+  function showPlaces(question,rows,intent){
+    choices=rows;
+    const turn=el('section',null,'chat-turn'),reply=el('div',null,'chat-reply');
+    turn.append(el('p',question,'chat-prompt'),reply);
+    if(!rows){
+      reply.append(el('p','위치를 허용하면 이 기기에서만 거리를 계산해요. 대신 구나 동 이름을 입력해도 돼요.'));
+      const locate=action('현재 위치 한 번 사용',()=>{
+        if(active || panel.hidden)return;
+        stopLocation();locating=locate;
+        const fail=()=>{
+          if(locating!==locate)return;
+          stopLocation();
+          feedback('위치를 확인할 수 없어요. “강서구” 또는 “화곡동”처럼 지역을 입력하세요.');
+        };
+        if(!globalThis.navigator?.geolocation)return fail();
+        locate.disabled=true;
+        feedback('위치 허용을 기다리고 있어요…','busy');
+        try{
+          navigator.geolocation.getCurrentPosition(({coords})=>{
+            if(locating!==locate)return;
+            const results=nearby(towns,coords);
+            if(!results.length)return fail();
+            stopLocation();feedback();
+            showPlaces('가까운 대상지',results,intent);
+          },fail,{enableHighAccuracy:false,timeout:8000,maximumAge:0});
+        }catch{fail();}
+      });
+      reply.append(locate);
+    }else{
+      const distance=rows[0].distance!=null;
+      reply.append(el('p',distance?'서울 수록 대상지 중 가까운 순서예요. 대표점까지의 직선거리로, 구역 안이라는 뜻은 아니에요.':
+        '지도 수록본에서 '+rows.length+'곳을 찾았어요. 눌러서 지도로 이동하거나 번호로 골라 주세요.'));
+      let index=0;
+      function more(){
+        for(const row of rows.slice(index,index+5)){
+          const {town,zone}=row;
+          const label=[town.district,town.name,zone?.name].filter(Boolean).join(' · ');
+          const b=action((++index)+'. '+label,()=>choose(row,intent));
+          if(distance)b.append(el('small','약 '+(row.distance/1000).toFixed(1)+' km'));
+          reply.append(b);
+        }
+        if(index<rows.length){
+          const button=action('다음 결과 보기',()=>{button.remove();more();});
+          reply.append(button);
+        }
+      }
+      more();
+      reply.append(el('small','지도 명부 · '+manifest.snapshot_date+' 수록본 · 일부 지역은 빠질 수 있어요.'));
+    }
+    appendTurn(turn,question);
+  }
+  async function submit(raw){
+    if(active || panel.hidden || composing)return;
+    stopLocation();
+    const question=raw.trim(),normalized=question.replace(/\r?\n/g,' '),q=normalized.normalize('NFKC').replace(/\s+/g,'');
+    const input={question:normalized,...selection,explain:true,...(context?{context}:{})};
+    const issue=validateRequest(input);
+    if(issue)return feedback(messages[issue]);
+    feedback();
+    if(blockedQuestion(q))return feedback(messages.topic);
+    if(buttons.includes(document.activeElement))scroll.focus({preventScroll:true});
+    const ordinal=q.match(/^(?:그중)?(?:(\d+)(?:번째|번)?|(첫|두|세|네|다섯)번째)(?:으로|로|볼래|보여줘|선택|이요|요)?[.!?]*$/);
+    if(ordinal && choices?.length){
+      const n=Number(ordinal[1])||['','첫','두','세','네','다섯'].indexOf(ordinal[2]);
+      if(!choices[n-1])return feedback('목록에 있는 번호를 입력하거나 대상지를 눌러 주세요.');
+      return choose(choices[n-1],pending);
+    }
+    const places=findPlaces(q,towns,zones,selection);
+    const topic=guideFor(q,context,!!selection);
+    const intent=opinionQuestion(q)?'이곳의 다음 단계와 전망은?':
+      /시공사|건설사/.test(q)?suggested.contractor:/세대|가구/.test(q)?suggested.units:
+      /소식|공고|입찰/.test(q)?suggested.news:/단계|진행|추진|현황/.test(q)?suggested.stage:undefined;
+    if(places){
+      if(places.rows?.length===0){
+        choices=[];
+        return feedback('수록 명부에서 일치하는 구역을 찾지 못했어요. 구·동 이름이나 상위 대상지로 다시 찾아보세요.');
+      }
+      pending=intent??pending;
+      return showPlaces(question,places.rows,pending);
+    }
+    if(!selection && (/시공사|세대수|최근소식|지금단계|현재단계|이구역|여기단계|진행상황/.test(q) &&
+       !/방법|기준|절차|의미|왜|어떻게|뜻|누가|비교/.test(q))){
+      pending=intent??suggested.stage;
+      return feedback('어느 구역을 볼까요? “화곡동”처럼 구·동 이름을 입력하면 후보를 보여 드릴게요.','info');
+    }
+    if(!topic && !selection)return feedback(messages.topic);
     const controller=active=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),10000);
-    if(buttons.includes(document.activeElement))scroll.focus({preventScroll:true});
     for(const b of buttons)b.disabled=true;
-    status.textContent='공식 자료를 확인하고 있어요…';
+    feedback('질문에 맞는 근거와 설명을 확인하고 있어요…','busy');
     log.setAttribute('aria-busy','true');
     try{
       const official=feed();
       const prepare=createCatalog({manifest,towns,zones,official:official??{source_type:'official',items:[]}});
-      const answer=await askQuestion(prepare,{question,...selection},{endpoint,signal:controller.signal});
+      const answer=await askQuestion(prepare,input,{endpoint,signal:controller.signal});
       if(controller!==active || panel.hidden)return;
-      if(answer.error){status.textContent=[answer.notice,messages[answer.error]].filter(Boolean).join(' ');return;}
-      status.textContent=(!official && answer.entries.some(e=>e.topic==='news'))?'공식 소식을 불러오지 못했어요.':'';
-      const turn=renderAnswer(question,answer,submit);
-      if(log.childElementCount>=5)log.firstElementChild.remove();
-      log.append(turn);
-      if(field.value===question)field.value='';
-      // The body is display:contents except when a short viewport needs one shared scroller.
-      const area=scroll.parentElement.clientHeight?scroll.parentElement:scroll;
-      area.scrollTop+=turn.getBoundingClientRect().top-area.getBoundingClientRect().top-8;
-    }catch{if(active===controller)status.textContent=messages.unavailable;}
+      if(answer.error){feedback([answer.notice,messages[answer.error]].filter(Boolean).join(' '));return;}
+      answer.feedFailed=!official && answer.entries.some(e=>e.topic==='news');
+      feedback(answer.feedFailed?'공식 소식 불러오기 오류예요. 잠시 후 다시 시도하세요.':'');
+      context=answer.guide?.topic;
+      pending=undefined;
+      appendTurn(renderAnswer(question,answer,submit),question);
+    }catch{if(active===controller)feedback(messages.unavailable);}
     finally{
       clearTimeout(timeout);
       if(active===controller){
@@ -144,7 +287,14 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,o
     }
   }
   for(const button of prompts)button.onclick=()=>submit(button.textContent);
-  form.onsubmit=event=>{event.preventDefault();submit(field.value);};
+  form.onsubmit=event=>{event.preventDefault();return submit(field.value);};
+  field.oncompositionstart=()=>{composing=true;};
+  field.oncompositionend=()=>{composing=false;};
+  field.onkeydown=event=>{
+    if(event.key!=='Enter'||event.shiftKey||event.isComposing||composing||event.keyCode===229)return;
+    event.preventDefault();
+    if(!event.repeat)form.requestSubmit();
+  };
   const viewport=globalThis.visualViewport;
   function position(){
     // Some mobile keyboards resize only the visual viewport.
@@ -160,6 +310,7 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,o
     viewport?.removeEventListener('resize',position);
     viewport?.removeEventListener('scroll',position);
     form.onsubmit=panel.onkeydown=byId('chat-close').onclick=byId('chat-find').onclick=null;
+    field.onkeydown=field.oncompositionstart=field.oncompositionend=null;
     for(const button of prompts)button.onclick=null;
     onClose?.();
     if(restoreFocus && opener.isConnected && !opener.hidden)opener.focus({preventScroll:true});

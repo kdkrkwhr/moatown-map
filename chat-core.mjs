@@ -1,6 +1,8 @@
-import {briefBuilder,sourceUrl} from './scripts/context-brief.mjs?v=4d16c846c775';
-import {dayNumber} from './detail-format.mjs?v=4d16c846c775';
-import {projectUrl} from './project-url.mjs?v=4d16c846c775';
+import {briefBuilder,sourceUrl} from './scripts/context-brief.mjs?v=74d5468c64f1';
+import {dayNumber} from './detail-format.mjs?v=74d5468c64f1';
+import {projectUrl} from './project-url.mjs?v=74d5468c64f1';
+
+import {guideFor,hasGuide,blockedQuestion,followQuestion} from './chat-guide.mjs?v=74d5468c64f1';
 
 export const questionLimit=200;
 export const suggested={stage:'지금 어느 단계인가요?',news:'최근 공식 소식은?',units:'계획 세대수는?',contractor:'선정된 시공사는?'};
@@ -13,16 +15,19 @@ export const messages={
   input:'200자 이내로 구역에 관한 질문을 입력해 주세요.',
   privacy:'연락처, 상세 주소, 개인 식별 정보나 비밀값을 빼고 다시 질문해 주세요.',
   selection:'질문과 선택한 구역이 일치하는지 확인해 주세요. 다른 구역은 지도에서 먼저 선택해 주세요.',
-  topic:'선택한 구역의 추진 단계, 공식 소식, 계획 세대수와 시공사를 물어보세요. 예측이나 개인별 판단은 제공하지 않아요.',
-  unavailable:'지금은 답변을 확인하기 어려워요. 지도 상세에서 원자료를 확인해 주세요.',
+  topic:'모아타운 자료로 답하기 어려운 질문이에요. 개인별 투자·법률 판단도 제공하지 않아요. “주민공람이 뭔가요?” 또는 “강서구 구역 찾기”를 물어보세요.',
+  unavailable:'답변을 받지 못했거나 근거가 일치하지 않아요. 잠시 뒤 다시 묻거나 지도 상세에서 확인하세요.',
   limit:'이용 한도에 도달했어요. 나중에 다시 시도해 주세요.'
 };
 
 // Do not collect a transcript, account, address, map position or watch list.
 export function validateRequest(input){
+  const guided=input?.explain===true;
   if(!input || typeof input!=='object' || Array.isArray(input) ||
-    Object.keys(input).some(k=>!['question','townId','zoneId'].includes(k)) ||
-    !validId(input.townId) || (input.zoneId!=null && !validId(input.zoneId)) ||
+    Object.keys(input).some(k=>!['question','townId','zoneId'].includes(k) && !(guided && ['explain','context'].includes(k))) ||
+    (guided && input.context!==undefined && !hasGuide(input.context)) ||
+    (!validId(input.townId) && !(guided && input.townId==null && input.zoneId==null)) ||
+    (input.zoneId!=null && !validId(input.zoneId)) ||
     typeof input.question!=='string' || input.question.length>questionLimit ||
     !input.question.trim() || /[\p{Cc}\p{Cf}\p{Cs}]/u.test(input.question))return 'input';
   const q=compact(input.question);
@@ -92,12 +97,22 @@ export function createCatalog({manifest,towns,zones,official}){
   return function prepare(input){
     const error=validateRequest(input);
     if(error)return {error};
-    const {question,townId,zoneId=null}=input;
+    const {question,townId=null,zoneId=null,explain}=input;
     const town=parents.get(townId),zone=zoneId===null?null:children.get(zoneId);
     const q=compact(question);
+    const guide=explain && guideFor(q,input.context,Boolean(town));
+    if(explain && blockedQuestion(q))return {error:'topic'};
+    if(explain && !townId){
+      if(!guide)return {error:'topic'};
+      return {townId:null,zoneId:null,title:'서울 모아타운',snapshot:manifest.snapshot_date,
+        coverage:manifest.coverage?.status,entries:[],guide};
+    }
     if(!town || (zoneId!==null && zone?.town_id!==townId) || !matchesSelection(q,town,zone,towns,zones))return {error:'selection'};
     const topics=topicsFor(q,zone);
-    if(!topics.length)return {error:'topic'};
+    if(guide && !topics.length && (guide.opinion || followQuestion(q) || guide.topic==='process')){
+      topics.push(({contractor:'contractor',units:'units',news:'news'})[guide.topic]??'stage');
+    }
+    if(!topics.length && !guide)return {error:'topic'};
     const terms=topics.includes('news')?noticeWords.filter(w=>q.includes(w) && !(w==='시공사' && topics.includes('contractor'))):[];
     const make=terms.length?build(notices.filter(i=>typeof i.title==='string' && terms.every(w=>compact(i.title).includes(w)))):brief;
     const b=make(projectUrl(town,zone),'',town,zone);
@@ -111,6 +126,6 @@ export function createCatalog({manifest,towns,zones,official}){
       }else fact=projectFact(zone??town,zone,topic,town);
       return {topic,label,fact:fact??null};
     });
-    return {townId,zoneId,title:b.title,snapshot:b.snapshot_date,coverage:b.coverage,entries};
+    return {townId,zoneId,title:b.title,snapshot:b.snapshot_date,coverage:b.coverage,entries,...(guide?{guide}:{})};
   };
 }
