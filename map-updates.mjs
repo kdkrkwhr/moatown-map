@@ -1,6 +1,6 @@
-import {projectUrl} from './project-url.mjs?v=d21a4fd2d7f9';
-import {sourceLabels} from './news.mjs?v=d21a4fd2d7f9';
-import {dayNumber} from './detail-format.mjs?v=d21a4fd2d7f9';
+import {projectUrl} from './project-url.mjs?v=d8d702ac902f';
+import {sourceLabels} from './news.mjs?v=d8d702ac902f';
+import {dayNumber} from './detail-format.mjs?v=d8d702ac902f';
 
 const el=(tag,text,cls)=>{
   const node=document.createElement(tag);

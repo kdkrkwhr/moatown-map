@@ -27,7 +27,8 @@ test('Pages packages the public allowlist and complete browser module graph in a
   assert.equal(new Set(files).size,files.length);
   assert.deepEqual(files.filter(p=>p.startsWith('scripts/')),['scripts/context-brief.mjs']);
   assert.deepEqual(files.filter(p=>/^(?:server|tests|data|\.git(?:hub)?)\/|\.env|\.sqlite|\.db\b|\.pem|\.key|\.service$|\.timer$/i.test(p)),[]);
-  for(const file of ['app.mjs','chat-widget.mjs','chat-core.mjs','index.html','qa.html','news.html','CNAME','robots.txt',
+  assert.ok(!releaseFiles('server-code').includes('chat-smalltalk.mjs'));
+  for(const file of ['app.mjs','chat-widget.mjs','chat-smalltalk.mjs','chat-core.mjs','index.html','qa.html','news.html','CNAME','robots.txt',
     'sitemap.xml','.nojekyll','styles.css','assets/moatownmap-logo.png','briefs/index.json','briefs/qa.json','briefs/news.json',
     'moatown-data/latest.json',
     'moatown-data/news/official.json','moatown-data/news/media.json','moatown-data/updates/checks.json'])

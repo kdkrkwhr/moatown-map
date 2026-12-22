@@ -12,7 +12,7 @@ const shared=paths('chat-core.mjs chat-guide.mjs scripts/context-brief.mjs detai
 const server=paths('server/chat.mjs server/responses.mjs server/usage.mjs server/catalog.mjs server/sync-data.mjs '+
   'server/systemd/moatown-data-sync.service server/systemd/moatown-data-sync.timer');
 const pages=paths('index.html news.html qa.html styles.css favicon.ico robots.txt sitemap.xml CNAME .nojekyll '+
-  'app.mjs address-reference.mjs buyer-check.mjs chat-widget.mjs chat-places.mjs detail-view.mjs glossary-translator.mjs '+
+  'app.mjs address-reference.mjs buyer-check.mjs chat-widget.mjs chat-smalltalk.mjs chat-places.mjs detail-view.mjs glossary-translator.mjs '+
   'map-engine.mjs map-updates.mjs marker-clusters.mjs news-page.mjs news.mjs pilot-scene.mjs pilot-simulation.mjs '+
   'pilot-viewer.mjs project-search.mjs ui-icons.mjs vendor/earcut-3.0.2/earcut.mjs vendor/earcut-3.0.2/LICENSE.txt '+
   'vendor/turf/boolean-point-in-polygon.mjs vendor/turf/LICENSE.txt '+

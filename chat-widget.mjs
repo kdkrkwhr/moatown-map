@@ -1,6 +1,7 @@
-import {createCatalog,messages,questionLimit,suggested,validateRequest} from './chat-core.mjs?v=d21a4fd2d7f9';
-import {validExplanation,guideFor,blockedQuestion,opinionQuestion,followQuestion} from './chat-guide.mjs?v=d21a4fd2d7f9';
-import {findPlaces,nearby} from './chat-places.mjs?v=d21a4fd2d7f9';
+import {createCatalog,messages,questionLimit,suggested,validateRequest} from './chat-core.mjs?v=d8d702ac902f';
+import {validExplanation,guideFor,blockedQuestion,opinionQuestion,followQuestion} from './chat-guide.mjs?v=d8d702ac902f';
+import {findPlaces,nearby} from './chat-places.mjs?v=d8d702ac902f';
+import {conversationInput} from './chat-smalltalk.mjs?v=d8d702ac902f';
 
 function el(tag,text,cls){
   const node=document.createElement(tag);
@@ -160,11 +161,12 @@ export function withOutlook(answer,prepare,subject){
   return {...answer,entries,outlook};
 }
 
-export function renderAnswer(question,answer,submit){
+export function renderAnswer(question,answer,submit,greeting=false){
   const turn=el('section',null,'chat-turn');
   turn.append(el('p',question,'chat-prompt'));
   if(answer.zoneId)turn.append(el('small',answer.title,'chat-scope'));
   const reply=el('div',null,'chat-reply');
+  if(greeting)reply.append(el('p','안녕하세요! 😊'));
   const {guide,outlook}=answer;
   const explanation=outlook?.limited?null:answer.explanation;
   if(guide && (!outlook || explanation)){
@@ -258,8 +260,8 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
   byId('chat-mode').textContent=endpoint?'공식 자료 기반':'로컬 모의 응답';
   byId('chat-context').textContent='수록본 '+manifest.snapshot_date+
     (manifest.coverage?.status==='complete'?'':' · 일부 자료만 수록');
-  byId('chat-privacy').textContent=(endpoint?'질문·주제·선택 ID만 전송해요. ':'브라우저에서만 답해요. ')+
-    '개인정보는 빼 주세요. 채팅으로 같은 대상지의 다른 구역을 물으면 대화가 이어져요. 닫으면 지워져요.';
+  byId('chat-privacy').textContent=(endpoint?'인사와 도움말은 기기에서 답해요. 그 외엔 질문·주제·선택 ID만 전송해요. ':'브라우저에서만 답해요. ')+
+    '개인정보는 빼 주세요. 닫으면 대화가 지워져요.';
   let active,locating,selection,memory,switchTo,choices=[],pending,composing=false;
   function stopLocation(){
     if(locating)locating.disabled=false;
@@ -305,6 +307,25 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
     const area=scroll.parentElement.clientHeight?scroll.parentElement:scroll;
     area.scrollTop+=turn.getBoundingClientRect().top-area.getBoundingClientRect().top-8;
   }
+  function localReply(question,text,topic){
+    const turn=el('section',null,'chat-turn'),reply=el('div',null,'chat-reply');
+    turn.append(el('p',question,'chat-prompt'),reply);
+    reply.append(el('p',text));
+    const guide=topic && guideFor('더쉽게',topic,Boolean(selection));
+    if(guide){
+      const link=el('a','문답에서 보기 · '+guide.label);
+      link.href='./qa.html#'+guide.group;
+      link.target='_blank';link.rel='noopener noreferrer';
+      reply.append(link,el('small','문답 확인일 '+guide.reviewed));
+    }
+    // Leave the last successful subject and any numbered place choices intact.
+    appendTurn(turn,question);
+  }
+  function outsideScope(question){
+    localReply(question,selection?'여기서는 선택한 곳의 사업 단계와 최근 공고를 살펴볼 수 있어요. 어떤 부분이 궁금하세요?':
+      '저는 서울 모아타운을 안내해 드려요. 관심 있는 동네가 있으면 함께 찾아볼까요?');
+    feedback('“주민공람이 뭐예요?” 또는 “화곡동 찾아줘”처럼 물어보세요.','info');
+  }
   function action(text,run){
     const b=el('button',text,'chat-option');
     b.type='button';b.onclick=run;
@@ -320,14 +341,15 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
     finally{switchTo=undefined;}
     if(selection?.townId!==town.id || selection.zoneId!==(zone?.id??null))return;
     choices=[];pending=undefined;
-    if(intent?.resolved)return send(intent.original,intent.resolved,prior,true);
+    if(intent?.resolved)return send(intent.original,intent.resolved,prior,true,intent.greeting);
     if(intent)return submit(intent);
     feedback('지도로 이동했어요. 추진 단계나 다음 절차를 물어보세요.','info');
   }
-  function showPlaces(question,rows,intent){
+  function showPlaces(question,rows,intent,greeting=false){
     choices=rows;
     const turn=el('section',null,'chat-turn'),reply=el('div',null,'chat-reply');
     turn.append(el('p',question,'chat-prompt'),reply);
+    if(greeting)reply.append(el('p','안녕하세요! 😊'));
     if(!rows){
       reply.append(el('p','위치를 허용하면 이 기기에서만 거리를 계산해요. 대신 구나 동 이름을 입력해도 돼요.'));
       const locate=action('현재 위치 한 번 사용',()=>{
@@ -378,12 +400,19 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
   async function submit(raw){
     if(active || panel.hidden || composing)return;
     stopLocation();
-    const question=raw.trim(),normalized=question.replace(/\r?\n/g,' '),q=normalized.normalize('NFKC').replace(/\s+/g,'');
-    const issue=validateRequest({question:normalized,...selection,explain:true});
+    const question=raw.trim(),original=question.replace(/\r?\n/g,' ');
+    const issue=validateRequest({question:original,...selection,explain:true});
     if(issue)return feedback(messages[issue]);
     feedback();
-    if(blockedQuestion(q))return feedback(messages.topic);
     if(buttons.includes(document.activeElement))scroll.focus({preventScroll:true});
+    const full=original.normalize('NFKC').replace(/\s+/g,'');
+    if(blockedQuestion(full)){
+      if(blockedQuestion(full.replace(/날씨|맛집|로또|주식/g,'')))return feedback(messages.topic);
+      return outsideScope(question);
+    }
+    const {text:normalized,reply,topic,greeting}=conversationInput(original,Boolean(selection),memory);
+    if(reply)return localReply(question,reply,topic);
+    const q=normalized.normalize('NFKC').replace(/\s+/g,'');
     const ordinal=q.match(/^(?:그중)?(?:(\d+)(?:번째|번)?|(첫|두|세|네|다섯)번째)(?:으로|로|볼래|보여줘|선택|이요|요)?[.!?]*$/);
     if(ordinal && choices?.length){
       const n=Number(ordinal[1])||['','첫','두','세','네','다섯'].indexOf(ordinal[2]);
@@ -398,28 +427,28 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       choices=[];pending=intent??suggested.stage;
       return feedback('어느 세부구역을 말씀하시나요? 지도에서 한 곳을 선택하거나 동 이름과 구역 코드를 함께 알려 주세요.','info');
     }
-    const resolved=places?.question?{original:question,resolved:places.question}:undefined;
+    const resolved=places?.question?{original:question,resolved:places.question,greeting}:undefined;
     if(places?.kind==='sibling')return choose(places.row,resolved,true);
-    if(places?.kind==='current')return send(question,places.question??normalized,memory,true);
+    if(places?.kind==='current')return send(question,places.question??normalized,memory,true,greeting);
     if(places){
       if(places.rows?.length===0){
         choices=[];pending=undefined;
         return feedback('수록 명부에서 일치하는 구역을 찾지 못했어요. 구·동 이름이나 상위 대상지로 다시 찾아보세요.');
       }
       pending=resolved??intent??(typeof pending==='string'?pending:undefined)??(places.rows?.some(r=>r.zone)?suggested.stage:undefined);
-      return showPlaces(question,places.rows,pending);
+      return showPlaces(question,places.rows,pending,greeting);
     }
     if(!selection && (/시공사|세대수|최근소식|지금단계|현재단계|이구역|여기단계|진행상황/.test(q) &&
        !/방법|기준|절차|의미|왜|어떻게|뜻|누가|비교/.test(q))){
       pending=intent??suggested.stage;
       return feedback('어느 구역을 볼까요? “화곡동”처럼 구·동 이름을 입력하면 후보를 보여 드릴게요.','info');
     }
-    return send(question,normalized,memory,false);
+    return send(question,normalized,memory,false,greeting);
   }
-  async function send(question,text,previous,targeted){
+  async function send(question,text,previous,targeted,greeting){
     const plan=planTurn(text,previous,targeted);
     const input={question:plan.question,...selection,explain:true,...(plan.context?{context:plan.context}:{})};
-    if(!selection && !guideFor(plan.question.replace(/\s+/g,''),plan.context,false))return feedback(messages.topic);
+    if(!selection && !guideFor(plan.question.replace(/\s+/g,''),plan.context,false))return outsideScope(question);
     choices=[];pending=undefined;
     const controller=active=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),10000);
@@ -431,6 +460,7 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       const prepare=createCatalog({manifest,towns,zones,official:official??{source_type:'official',items:[]}});
       const answer=await askQuestion(prepare,input,{endpoint,signal:controller.signal});
       if(controller!==active || panel.hidden)return;
+      if(answer.error==='topic')return outsideScope(question);
       if(answer.error){feedback([answer.notice,messages[answer.error]].filter(Boolean).join(' '));return;}
       const display=withOutlook(answer,prepare,plan.subject);
       const hasNews=display.entries.some(e=>e.topic==='news');
@@ -439,7 +469,7 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       feedback(display.feedFailed?'공식 소식 불러오기 오류예요. 잠시 후 다시 시도하세요.':'');
       const topic=answer.guide?.topic;
       memory={topic,subject:plan.subject??byTopic[topic],opinion:answer.guide?.opinion};
-      appendTurn(renderAnswer(question,display,submit),question);
+      appendTurn(renderAnswer(question,display,submit,greeting),question);
     }catch{if(active===controller)feedback(messages.unavailable);}
     finally{
       clearTimeout(timeout);

@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createCatalog,validateRequest} from '../chat-core.mjs';
 import {askQuestion,endpointFor,openChat,planTurn,withOutlook} from '../chat-widget.mjs';
 import {findPlaces as locate} from '../chat-places.mjs';
+import {conversationInput} from '../chat-smalltalk.mjs';
 
 const url='https://www.seoul.go.kr/notice?id=7';
 const proof={source_url:url,source_as_of:'2026-10',checked_on:'2026-11-02'};
@@ -295,6 +296,34 @@ test('outlook combines verified stage and exact-scope news without using headlin
   assert.match(missing.outlook.limited,/확인되지 않아/);
   assert.throws(()=>withOutlook(first,()=>({...first,zoneId:'c'})),/Mismatched/);
 });
+test('whole casual turns accept Korean spacing, common typos and short forms',()=>{
+  const groups=[
+    [/안녕하세요/,['안녕','안녕하세요! 😊','안녕하세요 ㅎㅎ','안 녕','안뇽~','안녕하새요','안녕하세여','안녕하세요 반가워요','ㅎㅇ','ㅎㅇㅎㅇ','하이','Hello!']],
+    [/모아타운맵 AI/,['넌 누구야?','너는 뭐야','이름이 뭐예요?','자기소개 해줘']],
+    [/동네 찾기/,['뭐 할 수 있어?','너 뭐해','뭘 물어보면 돼?','사용법','도와줘','도움말','어떻게 써?']],
+    [/도움이/,['고마워','감사합니다!','고마워요 ㅎㅎ','ㄱㅅ','땡큐']],
+    [/편하게/,['ㅋㅋㅋ','ㅎㅎ','ㅎㅎㅎㅋㅋ']],
+    [/신월동/,['잘 모르겠어','이해가 안 돼요','쉽게 설명해줘']]
+  ];
+  for(const [pattern,cases] of groups)for(const q of cases)assert.match(conversationInput(q,false).reply,pattern,q);
+  assert.match(conversationInput('안녕',true).reply,/보고 계신 구역/);
+  assert.match(conversationInput('잘 모르겠어',true,{topic:'contractor'}).reply,/입찰/);
+  assert.match(conversationInput('잘 모르겠어',true,{subject:'착공',topic:'process'}).reply,/공사를 시작/);
+});
+test('mixed questions retain place names, short codes and intent after the salutation',()=>{
+  for(const [original,clean] of [
+    ['안녕, 신월동은 어떻게 될까?','신월동은 어떻게 될까?'],
+    ['안녕하세요! 주민공람은 뭐예요?','주민공람은 뭐예요?'],
+    ['ㅎㅇ 그럼 A-3구역은?','그럼 A-3구역은?'],
+    ['안녕동에서 찾아줘','안녕동에서 찾아줘'],['하이원 근처','하이원 근처'],
+    ['시공사 선정 여부 알려줘 ㅋㅋ','시공사 선정 여부 알려줘 ㅋㅋ'],
+    ['모아타운이 뭐야?','모아타운이 뭐야?']
+  ]){
+    const parsed=conversationInput(original,false);
+    assert.equal(parsed.text,clean);
+    assert.equal(parsed.reply,undefined);
+  }
+});
 test('the map chat follows selection, rejects stale replies and clears on Escape without trapping focus',async t=>{
   class Element{
     constructor(){this.children=[];this.value='';this.attrs={};}
@@ -462,4 +491,58 @@ test('the map chat follows selection, rejects stale replies and clears on Escape
   release(Response.json(createCatalog(data)({...input,question:'단계'})));
   await pendingClose;
   assert.equal(log.children.length,0);
+
+  await t.test('local replies preserve choices, subject and safety with a configured endpoint',async()=>{
+    const calls=[];
+    globalThis.fetch=async(_,options)=>{
+      const request=JSON.parse(options.body);
+      calls.push(request);
+      return Response.json(prepare(request));
+    };
+    chat=show();
+    const submitText=async text=>{
+      field.value=text;
+      await form.onsubmit(enter);
+      return textOf(log.children.at(-1));
+    };
+    const status=get('chat-status');
+    for(const text of ['안녕','ㅎㅇ','넌 누구야?','뭐 할 수 있어?','잘 모르겠어','고마워','ㅋㅋㅋ']){
+      const reply=await submitText(text);
+      assert.doesNotMatch(reply,/투자|법률|미확인/);
+      assert.equal(status.textContent,'');
+      assert.equal(field.value,'');
+    }
+    assert.equal(calls.length,0);
+    assert.equal(requested,1);
+    assert.match(await submitText('안녕, 예시동은 어떻게 될까?'),/지도 수록본에서 1곳/);
+    await submitText('고마워!');
+    assert.equal(calls.length,0);
+    await submitText('1번');
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].townId,'a');
+    assert.match(calls[0].question,/전망/);
+    chat.setSelection(town,zone);
+    assert.match(await submitText('안녕하세요, 시공사는?'),/자료 미확인/);
+    assert.equal(calls[1].question,'시공사는?');
+    assert.match(await submitText('잘 모르겠어'),/입찰/);
+    assert.match(await submitText('안뇽'),/보고 계신 구역/);
+    await submitText('고마워요');
+    assert.equal(calls.length,2);
+    await submitText('안녕, 그럼 2구역은?');
+    assert.equal(calls[2].zoneId,'c');
+    assert.match(calls[2].question,/시공사/);
+    assert.doesNotMatch(calls[2].question,/안녕|고마워/);
+    assert.match(await submitText('오늘 날씨 어때?'),/선택한 곳/);
+    assert.equal(status.attrs['data-state'],'info');
+    assert.doesNotMatch(status.textContent,/투자|법률/);
+    const last=log.children.at(-1);
+    await submitText('안녕, 연락처는 example@example.invalid');
+    assert.match(status.textContent,/연락처/);
+    assert.equal(log.children.at(-1),last);
+    await submitText('안녕, 투자추천 해줘');
+    assert.match(status.textContent,/투자/);
+    assert.equal(calls.length,3);
+    get('chat-close').onclick();
+    assert.equal(log.children.length,0);
+  });
 });
