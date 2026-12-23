@@ -60,7 +60,11 @@ test('every published HTML has one reachable JSON for its canonical, without run
     if(path==='/' || path.startsWith('/towns/')){
       const endpoints=[...head.matchAll(/<meta name="moatown-chat-endpoint" content="([^"]*)">/g)];
       assert.deepEqual(endpoints.map(m=>m[1]),['https://chat.moatownmap.com/api/chat'],url);
-      assert.match(html,/id="chat-toggle"[^>]*aria-expanded="false"[^>]*>\s*<img src="\/assets\/moatownmap-logo\.png"/,url);
+      const mascot=html.match(/id="chat-toggle"[^>]*aria-expanded="false"[^>]*>\s*<img src="([^"]+)"/);
+      assert.ok(mascot,url);
+      const icon=new URL(mascot[1],new URL(head.match(/<base href="([^"]+)"/)?.[1]??response.url,response.url));
+      assert.equal(icon.href,host+'/assets/chat-mascot.webp'+icon.search,url);
+      assert.match(icon.search,/^\?v=[0-9a-f]{12}$/,url);
       assert.doesNotMatch(html,/지도 범례|레이어·범례/,url);
       assert.match(html,/id="chat-panel"/,url);
     }

@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createCatalog,validateRequest} from '../chat-core.mjs';
+import {createMapCatalog} from '../chat-notices.mjs';
+import {validExplanation} from '../chat-guide.mjs';
 import {askQuestion,endpointFor,openChat,planTurn,withOutlook} from '../chat-widget.mjs';
 import {findPlaces as locate} from '../chat-places.mjs';
 import {conversationInput} from '../chat-smalltalk.mjs';
@@ -124,6 +126,108 @@ test('offline is default and the client never renders a substituted citation, sc
   assert.equal((await call(r=>r.entries.reverse())).entries[0].topic,'news');
   assert.equal((await askQuestion(prepare,input,{endpoint,post:async()=>new Response(null,{status:429})})).error,'limit');
 });
+const changeQuestion='2026년 관리계획 변경고시에서 무엇이 바뀌었나요?';
+const gazette='https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260520112133_47006.pdf';
+function noticeFixture(){
+  const read=file=>JSON.parse(readFileSync(new URL('../moatown-data/snapshots/'+file,import.meta.url),'utf8'));
+  const towns=read('2026-12-18/towns.json').filter(t=>['화곡동 1087','화곡동 354','사당동 202-29'].includes(t.name));
+  const zones=read('2026-12-19/zones.json').filter(z=>towns.some(t=>t.id===z.town_id));
+  return {...fixture(),towns,zones,official:{source_type:'official',items:[]}};
+}
+const hInput={townId:'mt-202603-public-001',zoneId:null,explain:true,question:changeQuestion};
+
+test('Hwagok 1087 answers the 2026 amendment locally and keeps the 2023 approval as separate stage proof',async()=>{
+  const data=noticeFixture(),prepare=createMapCatalog(data);
+  const old=createCatalog(data)(hInput);
+  assert.equal(old.entries[0].fact.source_as_of,'2023-12-28');
+  assert.equal(validExplanation({summary:'2026년 5월 21일에 변경고시가 있었어요.',next:'원문 확인',outlook:'',basis:['stage','guide']},old),false);
+  let calls=0;
+  const ask=question=>askQuestion(prepare,{...hInput,question},{endpoint:'https://mock.invalid/api/chat',post:()=>{calls++;}});
+  for(const q of [changeQuestion,'2026년 관리계획 변경고시의 내용이 뭔가요?','2026년 5월 21일 변경 고시 내용은?','2026-05-21 관리계획 고시','최근 변경 고시 보여줘',
+    planTurn('제2026-282호').question,planTurn('2026년에는 뭐가 바뀌었어?').question]){
+    const a=await ask(q);
+    assert.ok(a.localOnly,q);
+    const n=a.plan.record;
+    assert.equal(n.number,'서울특별시 고시 제2026-282호');
+    assert.deepEqual([n.site,n.date,n.checked,n.url],['화곡1동 1087','2026-05-21','2026-11-25',gazette+'#page=157']);
+    assert.match(n.review.summary,/사업성 보정계수.*용적률 완화/);
+    assert.match(n.review.summary,/면적과 관계도면은 바뀌지/);
+    assert.match(n.review.detail,/확정.*달라졌다고 볼 수는 없어요/);
+    assert.deepEqual([n.review.rule,n.review.conditions],[gazette+'#page=159',gazette+'#page=160']);
+    assert.deepEqual(a.entries,[]);
+  }
+  const stage=await ask('지금 어느 단계인가요?');
+  assert.deepEqual(stage.entries,old.entries);
+  assert.equal(stage.plan.record.date,'2026-05-21');
+  assert.equal((await ask('2023년 최초 승인고시')).plan.record.date,'2023-12-28');
+  for(const q of ['2025년 변경고시','2026년 5월 22일 관리계획 고시','5월 20일 변경고시','2026-06 변경고시','제2026-281호 관리계획 변경고시']){
+    assert.equal((await ask(q)).plan.record,undefined,q);
+  }
+  assert.equal(calls,0);
+});
+
+test('notice scope, provenance, calendar and exact reviewed document are required',()=>{
+  const data=noticeFixture(),prepare=createMapCatalog(data);
+  const h=data.towns.find(t=>t.id===hInput.townId);
+  const other=data.towns.find(t=>t.name==='사당동 202-29');
+  const zone=data.zones.find(z=>z.town_id===h.id);
+  const n=h.management_plan_notices.find(n=>n.notice_kind==='변경');
+  assert.equal(prepare({...hInput,question:'화곡동 354 '+changeQuestion}).error,'selection');
+  assert.equal(prepare({...hInput,townId:other.id,zoneId:zone.id}).error,'selection');
+  assert.equal(prepare({...hInput,zoneId:zone.id}).plan.town,h.name);
+  assert.equal(prepare({...hInput,zoneId:zone.id,question:'현재 단계'}).plan,undefined);
+  const sameDay=prepare({...hInput,townId:other.id}).plan.record;
+  assert.equal(sameDay.date,n.notice_date);
+  assert.notEqual(sameDay.url,n.notice_url);
+  assert.equal(sameDay.review,undefined);
+  for(const fields of [{site:'화곡동 1087-1'},{town_id:other.id},{zone_id:zone.id},{source_type:'media'},
+      {notice_url:'javascript:alert(1)'},{notice_url:'https://seoul.go.kr.example.invalid/news'},{notice_url:''},
+      {checked_on:''},{checked_on:'2026-02-30'},{checked_on:'2026-05-20'},{checked_on:'2027-01-01'},
+      {notice_date:'2026-04-31'},{notice_number:''}]){
+    h.management_plan_notices=[{...n,...fields}];
+    assert.equal(prepare(hInput).plan.record,undefined,JSON.stringify(fields));
+  }
+  const later={...n,notice_date:'2026-11-01',notice_number:'서울특별시 고시 제2026-999호',notice_url:url};
+  h.management_plan_notices=[later,n];
+  assert.equal(prepare(hInput).plan.record.url,url);
+  assert.equal(prepare(hInput).plan.record.review,undefined);
+  assert.equal(prepare({...hInput,question:'2026년 5월 변경고시'}).plan.record.url,n.notice_url);
+  assert.equal(prepare({...hInput,question:'2026년 5월 변경고시'}).plan.olderChange,true);
+  h.management_plan_notices=[n];
+  h.field_evidence.management_plan_notices.source_url=url;
+  assert.equal(prepare(hInput).plan.record.review,undefined);
+  delete h.field_evidence.management_plan_notices;
+  assert.equal(prepare(hInput).plan.record.review,undefined);
+});
+
+test('failure and rate limits expose only local references and never trigger a retry',async()=>{
+  const data=noticeFixture(),prepare=createMapCatalog(data);
+  const q={...hInput,question:'2026년 관리계획 변경고시의 영향과 전망은?'};
+  const expected=createCatalog(data)(q);
+  const endpoint='https://mock.invalid/api/chat';
+  const forged='https://example.invalid/unverified';
+  for(const [error,respond] of [
+    ['limit',()=>new Response(null,{status:429})],['unavailable',()=>new Response(null,{status:503})],
+    ['unavailable',()=>new Response('{')],['unavailable',()=>{throw Error('timeout');}],
+    ['unavailable',()=>Response.json({...expected,snapshot:'2025-01-01'})],
+    ['unavailable',()=>Response.json({...expected,entries:[{topic:'stage',fact:{source_url:forged}}]})],
+    ['unavailable',()=>Response.json({...expected,explanation:{summary:forged,basis:['stage'],next:'확인',outlook:''}})]
+  ]){
+    let calls=0;
+    const reply=await askQuestion(prepare,q,{endpoint,post:()=>{calls++;return respond();}});
+    assert.equal(calls,1);
+    assert.equal(reply.error,error);
+    assert.equal(reply.fallback.plan.record.url,gazette+'#page=157');
+    assert.equal(reply.fallback.entries[0].fact.source_as_of,'2023-12-28');
+    assert.ok(!JSON.stringify(reply).includes(forged));
+  }
+  let sent;
+  const ok=await askQuestion(prepare,q,{endpoint,post:(_,options)=>{sent=JSON.parse(options.body);return Response.json(expected);}});
+  assert.deepEqual(sent,q);
+  assert.equal(ok.plan.record.date,'2026-05-21');
+  assert.deepEqual(ok.entries,expected.entries);
+});
+
 test('local area matching and distance sorting preserve town/zone identity',async()=>{
   const {findPlaces,nearby}=await import('../chat-places.mjs');
   const read=p=>JSON.parse(readFileSync(new URL('../moatown-data/'+p,import.meta.url),'utf8'));
@@ -173,7 +277,11 @@ test('the map launcher opens a non-modal panel independent of detail and mobile 
   assert.match(map,/<button [^>]*id="chat-toggle"[^>]*aria-controls="chat-panel"[^>]*aria-expanded="false"/);
   const launcher=map.match(/<button [^>]*id="chat-toggle"[\s\S]*?<\/button>/)[0];
   assert.match(launcher,/title="모아타운 AI 챗봇 열기"/);
-  assert.match(launcher,/<img src="\/assets\/moatownmap-logo\.png"[^>]*alt=""/);
+  const mascot=launcher.match(/<img src="(\.\/assets\/chat-mascot\.webp\?v=[0-9a-f]{12})"[^>]*alt=""/);
+  assert.ok(mascot);
+  assert.match(launcher,/<span class="chat-invite">AI에게 묻기<\/span>/);
+  assert.ok(map.includes('<img class="chat-mark" src="'+mascot[1]+'"'));
+  assert.match(html,/class="brand-mark" src="\/assets\/moatownmap-logo\.png"/);
   assert.match(launcher,/<span class="sr-only">모아타운 AI 챗봇 열기<\/span>/);
   assert.doesNotMatch(launcher,/data-tool-icon/);
   assert.match(html,/id="layer-open"[^>]*aria-controls="layer-dialog"/);
@@ -192,6 +300,7 @@ test('the map launcher opens a non-modal panel independent of detail and mobile 
   assert.match(read('app.mjs'),/await import\('\.\/chat-widget\.mjs/);
   assert.match(read('app.mjs'),/chat\?\.setSelection/);
   assert.match(read('styles.css'),/#chat-toggle\s*\{[^}]*bottom:/);
+  assert.match(read('styles.css'),/#chat-toggle\.beside-layers\s*\{[^}]*flex-direction:row-reverse/);
   assert.doesNotMatch(read('chat-widget.mjs'),/localStorage|sessionStorage|innerHTML|OPENAI_API_KEY/);
 });
 
@@ -544,5 +653,43 @@ test('the map chat follows selection, rejects stale replies and clears on Escape
     assert.equal(calls.length,3);
     get('chat-close').onclick();
     assert.equal(log.children.length,0);
+  });
+  await t.test('chat shows the selected notice, its primary links and offline guidance after an AI failure',async()=>{
+    Object.assign(data,noticeFixture());
+    const h=data.towns.find(t=>t.id===hInput.townId);
+    let calls=0;
+    globalThis.fetch=async()=>new Response(null,{status:++calls===1?503:429});
+    chat=show();
+    const status=get('chat-status');
+    const links=n=>[...(n.href?[n.href]:[]),...n.children.flatMap(links)];
+    const submit=async q=>{
+      field.value=q;
+      await form.onsubmit(enter);
+      return textOf(log.children.at(-1));
+    };
+    field.value=changeQuestion;
+    await form.onsubmit(enter);
+    assert.match(status.textContent,/어느 대상지/);
+    await submit('화곡동 1087');
+    const selected=await submit('1번');
+    assert.match(selected,/제2026-282호.*확인일 2026-11-25.*보정계수/);
+    assert.deepEqual(links(log.children.at(-1)),[157,159,160].map(p=>gazette+'#page='+p));
+    assert.match(await submit(changeQuestion),/2026-05-21 관리계획 변경고시/);
+    assert.match(await submit('그럼 무엇이 바뀌었어?'),/면적과 관계도면/);
+    assert.match(await submit('화곡동 1087 2026년 변경고시 내용'),/용적률 완화/);
+    assert.match(await submit('지금 어느 단계인가요?'),/2023-12-28.*2026-05-21.*사업 단계 진전은 별개/);
+    assert.match(await submit('그럼 뭐가 달라졌나요?'),/사업성 보정계수/);
+    assert.match(await submit('2025년 변경고시'),/자료 미확인/);
+    assert.deepEqual(links(log.children.at(-1)),[]);
+    assert.equal(calls,0);
+    for(const reason of [/서버에서 AI 응답을 받지 못했어요/,/이용 한도/]){
+      assert.match(await submit('관리계획 변경고시 이후 전망은?'),/지도 수록 자료.*2026-05-21/);
+      assert.match(status.textContent,reason);
+      assert.ok(links(log.children.at(-1)).includes(gazette+'#page=157'));
+    }
+    chat.setSelection(h,data.zones.find(z=>z.town_id===h.id));
+    assert.match(await submit(changeQuestion),/상위 대상지.*세부구역의 단계나 계획 변경을 판단할 수는 없어요/);
+    assert.equal(calls,2);
+    get('chat-close').onclick();
   });
 });

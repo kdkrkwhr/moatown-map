@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {filterTowns,resolveSelection,pointLatLng,loadSnapshot,zoneStage,elapsedMonths} from '../app.mjs';
+import {filterTowns,projectRows,resolveSelection,pointLatLng,loadSnapshot,zoneStage,elapsedMonths} from '../app.mjs';
 const read=u=>JSON.parse(fs.readFileSync(new URL(u,import.meta.url),'utf8'));
 test('the stage legend covers every published zone stage and keeps missing values distinct',()=>{
   const manifest=read('../moatown-data/latest.json');
@@ -61,6 +61,96 @@ test('no-coordinate towns remain discoverable, combined with district filter',()
   assert.ok(filterTowns(towns,town.name.replaceAll(' ',''),town.district).includes(town));
   assert.equal(filterTowns(towns,town.name,'없는구').length,0);
 });
+test('a list district leaves map projects and matching child zones in other districts available',()=>{
+  const towns=[{id:'a',district:'강서구',name:'화곡동 1087'},{id:'b',district:'양천구',name:'신월동 173'}];
+  const groups=new Map(towns.map(t=>[t.id,[{id:t.id+'1',name:'1구역',stage:'착공'},{id:t.id+'2',name:'2구역',stage:'조합설립인가'}]]));
+  const run=filters=>projectRows(towns,groups,[],{district:'강서구',...filters});
+  const all=run({});
+  assert.deepEqual(all.rows.map(r=>r.town.id),['a']);
+  assert.deepEqual(all.mapRows.map(r=>r.town.id),['a','b']);
+  const stages=run({query:'착공'});
+  assert.deepEqual(stages.rows.map(r=>r.zone.id),['a1']);
+  assert.deepEqual(stages.mapRows.map(r=>r.zone.id),['a1','b1']);
+  const outside=run({query:'신월동'});
+  assert.equal(outside.rows.length,0);
+  assert.deepEqual(outside.mapRows.map(r=>r.town.id),['b']);
+  const archived=towns.map(t=>({district:t.district,name_raw:t.name}));
+  const canceled=projectRows(towns,groups,archived,{district:'양천구',plan:'canceled'});
+  assert.deepEqual(canceled.rows,[{excluded:archived[1]}]);
+  assert.ok(canceled.mapRows.every(row=>!row.town));
+});
+
+test('single and clustered district markers zoom without narrowing the map or selecting a project',async t=>{
+  const {createProjectMap}=await import('../map-engine.mjs');
+  const rect={left:0,top:0,width:32,height:24,right:32,bottom:24};
+  function element(){
+    return {classList:{toggle(){},contains(){return false;}},dataset:{},children:[],style:{},hidden:true,
+      append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},remove(){},
+      setAttribute(){},addEventListener(name,fn){this[name]=fn;},querySelector:s=>s==='.dialog-head button'?element():null,
+      getBoundingClientRect:()=>rect,cloneNode:element,showModal(){this.open=true;},close(){this.open=false;}};
+  }
+  const nodes={},get=id=>nodes[id]??=element();
+  for(const id of ['explorer','map-search-dock'])get(id).getBoundingClientRect=()=>({width:0,height:0,right:0,bottom:0});
+  const container={...element(),clientHeight:600,parentElement:element(),
+    getBoundingClientRect:()=>({...rect,width:800,height:600,right:800,bottom:600})};
+  const names=['강서구','양천구','구로구'];
+  const towns=names.map((district,i)=>({district,id:String(i),name:'대상지'+i,
+    representative_point:{type:'Point',coordinates:[100+i*160,200]}}));
+  const features=names.map((name,i)=>({properties:{name,kind:'label'},geometry:{coordinates:[i?350:100,120]}}));
+  for(const key of ['document','location','ResizeObserver','fetch']){
+    const old=Object.getOwnPropertyDescriptor(globalThis,key);
+    t.after(()=>{if(old)Object.defineProperty(globalThis,key,old);else delete globalThis[key];});
+  }
+  globalThis.document={getElementById:get,createElement:element,querySelectorAll:()=>[],addEventListener(){}};
+  globalThis.location={search:''};
+  globalThis.ResizeObserver=class{observe(){}};
+  globalThis.fetch=async()=>({ok:true,json:async()=>({features})});
+  const markers=[],fits=[];
+  let zoom=11;
+  class Point{constructor(x,y){this.x=x;this.y=y;}}
+  const sdk={
+    Point,Size:Point,LatLng:class extends Point{constructor(lat,lng){super(lng,lat);}},
+    Map:class{
+      getZoom(){return zoom;}setZoom(z){zoom=z;}setMapTypeId(){}
+      getSize(){return {width:800,height:600};}getProjection(){return {fromCoordToOffset:p=>p};}
+      fitBounds(points){fits.push(points.map(p=>p.x));zoom=12;}
+    },
+    Marker:class{
+      constructor(props){Object.assign(this,props);markers.push(this);}
+      getMap(){return this.map;}setMap(map){this.map=map;}getIcon(){return this.icon;}
+      getPosition(){return this.position;}setPosition(p){this.position=p;}
+    },
+    MapTypeId:{},CadastralLayer:class{setMap(){}},
+    Event:{addListener(obj,name,fn){obj[name]=fn;},removeListener(){}}
+  };
+  const rows=towns.map(town=>({town})),ids=new Set(towns.map(t=>t.id));
+  const map=createProjectMap(sdk,container,{townById:new Map(towns.map(t=>[t.id,t])),zoneById:new Map(),
+    boundaries:{features:[]},districtCounts:new Map(names.map(n=>[n,1])),districtStages:new Map(),
+    select:()=>assert.fail('Unexpected project selection'),
+    view:()=>({current:{},rows,visible:ids,townHits:ids,visibleZones:new Set(),filtered:false})});
+  await new Promise(resolve=>setImmediate(resolve));
+  const pin=cls=>markers.find(m=>m.map && m.icon.content.className===cls);
+  const check=(x)=>{
+    assert.deepEqual(fits.at(-1),[x]);
+    assert.ok(zoom>12);
+    map.render();
+    assert.deepEqual(markers.filter(m=>m.map).map(m=>m.title),towns.map(t=>t.name));
+  };
+  pin('district-label').click({});
+  check(100);
+  zoom=11;map.render();
+  pin('map-cluster').click({});
+  const member=get('cluster-members').children.map(li=>li.children[0]).find(btn=>btn.children[0].textContent==='양천구');
+  member.onclick();
+  check(260);
+  zoom=11;map.render();
+  const before=fits.length;
+  get('measure').click();
+  pin('district-label').click({});
+  assert.equal(fits.length,before);
+  assert.match(get('measure-status').textContent,/도착점/);
+});
+
 test('deep link rejects a zone assigned to another town, yet supports zone alone',()=>{
   const map=new Map([['a',{id:'a'}],['b',{id:'b'}]]);
   const zones=new Map([['z',{id:'z',town_id:'a'}]]);

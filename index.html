@@ -20,8 +20,8 @@
   <meta property="og:image" content="https://moatownmap.com/assets/seoul-panorama.webp">
   <meta property="og:image:alt" content="서울 시가지 전경">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="stylesheet" href="./styles.css?v=d8d702ac902f">
-  <script type="module" src="./app.mjs?v=d8d702ac902f"></script>
+  <link rel="stylesheet" href="./styles.css?v=baadd0263a56">
+  <script type="module" src="./app.mjs?v=baadd0263a56"></script>
 </head>
 <body data-loading="true">
 <a class="skip" href="#explorer">대상지 탐색으로 바로가기</a>
@@ -85,7 +85,7 @@
           <div class="search-line"><label class="search-box"><span data-tool-icon="search"></span><span class="sr-only">주소·구역명·사업 단계·시공사 검색</span><input id="search-input" type="search" placeholder="주소, 구역명, 단계, 시공사" autocomplete="off" enterkeyhint="search"></label>
             <button type="button" id="contractor-toggle" aria-pressed="false" aria-controls="contractor-tools town-list" disabled>시공사 현황</button>
           </div>
-          <div class="filter-row"><label class="sr-only" for="district-filter">자치구</label><select id="district-filter"><option value="">서울 전체</option></select>
+          <div class="filter-row"><label class="sr-only" for="district-filter">목록 자치구</label><select id="district-filter" title="선택한 구로 이동하고 목록만 좁힙니다. 지도에는 다른 구도 표시됩니다."><option value="">서울 전체</option></select>
             <details class="stage-filters" id="stage-filter-box"><summary><span data-tool-icon="filter"></span><span id="filter-label">사업 단계</span></summary>
               <div class="filter-menu">
                 <fieldset><legend>대상지 관리계획</legend><div id="plan-chips" class="filter-chips"></div></fieldset>
@@ -138,12 +138,13 @@
       <button type="button" id="address-recheck">다른 주소 확인</button>
     </aside>
     <button type="button" id="chat-toggle" aria-controls="chat-panel" aria-expanded="false" title="모아타운 AI 챗봇 열기" hidden>
-      <img src="/assets/moatownmap-logo.png" width="60" height="60" alt="">
+      <img src="./assets/chat-mascot.webp?v=5d686339dbf6" width="76" height="76" alt="" draggable="false">
+      <span class="chat-invite">AI에게 묻기</span>
       <span class="sr-only">모아타운 AI 챗봇 열기</span>
     </button>
     <section id="chat-panel" aria-labelledby="chat-heading" aria-describedby="chat-place" tabindex="-1" hidden>
       <header class="chat-head">
-        <span class="chat-mark"><span data-tool-icon="chat"></span></span>
+        <img class="chat-mark" src="./assets/chat-mascot.webp?v=5d686339dbf6" width="36" height="36" alt="">
         <h2 id="chat-heading">모아타운 AI</h2>
         <span id="chat-mode"></span>
         <button type="button" id="chat-close" aria-label="채팅 닫기" title="채팅 닫기"><span data-tool-icon="close"></span></button>

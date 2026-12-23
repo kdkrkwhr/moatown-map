@@ -1,8 +1,8 @@
-import {briefBuilder,sourceUrl} from './scripts/context-brief.mjs?v=d8d702ac902f';
-import {dayNumber} from './detail-format.mjs?v=d8d702ac902f';
-import {projectUrl} from './project-url.mjs?v=d8d702ac902f';
+import {briefBuilder,sourceUrl} from './scripts/context-brief.mjs?v=baadd0263a56';
+import {dayNumber} from './detail-format.mjs?v=baadd0263a56';
+import {projectUrl} from './project-url.mjs?v=baadd0263a56';
 
-import {guideFor,hasGuide,blockedQuestion,followQuestion} from './chat-guide.mjs?v=d8d702ac902f';
+import {guideFor,hasGuide,blockedQuestion,followQuestion} from './chat-guide.mjs?v=baadd0263a56';
 
 export const questionLimit=200;
 export const suggested={stage:'지금 어느 단계인가요?',news:'최근 공식 소식은?',units:'계획 세대수는?',contractor:'선정된 시공사는?'};

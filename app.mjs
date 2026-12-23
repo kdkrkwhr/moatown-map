@@ -1,17 +1,17 @@
-import {makeCheckCard} from './buyer-check.mjs?v=d8d702ac902f';
-import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=d8d702ac902f';
-import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=d8d702ac902f';
-import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=d8d702ac902f';
-import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=d8d702ac902f';
+import {makeCheckCard} from './buyer-check.mjs?v=baadd0263a56';
+import {mountWatches,renderPublication,loadCheckRuns} from './map-updates.mjs?v=baadd0263a56';
+import {projectUrl,renderProjectDetail,showUnplacedProgram,procedureScheduleLine} from './detail-view.mjs?v=baadd0263a56';
+import {durationSamples,elapsedMonths,formatValue,projectMetadata,contractorProcedure,procedureParticipants,procedureSchedule} from './detail-format.mjs?v=baadd0263a56';
+import {briefPath,projectParams,setProjectPath} from './project-url.mjs?v=baadd0263a56';
 export {elapsedMonths};
-import {loadMaps,createProjectMap} from './map-engine.mjs?v=d8d702ac902f';
-export {showReferencePin} from './map-engine.mjs?v=d8d702ac902f';
-import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=d8d702ac902f';
-import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=d8d702ac902f';
-import {mountAddressLookup} from './address-reference.mjs?v=d8d702ac902f';
-import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=d8d702ac902f';
-import {metricGlossary,translateStage} from './glossary-translator.mjs?v=d8d702ac902f';
-import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=d8d702ac902f';
+import {loadMaps,createProjectMap} from './map-engine.mjs?v=baadd0263a56';
+export {showReferencePin} from './map-engine.mjs?v=baadd0263a56';
+import {loadNews,matchNews,newsCard,sourceLabels} from './news.mjs?v=baadd0263a56';
+import {searchProjects,managementFilters,progressFilters,recentProjectDates,contractorName,associationReviewKey} from './project-search.mjs?v=baadd0263a56';
+import {mountAddressLookup} from './address-reference.mjs?v=baadd0263a56';
+import {hasPublicLayout,mountPilotViewer} from './pilot-viewer.mjs?v=baadd0263a56';
+import {metricGlossary,translateStage} from './glossary-translator.mjs?v=baadd0263a56';
+import {decorativeEmoji,toolIcon} from './ui-icons.mjs?v=baadd0263a56';
 const mobileMapQuery='(max-width: 768px)';
 function initialSheetHeight(selection,hasFilters,mobile){
   if(!mobile)return 1;
@@ -33,6 +33,12 @@ function displaySheetHeight(height){
 }
 export function filterTowns(towns, query, district) {
   return [...new Set(searchProjects(towns,new Map(),[],{query,district}).map(row=>row.town))];
+}
+// A district narrows the list and guides the camera. Neighbouring districts stay on the map.
+export function projectRows(towns,groups,excluded,{district,...filters}){
+  const mapRows=searchProjects(towns,groups,excluded,filters);
+  const rows=district?mapRows.filter(row=>(row.town??row.excluded).district===district):mapRows;
+  return {rows,mapRows};
 }
 export function resolveSelection(search, towns, zones) {
   const params=new URLSearchParams(search);
@@ -220,7 +226,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     district.append(new Option(name,name));
   }
   const boundaryProps=new Map(boundaries.features.map(({properties:p})=>[p.entity_id,p]));
-  let current,rows=[],visible=new Set(),visibleZones=new Set(),townHits=new Set(),map;
+  let current,rows=[],mapRows=[],visible=new Set(),visibleZones=new Set(),townHits=new Set(),map;
   const chosen={plan:'',progress:''};
   const choices={plan:managementFilters,progress:progressFilters};
   for(const [group,options] of Object.entries(choices)){
@@ -238,8 +244,10 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
       get(group+'-chips').append(button);
     }
   }
-  const results=(company=contractor)=>searchProjects(towns,groups,excluded,{query:search.value,district:district.value,...chosen,contractor:company,recentDates:recentOnly?recentDates:null});
-  const filtered=()=>Boolean(search.value.trim() || district.value || chosen.plan || chosen.progress || recentOnly || contractor);
+  const results=(company=contractor)=>projectRows(towns,groups,excluded,{query:search.value,district:district.value,...chosen,contractor:company,recentDates:recentOnly?recentDates:null});
+  const mapFiltered=()=>Boolean(search.value.trim() || chosen.plan || chosen.progress || recentOnly || contractor);
+  const filtered=()=>Boolean(district.value || mapFiltered());
+  const listedZone=id=>rows.some(row=>row.zone?.id===id);
   function readUrl(){
     const params=projectParams(new URL(location.href));
     recentOnly=params.get('recent')==='1';
@@ -275,7 +283,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     if(!current.townId && cancellations.has(params.get('cancellation'))){
       current.cancellation=params.get('cancellation');chosen.plan='canceled';chosen.progress='';contractor='';
     }
-    if(current.townId && !results().some(row=>row.town?.id===current.townId)){
+    if(current.townId && !results().mapRows.some(row=>row.town?.id===current.townId)){
       search.value='';district.value='';chosen.plan='';chosen.progress='';recentOnly=false;contractor='';
     }
   }
@@ -379,10 +387,10 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   function positionLauncher(){
     const sheet=addressCard.hidden?explorer:addressCard;
     const rect=sheet.getBoundingClientRect(),stage=launcher.parentElement.getBoundingClientRect();
-    const covered=mobile.matches && rect.right>stage.right-68;
+    const covered=mobile.matches && rect.right>stage.right-104;
     launcher.style.setProperty('--sheet-edge',covered?Math.ceil(stage.bottom-rect.top)+'px':'0px');
     // Keep the layer button reachable when only a thin strip of map is visible.
-    launcher.classList.toggle('beside-layers',covered && rect.top-stage.top<126);
+    launcher.classList.toggle('beside-layers',covered && rect.top-stage.top<156);
     launcher.hidden=covered && rect.top-stage.top<76;
   }
   if(typeof ResizeObserver!=='undefined'){
@@ -395,7 +403,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     if(chat || launcher.disabled)return;
     launcher.disabled=true;
     try{
-      const {openChat}=await import('./chat-widget.mjs?v=d8d702ac902f');
+      const {openChat}=await import('./chat-widget.mjs?v=baadd0263a56');
       if(!addressCard.hidden)clearAddress();
       // Read the current IDs after the lazy import, even if the user moved on while it loaded.
       chat=openChat(launcher,{manifest,towns,zones,feed:()=>chatFeed,
@@ -438,7 +446,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   },()=>Boolean(map));
   function renderList(){
     const pendingMode=contractor==='pending';
-    rows=results(pendingMode?'pending':contractor?'all':'');
+    ({rows,mapRows}=results(pendingMode?'pending':contractor?'all':''));
     awardButton.setAttribute('aria-pressed',String(Boolean(contractor)));
     showContractorMode(contractor);
     get('results-title').textContent=pendingMode?'시공사 선정 절차 확인':contractor?'시공사 선정 완료':'검색 결과';
@@ -449,13 +457,17 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
       const companies=[...counts].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0],'ko'));
       companySelect.replaceChildren(new Option('전체 시공사 · '+rows.length+'건','all'),...companies.map(([name,count])=>new Option(name+' · '+count+'건',name)));
       companySelect.value=contractor;
-      if(contractor!=='all')rows=rows.filter(row=>awardName(row)===contractor);
+      if(contractor!=='all'){
+        const matches=row=>awardName(row)===contractor;
+        rows=rows.filter(matches);
+        mapRows=mapRows.filter(matches);
+      }
     }
     updateSheetLabel();
     recentButton.setAttribute('aria-pressed',String(recentOnly));
-    visible=new Set(rows.filter(row=>row.town).map(row=>row.town.id));
-    visibleZones=new Set(rows.filter(row=>row.zone).map(row=>row.zone.id));
-    townHits=new Set(rows.filter(row=>row.town && (!row.zone || contractor && !row.zone.representative_point && !boundaryProps.has(row.zone.id))).map(row=>row.town.id));
+    visible=new Set(mapRows.filter(row=>row.town).map(row=>row.town.id));
+    visibleZones=new Set(mapRows.filter(row=>row.zone).map(row=>row.zone.id));
+    townHits=new Set(mapRows.filter(row=>row.town && (!row.zone || contractor && !row.zone.representative_point && !boundaryProps.has(row.zone.id))).map(row=>row.town.id));
     const canceled=rows.filter(row=>row.excluded).length;
     const townCount=rows.filter(row=>row.town && !row.zone && !row.association).length;
     const associationCount=rows.filter(row=>row.association).length;
@@ -597,7 +609,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     detail.replaceChildren();
     if(!town)return;
     const query=[district.value,search.value.trim()].filter(Boolean).join(' ');
-    const direct=zone && visibleZones.has(zone.id);
+    const direct=zone && listedZone(zone.id);
     get('back-label').textContent=zone && !direct ? town.name : (query?query+' · ':'')+'검색 결과 '+rows.length+'건';
     const children=groups.get(town.id)??[];
     const simulation=manifest.pilot_3d?.simulation_inputs?.[town.id];
@@ -649,7 +661,7 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
   }
   get('back-results').addEventListener('click',()=>{
     const {townId,zoneId,cancellation,award}=current;
-    const direct=zoneId && visibleZones.has(zoneId);
+    const direct=zoneId && listedZone(zoneId);
     select(zoneId && !direct?townId:null,null,null,zoneId && !direct?'areas':undefined);
     if(cancellation){list.querySelector('[data-cancellation="'+CSS.escape(cancellation)+'"]')?.focus();return;}
     const owner=zoneId?'[data-zone="'+CSS.escape(zoneId)+'"]':'[data-town="'+CSS.escape(townId)+'"]';
@@ -759,13 +771,12 @@ export function mount({manifest,towns,zones,boundaries,excluded=[]},sdk,mapSigna
     map=createProjectMap(maps,get('map'),{townById,zoneById,boundaries,districtCounts,districtStages,zoneStage,signal:mapSignal,
       select(townId,zoneId,keepViewport=false){
         if(!contractor){select(townId,zoneId,null,undefined,'',keepViewport);return;}
-        const projects=rows.filter(row=>row.town?.id===townId && row.association && (row.zone?.id??null)===(zoneId??null));
+        const projects=mapRows.filter(row=>row.town?.id===townId && row.association && (row.zone?.id??null)===(zoneId??null));
         const zone=zoneById.get(zoneId);
         const award=projects.length===1?projects[0].association.project_name:zone?.selected_contractor?'1':contractorProcedure(zone)?'procedure':'';
         select(townId,zoneId,null,zoneId?'business':'areas',award,keepViewport);
       },
-      selectDistrict(name){search.value='';district.value=name;updateFilters(false);},
-      view:()=>({current,rows,visible,visibleZones,townHits,contractor,filtered:filtered()})});
+      view:()=>({current,rows:mapRows,visible,visibleZones,townHits,contractor,district:district.value,filtered:mapFiltered()})});
   }).catch(()=>{mapStatus.textContent='네이버 지도를 열 수 없습니다. 검색 결과와 구역 상세는 목록에서 확인하세요.';});
 }
 function placeMobileControls(){

@@ -1,6 +1,6 @@
-import {createMarkerClusters} from './marker-clusters.mjs?v=d8d702ac902f';
-import {contractorName} from './project-search.mjs?v=d8d702ac902f';
-import {contractorProcedure} from './detail-format.mjs?v=d8d702ac902f';
+import {createMarkerClusters} from './marker-clusters.mjs?v=baadd0263a56';
+import {contractorName} from './project-search.mjs?v=baadd0263a56';
+import {contractorProcedure} from './detail-format.mjs?v=baadd0263a56';
 const SDK='https://oapi.map.naver.com/openapi/v3/maps.js';
 export function loadMaps(onAuthError){
   window.navermap_authFailure=onAuthError;
@@ -66,7 +66,7 @@ export function showReferencePin(id,selectedId,townHits,shapes){
 const node=(tag,cls,text)=>{
   const el=document.createElement(tag);el.className=cls;if(text!=null)el.textContent=text;return el;
 };
-export function createProjectMap(m,container,{townById,zoneById,boundaries,districtCounts,districtStages,zoneStage,select,selectDistrict,view,signal}){
+export function createProjectMap(m,container,{townById,zoneById,boundaries,districtCounts,districtStages,zoneStage,select,view,signal}){
   const $=id=>document.getElementById(id),ll=([x,y])=>new m.LatLng(y,x);
   const map=new m.Map(container,{center:ll([126.978,37.565]),zoom:11,minZoom:7,maxZoom:21,keyboardShortcuts:true,
     mapTypeId:mapSettings(location.search).hybrid?m.MapTypeId.HYBRID:m.MapTypeId.NORMAL});
@@ -80,7 +80,7 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
   const padding=()=>fitPadding(container.getBoundingClientRect(),
     (chat.hidden?$('explorer'):chat).getBoundingClientRect(),$('map-search-dock').getBoundingClientRect());
   const clusters=createMarkerClusters(m,map,container,{setVisible,padding,measuring:()=>measuring,measure,
-    choose(member){if(member.district)selectDistrict(member.district);else select(member.townId,member.zoneId);}
+    choose(member){if(member.district)fit(member.district);else select(member.townId,member.zoneId);}
   });
   function markerText(text,cls,record){
     const caption=node('span','map-caption '+cls,text);
@@ -161,7 +161,7 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
       }
       if(mix.childElementCount)content.append(mix);
       const pin=marker(ll(f.geometry.coordinates),content,100+count,name+' · 대상지 '+count+'곳 · '+summary.join(', '),Boolean(count));
-      if(count)on(pin,'click',e=>{if(measuring)measure(e.coord??pin.getPosition());else selectDistrict(name);});
+      if(count)on(pin,'click',e=>{if(measuring)measure(e.coord??pin.getPosition());else fit(name);});
       districts.push({name,pin,count});
     }
     districts.sort((a,b)=>b.count-a.count);render();
@@ -270,12 +270,14 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
       if(next)map.setCenter(next);
     });
   }
-  function fit(){
+  // A district marker only targets this camera movement. Never change the search or visible IDs.
+  function fit(targetDistrict){
     if(signal?.aborted)return;
-    const {current,rows,filtered}=view();
+    const {current,rows,filtered,district}=view();
+    const region=targetDistrict??district;
     const opts=padding();
     if(opts.top+opts.bottom>=container.clientHeight-24)return;
-    if(addressPoint){map.fitBounds([addressPoint],{...opts,maxZoom:16});return;}
+    if(addressPoint && !targetDistrict){map.fitBounds([addressPoint],{...opts,maxZoom:16});return;}
     const points=[];
     function include(id){
       const shape=shapes.get(id);
@@ -289,10 +291,21 @@ export function createProjectMap(m,container,{townById,zoneById,boundaries,distr
         include(current.townId);
         for(const zone of zoneById.values())if(zone.town_id===current.townId)include(zone.id);
       }
-    }else if(filtered)for(const {town,zone} of rows){if(town)include(shapes.has(zone?.id) || zonePins.has(zone?.id)?zone.id:town.id);}
+    }else if(filtered || region){
+      for(const {town,zone} of rows){
+        if(!town || (region && town.district!==region))continue;
+        include(shapes.has(zone?.id) || zonePins.has(zone?.id)?zone.id:town.id);
+      }
+      if(targetDistrict && !points.length){
+        const marker=districts.find(item=>item.name===targetDistrict);
+        if(marker)points.push(marker.pin.getPosition());
+      }
+    }
     const all=!points.length;
     if(all)points.push(ll([126.76,37.425]),ll([127.184,37.702]));
     map.fitBounds(points,{...opts,maxZoom:all?12:current.townId?17:15});
+    // On small screens fitting the district can otherwise leave the same overview marker in place.
+    if(region && !current.townId && !all && !filtered && map.getZoom()<=12)map.setZoom(13,false);
   }
   function settings(){
     const {hybrid,cadastral:enabled}=mapSettings(location.search);

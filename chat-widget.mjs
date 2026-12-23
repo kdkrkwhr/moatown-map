@@ -1,7 +1,8 @@
-import {createCatalog,messages,questionLimit,suggested,validateRequest} from './chat-core.mjs?v=d8d702ac902f';
-import {validExplanation,guideFor,blockedQuestion,opinionQuestion,followQuestion} from './chat-guide.mjs?v=d8d702ac902f';
-import {findPlaces,nearby} from './chat-places.mjs?v=d8d702ac902f';
-import {conversationInput} from './chat-smalltalk.mjs?v=d8d702ac902f';
+import {messages,questionLimit,suggested,validateRequest} from './chat-core.mjs?v=baadd0263a56';
+import {createMapCatalog,noticeIntent,noticeLocation} from './chat-notices.mjs?v=baadd0263a56';
+import {validExplanation,guideFor,blockedQuestion,opinionQuestion,followQuestion} from './chat-guide.mjs?v=baadd0263a56';
+import {findPlaces,nearby} from './chat-places.mjs?v=baadd0263a56';
+import {conversationInput} from './chat-smalltalk.mjs?v=baadd0263a56';
 
 function el(tag,text,cls){
   const node=document.createElement(tag);
@@ -30,25 +31,36 @@ export function syncNotice(info){
 
 export async function askQuestion(prepare,input,{endpoint='',post=fetch,signal}={}){
   const expected=prepare(input);
-  if(expected.error || !endpoint)return expected;
-  const response=await post(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({townId:input.townId,zoneId:input.zoneId,question:input.question,
-      ...(input.explain?{explain:true,context:input.context}:{})}),
-    credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
-  if(!response.ok)return {error:response.status===429?'limit':'unavailable'};
-  const result=await response.json();
-  const notice=syncNotice(result?.data_status);
-  // Render only locally reproduced facts. A different snapshot, ID or citation fails closed.
-  const order=result?.entries?.map(e=>e.topic);
-  if(!order || new Set(order).size!==expected.entries.length || order.length!==expected.entries.length ||
-    result.townId!==expected.townId || result.zoneId!==expected.zoneId || result.snapshot!==expected.snapshot ||
-    result.coverage!==expected.coverage || result.title!==expected.title)return {error:'unavailable',notice};
-  const entries=order.map(topic=>expected.entries.find(e=>e.topic===topic));
-  if(JSON.stringify(entries)!==JSON.stringify(result.entries))return {error:'unavailable',notice};
-  const followUp=typeof result.followUp==='string' && Object.hasOwn(suggested,result.followUp)?result.followUp:null;
-  if(JSON.stringify(result.guide)!==JSON.stringify(expected.guide) ||
-    (result.explanation!==undefined && !validExplanation(result.explanation,expected)))return {error:'unavailable',notice};
-  return {...expected,entries,followUp,notice,explanation:result.explanation};
+  if(expected.error || expected.localOnly || !endpoint)return expected;
+  // A rejected answer may never contribute text, links or dates to the local fallback.
+  function fail(error,notice){
+    const entries=expected.entries.filter(e=>e.fact);
+    const reason=error==='limit'?'이용 한도로 AI 해설을 받지 못했어요.':
+      notice?'응답이 지도 자료와 일치하는지 확인할 수 없어 AI 해설을 표시하지 않았어요.':'서버에서 AI 응답을 받지 못했어요.';
+    const fallback=expected.plan || entries.length || expected.guide?
+      {...expected,entries,guide:undefined,reference:expected.guide,failure:reason}:undefined;
+    return {error,notice,fallback};
+  }
+  try{
+    const response=await post(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({townId:input.townId,zoneId:input.zoneId,question:input.question,
+        ...(input.explain?{explain:true,context:input.context}:{})}),
+      credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
+    if(!response.ok)return fail(response.status===429?'limit':'unavailable');
+    const result=await response.json();
+    const notice=syncNotice(result?.data_status);
+    // Render only locally reproduced facts. A different snapshot, ID or citation fails closed.
+    const order=result?.entries?.map(e=>e.topic);
+    if(!order || new Set(order).size!==expected.entries.length || order.length!==expected.entries.length ||
+      result.townId!==expected.townId || result.zoneId!==expected.zoneId || result.snapshot!==expected.snapshot ||
+      result.coverage!==expected.coverage || result.title!==expected.title)return fail('unavailable',notice);
+    const entries=order.map(topic=>expected.entries.find(e=>e.topic===topic));
+    if(JSON.stringify(entries)!==JSON.stringify(result.entries))return fail('unavailable',notice);
+    const followUp=typeof result.followUp==='string' && Object.hasOwn(suggested,result.followUp)?result.followUp:null;
+    if(JSON.stringify(result.guide)!==JSON.stringify(expected.guide) ||
+      (result.explanation!==undefined && !validExplanation(result.explanation,expected)))return fail('unavailable',notice);
+    return {...expected,entries,followUp,notice,explanation:result.explanation};
+  }catch{return fail('unavailable');}
 }
 
 // Remember a subject from a fixed vocabulary, never an earlier prompt, factual value or date.
@@ -66,18 +78,21 @@ const asksOutlook=q=>opinionQuestion(q) || /(?:어떻게|어찌)(?:돼|되|될)|
 export function planTurn(question,previous,targeted=false){
   const q=question.normalize('NFKC').replace(/\s+/g,'');
   const direct=guideFor(q,undefined,false);
+  const notice=noticeIntent(q);
+  const aboutChange=previous?.hasChange && /바뀌|바뀐|달라|변경내용|어떤내용/.test(q);
   const explicit=subjects.find(([pattern])=>pattern.test(q))?.[1] ??
+    (notice==='change'?'관리계획 변경고시':notice?'관리계획 고시':undefined) ??
     (direct && !(direct.opinion && direct.topic==='process')?byTopic[direct.topic]:undefined);
   const rest=q.replace(/^(?:그럼|그러면|그렇다면|그리고|근데|그런데|이번엔|혹시)/,'')
     .replace(/(?:현재|지금)?(?:이|이쪽|그|해당|현재|지금|선택한|선택된|보고있는|누른|찍은|우리)(?:세부|사업)?구역/,'');
   const bare=(targeted || rest!==q) && /^(?:은|는|이|을|의|좀|도|이요|요|알려줘|알려주세요|궁금해|궁금해요)*[.!?]*$/.test(rest)
     || (targeted && /이구역(?:은|는|도|이요|요)?[.!?]*$/.test(q));
-  const follow=previous && !explicit && (bare || /근거|출처|^(그건|그거|그게|그때|그다음|그래서)/.test(q) ||
+  const follow=previous && !explicit && (bare || aboutChange || /근거|출처|^(그건|그거|그게|그때|그다음|그래서)/.test(q) ||
     (!targeted && (followQuestion(q) || asksOutlook(q))));
-  const subject=explicit || (follow && previous.subject) || (bare?'현재 추진 단계':undefined);
+  const subject=explicit || (aboutChange?'관리계획 변경고시':follow && previous.subject) || (bare?'현재 추진 단계':undefined);
   const outlook=asksOutlook(q) || Boolean(bare && follow && previous.opinion);
   const hints=[];
-  if(!explicit && subject)hints.push(subject);
+  if((!explicit || (notice && !direct)) && subject)hints.push(subject);
   if(outlook && !opinionQuestion(q))hints.push('전망');
   const expanded=hints.length?question+' ('+hints.join(' ')+')':question;
   return {question:expanded.length<=questionLimit?expanded:question,subject,context:follow?previous.topic:undefined};
@@ -161,12 +176,53 @@ export function withOutlook(answer,prepare,subject){
   return {...answer,entries,outlook};
 }
 
+function sourceLink(label,href){
+  const link=el('a',label+' ↗');
+  link.href=href;link.target='_blank';link.rel='noopener noreferrer';
+  return link;
+}
+
+function renderNotice({plan,zoneId,entries}){
+  const box=el('div',null,'chat-fact');
+  const {town,record,request,hasEarlier}=plan;
+  box.append(el('span',(zoneId?'상위 대상지 · ':'')+town+' · 수록 고시'));
+  if(!record){
+    box.append(el('strong',request+' 자료 미확인'),
+      el('small','이 조건에 맞는 원문과 확인일을 수록본에서 확인하지 못했어요. 지도 상세의 추진·일정에서 다른 고시를 확인해 주세요.'));
+    return box;
+  }
+  const {date,kind,number,site,checked,url,review}=record;
+  const label=kind==='변경'?'관리계획 변경고시':'관리계획 승인고시';
+  box.append(el('strong',date+' '+label),el('small',number+' · '+site+' · 자료 확인일 '+checked));
+  if(hasEarlier)box.append(el('small','일치하는 수록 고시 중 가장 최근 기록이에요.'));
+  if(review){
+    box.append(el('p',review.summary));
+    if(!entries.length)box.append(el('p',review.detail));
+  }else if(kind==='변경'){
+    box.append(el('p','변경고시는 확인되지만 무엇이 바뀌었는지는 수록 자료만으로 확인하기 어려워요. 원문의 변경 전후 내용을 살펴보세요.'));
+  }
+  if(zoneId)box.append(el('small','이 고시로 선택한 세부구역의 단계나 계획 변경을 판단할 수는 없어요.'));
+  else if(kind==='변경' && entries.some(e=>e.topic==='stage'))box.append(el('small','관리계획 변경과 사업 단계 진전은 별개예요.'));
+  box.append(sourceLink(review?'서울시보 원문 · 대상지 표':'공식 원문 · '+number,url));
+  if(review)box.append(sourceLink('변경 기준',review.rule),sourceLink('적용 조건',review.conditions));
+  return box;
+}
+
 export function renderAnswer(question,answer,submit,greeting=false){
   const turn=el('section',null,'chat-turn');
   turn.append(el('p',question,'chat-prompt'));
   if(answer.zoneId)turn.append(el('small',answer.title,'chat-scope'));
   const reply=el('div',null,'chat-reply');
   if(greeting)reply.append(el('p','안녕하세요! 😊'));
+  if(answer.failure){
+    reply.append(el('span','지도 수록 자료 · '+answer.snapshot,'chat-label'),
+      el('p',answer.failure+' 아래 자료는 바로 확인할 수 있어요.'));
+    if(!answer.plan?.record && !answer.entries.length && answer.reference){
+      const ref=answer.reference;
+      reply.append(sourceLink('문답 · '+ref.label,'./qa.html#'+ref.group));
+      if(ref.url)reply.append(sourceLink('공식 안내',ref.url));
+    }
+  }
   const {guide,outlook}=answer;
   const explanation=outlook?.limited?null:answer.explanation;
   if(guide && (!outlook || explanation)){
@@ -219,6 +275,7 @@ export function renderAnswer(question,answer,submit,greeting=false){
     }
     reply.append(item);
   }
+  if(answer.plan)reply.append(renderNotice(answer));
   if(guide){
     if(guide.opinion && !outlook){
       reply.append(el('span','조건부 전망 · 추정','chat-label'),
@@ -260,7 +317,7 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
   byId('chat-mode').textContent=endpoint?'공식 자료 기반':'로컬 모의 응답';
   byId('chat-context').textContent='수록본 '+manifest.snapshot_date+
     (manifest.coverage?.status==='complete'?'':' · 일부 자료만 수록');
-  byId('chat-privacy').textContent=(endpoint?'인사와 도움말은 기기에서 답해요. 그 외엔 질문·주제·선택 ID만 전송해요. ':'브라우저에서만 답해요. ')+
+  byId('chat-privacy').textContent=(endpoint?'인사·도움말과 일부 고시·단계는 기기에서 답해요. AI 요청 시 질문·주제·선택 ID만 전송해요. ':'브라우저에서만 답해요. ')+
     '개인정보는 빼 주세요. 닫으면 대화가 지워져요.';
   let active,locating,selection,memory,switchTo,choices=[],pending,composing=false;
   function stopLocation(){
@@ -419,8 +476,9 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
       if(!choices[n-1])return feedback('목록에 있는 번호를 입력하거나 대상지를 눌러 주세요.');
       return choose(choices[n-1],pending);
     }
-    const places=findPlaces(normalized,towns,zones,selection);
-    const intent=asksOutlook(q)?'이곳의 다음 단계와 전망은?':
+    const notice=noticeIntent(normalized);
+    const places=findPlaces(notice?noticeLocation(normalized):normalized,towns,zones,selection);
+    const intent=notice?{original:question,resolved:normalized,greeting}:asksOutlook(q)?'이곳의 다음 단계와 전망은?':
       /시공사|건설사/.test(q)?suggested.contractor:/세대|가구/.test(q)?suggested.units:
       /소식|공고|입찰/.test(q)?suggested.news:/단계|진행|추진|현황/.test(q)?suggested.stage:undefined;
     if(places?.kind==='clarify'){
@@ -435,8 +493,15 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
         choices=[];pending=undefined;
         return feedback('수록 명부에서 일치하는 구역을 찾지 못했어요. 구·동 이름이나 상위 대상지로 다시 찾아보세요.');
       }
-      pending=resolved??intent??(typeof pending==='string'?pending:undefined)??(places.rows?.some(r=>r.zone)?suggested.stage:undefined);
+      if(notice && places.rows?.length===1 && places.rows[0].town.id===selection?.townId && !places.rows[0].zone)
+        return send(question,normalized,memory,true,greeting);
+      const follow=typeof pending==='string' || pending?.notice?pending:undefined;
+      pending=resolved??intent??follow??(places.rows?.some(r=>r.zone)?suggested.stage:undefined);
       return showPlaces(question,places.rows,pending,greeting);
+    }
+    if(!selection && notice && !/뜻|무엇인가|뭔가|일반|절차|방법/.test(q)){
+      pending={...intent,notice:true};
+      return feedback('어느 대상지의 고시를 볼까요? “화곡동 1087”처럼 동 이름과 지번을 입력한 뒤 목록에서 골라 주세요.','info');
     }
     if(!selection && (/시공사|세대수|최근소식|지금단계|현재단계|이구역|여기단계|진행상황/.test(q) &&
        !/방법|기준|절차|의미|왜|어떻게|뜻|누가|비교/.test(q))){
@@ -447,6 +512,9 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
   }
   async function send(question,text,previous,targeted,greeting){
     const plan=planTurn(text,previous,targeted);
+    if(previous?.olderChange && plan.subject==='관리계획 변경고시' && !noticeIntent(text)){
+      return feedback('이곳에는 변경고시가 여러 건 있어요. 앞서 보신 고시의 연도나 번호와 함께 질문해 주세요.','info');
+    }
     const input={question:plan.question,...selection,explain:true,...(plan.context?{context:plan.context}:{})};
     if(!selection && !guideFor(plan.question.replace(/\s+/g,''),plan.context,false))return outsideScope(question);
     choices=[];pending=undefined;
@@ -457,18 +525,24 @@ export function openChat(opener,{town,zone,manifest,towns,zones,feed,findPlace,s
     log.setAttribute('aria-busy','true');
     try{
       const official=feed();
-      const prepare=createCatalog({manifest,towns,zones,official:official??{source_type:'official',items:[]}});
+      const prepare=createMapCatalog({manifest,towns,zones,official:official??{source_type:'official',items:[]}});
       const answer=await askQuestion(prepare,input,{endpoint,signal:controller.signal});
       if(controller!==active || panel.hidden)return;
       if(answer.error==='topic')return outsideScope(question);
-      if(answer.error){feedback([answer.notice,messages[answer.error]].filter(Boolean).join(' '));return;}
+      if(answer.error){
+        if(answer.fallback)appendTurn(renderAnswer(question,answer.fallback,submit,greeting),question);
+        const message=answer.fallback?answer.fallback.failure+' 위의 지도 자료를 확인하세요.':messages[answer.error];
+        feedback([answer.notice,message].filter(Boolean).join(' '));
+        return;
+      }
       const display=withOutlook(answer,prepare,plan.subject);
       const hasNews=display.entries.some(e=>e.topic==='news');
       display.feedFailed=official===null && hasNews;
       display.feedLoading=official===undefined && hasNews;
       feedback(display.feedFailed?'공식 소식 불러오기 오류예요. 잠시 후 다시 시도하세요.':'');
-      const topic=answer.guide?.topic;
-      memory={topic,subject:plan.subject??byTopic[topic],opinion:answer.guide?.opinion};
+      const topic=answer.guide?.topic??(answer.plan?'process':undefined);
+      memory={topic,subject:plan.subject??byTopic[topic],opinion:answer.guide?.opinion,
+        hasChange:answer.plan?.record?.kind==='변경',olderChange:answer.plan?.olderChange};
       appendTurn(renderAnswer(question,display,submit,greeting),question);
     }catch{if(active===controller)feedback(messages.unavailable);}
     finally{

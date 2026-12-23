@@ -28,8 +28,10 @@ test('Pages packages the public allowlist and complete browser module graph in a
   assert.deepEqual(files.filter(p=>p.startsWith('scripts/')),['scripts/context-brief.mjs']);
   assert.deepEqual(files.filter(p=>/^(?:server|tests|data|\.git(?:hub)?)\/|\.env|\.sqlite|\.db\b|\.pem|\.key|\.service$|\.timer$/i.test(p)),[]);
   assert.ok(!releaseFiles('server-code').includes('chat-smalltalk.mjs'));
-  for(const file of ['app.mjs','chat-widget.mjs','chat-smalltalk.mjs','chat-core.mjs','index.html','qa.html','news.html','CNAME','robots.txt',
-    'sitemap.xml','.nojekyll','styles.css','assets/moatownmap-logo.png','briefs/index.json','briefs/qa.json','briefs/news.json',
+  assert.ok(!releaseFiles('server-code').includes('chat-notices.mjs'));
+  assert.ok(!releaseFiles('server-code').includes('assets/chat-mascot.webp'));
+  for(const file of ['app.mjs','chat-widget.mjs','chat-smalltalk.mjs','chat-notices.mjs','chat-core.mjs','index.html','qa.html','news.html','CNAME','robots.txt',
+    'sitemap.xml','.nojekyll','styles.css','assets/moatownmap-logo.png','assets/chat-mascot.webp','briefs/index.json','briefs/qa.json','briefs/news.json',
     'moatown-data/latest.json',
     'moatown-data/news/official.json','moatown-data/news/media.json','moatown-data/updates/checks.json'])
     assert.ok(files.includes(file),file);
