@@ -1,8 +1,43 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-25",
+  "collected_on": "2026-12-26",
   "items": [
+    {
+      "id": "official-bc1dc12535a5077d",
+      "title": "관악난곡 A2구역 시공사 선정 관련 홍보설명회 및 전체회의 개최 공고 공개",
+      "source": "정비사업 정보몽땅 · 관악난곡 A2",
+      "published_on": "2026-12-25",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=620900001519t19&searchCode=SJ&searchValue=%EC%8B%9C%EA%B3%B5%EC%82%AC%20%EC%84%A0%EC%A0%95%EA%B4%80%EB%A0%A8",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-077",
+          "zone_id": "mz-plan-641915-a2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-26",
+      "event_on": "2026-12-24"
+    },
+    {
+      "id": "official-d5f2144486542a4a",
+      "title": "목4동 728-1 모아타운 A1구역 조합설립인가 및 지형도면 고시",
+      "source": "양천구 고시 제2026-119호",
+      "published_on": "2026-12-24",
+      "url": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolContentDeailView.do?not_ancmt_mgt_no=48980",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-068",
+          "zone_id": "mz-notice-public-068-a1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-26",
+      "event_on": "2026-12-24",
+      "notice_number": "서울특별시 양천구 고시 제2026-119호"
+    },
     {
       "id": "official-2cdfdc5df8c6afef",
       "title": "미아동 791-1134 모아타운 관리계획 수립 승인 고시(337세대 계획)",
