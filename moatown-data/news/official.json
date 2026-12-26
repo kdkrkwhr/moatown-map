@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-26",
+  "collected_on": "2026-12-27",
   "items": [
+    {
+      "id": "official-cb7fddc599ae04d2",
+      "title": "자양1동 226-1 A-3구역 초기사업비 융자 신청기한 연장 승인 알림 공개",
+      "source": "정비사업 정보몽땅 · 자양1동 226-1 A-3구역",
+      "published_on": "2026-12-26",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001568N81&searchCode=SJ&searchValue=%EC%B4%88%EA%B8%B0%EC%82%AC%EC%97%85%EB%B9%84+%EC%9C%B5%EC%9E%90+%EC%8B%A0%EC%B2%AD+%EA%B8%B0%ED%95%9C+%EC%97%B0%EC%9E%A5",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-006",
+          "zone_id": "mz-plan-640708-a-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-27",
+      "event_on": "2026-12-24"
+    },
+    {
+      "id": "official-410efcf3a321de4c",
+      "title": "자양1동 226-1 A-3구역 초기사업비 융자 조건 확인서 제출·대출의향서 발급 안내 공개",
+      "source": "정비사업 정보몽땅 · 자양1동 226-1 A-3구역",
+      "published_on": "2026-12-26",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001568N81&searchCode=SJ&searchValue=%EC%B4%88%EA%B8%B0%EC%82%AC%EC%97%85%EB%B9%84+%EC%9C%B5%EC%9E%90+%EC%A1%B0%EA%B1%B4+%ED%99%95%EC%9D%B8%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-006",
+          "zone_id": "mz-plan-640708-a-3",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-27",
+      "event_on": "2026-12-22"
+    },
     {
       "id": "official-bc1dc12535a5077d",
       "title": "관악난곡 A2구역 시공사 선정 관련 홍보설명회 및 전체회의 개최 공고 공개",
