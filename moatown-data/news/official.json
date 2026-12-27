@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-27",
+  "collected_on": "2026-12-28",
   "items": [
+    {
+      "id": "official-cfc1d460e5711b69",
+      "title": "자양동 640 사업시행구역5, 12월 12일 임시총회 의사록 목록 공개",
+      "source": "정비사업 정보몽땅 · 자양동 640",
+      "published_on": "2026-12-27",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001562h90&searchCode=SJ&searchValue=2026%EB%85%84+%EC%9E%84%EC%8B%9C%EC%B4%9D%ED%9A%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-079",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-plan-639882-1121510500106400000"
+        }
+      ],
+      "verified_on": "2026-12-28",
+      "event_on": "2026-12-12"
+    },
     {
       "id": "official-cb7fddc599ae04d2",
       "title": "자양1동 226-1 A-3구역 초기사업비 융자 신청기한 연장 승인 알림 공개",
@@ -36,6 +53,27 @@
       ],
       "verified_on": "2026-12-27",
       "event_on": "2026-12-22"
+    },
+    {
+      "id": "official-ea7477f0bd770395",
+      "title": "일원동 619 관리계획 수정의결(1,031세대) · 성산동 A-1 사업시행계획안 조건부의결(556세대)",
+      "source": "서울특별시",
+      "published_on": "2026-12-25",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=472914",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-087",
+          "match_basis": "project_number_and_address"
+        },
+        {
+          "town_id": "mt-202603-public-030",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-plan-584518-a-1"
+        }
+      ],
+      "verified_on": "2026-12-28",
+      "event_on": "2026-12-24"
     },
     {
       "id": "official-bc1dc12535a5077d",
