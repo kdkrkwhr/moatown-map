@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-28",
+  "snapshot_date": "2026-12-29",
   "timezone": "Asia/Seoul",
   "coverage": {
     "status": "partial",
@@ -51,12 +51,12 @@
     "towns_with_permit_record": 135,
     "towns_with_plan_zoning": 39,
     "towns_with_permit_site_notice": 54,
-    "towns_with_planned_units": 103,
+    "towns_with_planned_units": 102,
     "towns_with_existing_units": 61,
     "towns_with_owner_count": 44,
     "towns_with_aging_ratio": 96,
     "towns_with_plan_floors": 63,
-    "towns_with_rental_units": 90,
+    "towns_with_rental_units": 89,
     "towns_with_association_contractor_records": 1,
     "association_contractor_records_without_zone_cards": 0,
     "zones_with_contractor_procedure": 11,
@@ -80,8 +80,8 @@
     "seoul_gazette_4016": "https://event.seoul.go.kr/seoulsibo/fileDownload.do?fileName=seoulsibo_20241017085543_69127.pdf"
   },
   "files": {
-    "towns": "snapshots/2026-12-28/towns.json",
-    "zones": "snapshots/2026-12-28/zones.json",
+    "towns": "snapshots/2026-12-29/towns.json",
+    "zones": "snapshots/2026-12-29/zones.json",
     "boundaries": "snapshots/2026-12-10/boundaries.geojson",
     "excluded": "snapshots/2026-11-27/citywide-links/excluded.json",
     "parcel_index": "addresses/index.json",
@@ -105,7 +105,7 @@
     "sinwol_design": "plans/sinwol/design-evidence.json",
     "sinwol_layout": "plans/sinwol/a3-layout.geojson",
     "pilot_plans": "snapshots/2026-11-25/pilot-plans.json",
-    "review": "snapshots/2026-12-28/review.json",
+    "review": "snapshots/2026-12-29/review.json",
     "registry_heights": "buildings/registry-heights.json",
     "unplaced_programs": "plans/unplaced-programs.json",
     "beon_public_space": "plans/beon/public-space.geojson",
@@ -405,7 +405,7 @@
       "notice_number": "서울특별시 공고 제2026-2810호"
     }
   },
-  "checked_on": "2026-12-28",
+  "checked_on": "2026-12-29",
   "pilot_3d": {
     "town_ids": [
       "mt-2026-extra-001",
@@ -673,8 +673,8 @@
       "mt-202603-resident-035"
     ],
     "hashes": {
-      "towns": "fb9ea6ae4628342385cccad7a40c0b16bbe1fa326f17bcb26942422085e55fa2",
-      "zones": "8b54a1664db4475504db3cf4aaec4dd4efe21548257be7de48aed43c3d68a05f",
+      "towns": "391ca4257a1ec0fed49e3e392c7352c88586207631f6e11f407be8227cf3bafb",
+      "zones": "dab7cc54fd64433481b9353f3957a640ad3a94668500d6c80f8a8e00d7fec3fd",
       "boundaries": "64deee56e7ca3d4b9ab3a5aa30dc5cf68a5bab7fd4825e006749aa1a421a43c8",
       "buildings": "5ede1a0d06df6023698865cb69f6c1737d483706b0654f69e48d78a3ef7fdd16",
       "pilot_plans": "356e909dd659cc5046716573b8e5ef30ee1a1f14fa5b1d1297245d6389d2c633",

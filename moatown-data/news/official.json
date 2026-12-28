@@ -1,8 +1,109 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-28",
+  "collected_on": "2026-12-29",
   "items": [
+    {
+      "id": "official-fe27d88e17d7e9c2",
+      "title": "등촌2동 제1-3구역 통합디자인 용역 재입찰, 1월 11일 마감",
+      "source": "정비사업 정보몽땅 · 등촌2동 제1-3구역",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/assc/bidpblanc/vscr.do?cafeId=&cpage=1&othbcListSn=1113628&searchCode=&searchValue=&signguCd=",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-005",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-seoul-11000uq120ps202503310014"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-28"
+    },
+    {
+      "id": "official-5879d5f36402d4da",
+      "title": "면목역6의4구역 한국친환경연구소 용역계약 목록 공개",
+      "source": "정비사업 정보몽땅 · 면목역6의4구역",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001435g57&searchCode=SJ&searchValue=%ED%95%9C%EA%B5%AD%EC%B9%9C%ED%99%98%EA%B2%BD%EC%97%B0%EA%B5%AC%EC%86%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-016",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-plan-613956-1126010100101100036"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-28"
+    },
+    {
+      "id": "official-eead948400a08a50",
+      "title": "공항동 A3구역 PM 용역계약 목록 공개",
+      "source": "정비사업 정보몽땅 · 공항동 A3구역",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=500900001621I07&searchCode=SJ&searchValue=PM%EC%9A%A9%EC%97%AD%EA%B3%84%EC%95%BD%EC%84%9C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-008",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-plan-615059-a3"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-14"
+    },
+    {
+      "id": "official-9a29bcaf106b61aa",
+      "title": "신림동 655-78 감정평가법인 선정 통지 및 약정서 검토 요청 공개",
+      "source": "정비사업 정보몽땅 · 신림동 655-78",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=620900001085p85&searchCode=SJ&searchValue=%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80%EB%B2%95%EC%9D%B8%20%EC%84%A0%EC%A0%95%20%EC%95%8C%EB%A6%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-025",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-seoul-11000uq120ps202505310654"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-28"
+    },
+    {
+      "id": "official-e7b141820ec6bc13",
+      "title": "망원동 459 A-7구역 12월 22일 토지등소유자 전체회의 의사록 목록 공개",
+      "source": "정비사업 정보몽땅 · 망원동 459",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001006I44&searchCode=SJ&searchValue=%EC%A0%9C6%ED%9A%8C%20%ED%86%A0%EC%A7%80%EB%93%B1%EC%86%8C%EC%9C%A0%EC%9E%90%20%EC%A0%84%EC%B2%B4%ED%9A%8C%EC%9D%98",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-031",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-plan-587121-a-7"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-22"
+    },
+    {
+      "id": "official-959dd7ab28c03be1",
+      "title": "번동 북서울 하늘채 시그니프 2~5BL 장애인 특별공급 안내, 모집공고 1월 15일 예정",
+      "source": "화성시 동탄7동",
+      "published_on": "2026-12-28",
+      "url": "https://www.hscity.go.kr/dongtan/user/bbs/BD_selectBbs.do?q_bbsCode=1048&q_bbscttSn=20261228154237489&q_deptCode=57700160000",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-28"
+    },
     {
       "id": "official-cfc1d460e5711b69",
       "title": "자양동 640 사업시행구역5, 12월 12일 임시총회 의사록 목록 공개",
@@ -130,10 +231,10 @@
     },
     {
       "id": "official-49fdc7cdff628380",
-      "title": "신창동 76-1 일대 모아타운 관리계획 수립안 주민공람 공고 공개",
-      "source": "정비사업 정보몽땅 · 신창동 76-1",
+      "title": "신창동 76-1 모아타운 관리계획 주민공람, 1월 7일까지 의견 접수",
+      "source": "용산구청",
       "published_on": "2026-12-24",
-      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=170900001315p91&searchCode=SJ&searchValue=%EA%B4%80%EB%A6%AC%EA%B3%84%ED%9A%8D",
+      "url": "https://www.yongsan.go.kr/portal/bbs/B0000095/view.do?menuNo=200233&nttId=773566",
       "classification": "project",
       "related_sites": [
         {
@@ -142,7 +243,7 @@
           "match_basis": "address"
         }
       ],
-      "verified_on": "2026-12-25",
+      "verified_on": "2026-12-29",
       "event_on": "2026-12-24",
       "disclosure_approved_on": "2026-12-24"
     },
@@ -325,6 +426,39 @@
       "verified_on": "2026-12-25",
       "event_on": "2026-12-24",
       "disclosure_approved_on": "2026-12-24"
+    },
+    {
+      "id": "official-27134d2083996bbe",
+      "title": "목3동 644-1 모아타운 대상지 철회 공고",
+      "source": "양천구청",
+      "published_on": "2026-12-24",
+      "url": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolContentDeailView.do?not_ancmt_mgt_no=49018",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-022",
+          "match_basis": "project_number_and_address",
+          "zone_id": "mz-linked-resident-022-01"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-24"
+    },
+    {
+      "id": "official-e37ce957238aed9e",
+      "title": "서계동 116 모아타운 관리계획 재공람, 1월 7일까지 의견 접수",
+      "source": "용산구청",
+      "published_on": "2026-12-24",
+      "url": "https://www.yongsan.go.kr/portal/bbs/B0000095/view.do?menuNo=200233&nttId=773565",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-002",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-24"
     },
     {
       "id": "official-cb60949c7c0dcb49",

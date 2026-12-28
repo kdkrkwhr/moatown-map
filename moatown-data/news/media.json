@@ -1,8 +1,24 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-24",
+  "collected_on": "2026-12-29",
   "items": [
+    {
+      "id": "media-809cfa0d3b038c77",
+      "title": "번동 모아타운 1~5구역 1월 일반분양 658세대 예정 보도",
+      "source": "한국건설경제뉴스",
+      "published_on": "2026-12-28",
+      "url": "https://k-buildnews.com/news/view/1065589845853272",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-29",
+      "event_on": "2026-12-28"
+    },
     {
       "id": "media-2c00581934773375",
       "title": "신월1동 모아타운 2구역 시공자 현장설명회에 건설사 4곳 참석 보도",
