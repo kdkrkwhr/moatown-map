@@ -1,8 +1,161 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-29",
+  "collected_on": "2026-12-30",
   "items": [
+    {
+      "id": "official-2a61a5947d76ad3f",
+      "title": "대림동 모아주택 1구역, 12월 19일 시공자 선정 총회 결과 목록 공개",
+      "source": "정비사업 정보몽땅 · 대림동 모아주택 1구역",
+      "published_on": "2026-12-29",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=560900001042q95&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%9E%84%EC%8B%9C%EC%B4%9D%ED%9A%8C%28%EC%8B%9C%EA%B3%B5%EC%9E%90%20%EC%84%A0%EC%A0%95%29%20%EA%B0%9C%EC%B5%9C%20%EA%B2%B0%EA%B3%BC",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-070",
+          "zone_id": "mz-seoul-11000uq120ps202505310382",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-19"
+    },
+    {
+      "id": "official-c6ce337726c8c04d",
+      "title": "사당동 인정아파트, 관리처분계획 변경을 위한 조합원 통지 공고 공개",
+      "source": "정비사업 정보몽땅 · 사당동 인정아파트",
+      "published_on": "2026-12-29",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=590900000958C58&searchCode=SJ&searchValue=%EA%B4%80%EB%A6%AC%EC%B2%98%EB%B6%84%EA%B3%84%ED%9A%8D%20%EB%B3%80%EA%B2%BD%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%A1%B0%ED%95%A9%EC%9B%90%20%ED%86%B5%EC%A7%80%EC%82%AC%ED%95%AD",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-059",
+          "zone_id": "mz-notice-public-059-a-6",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-28"
+    },
+    {
+      "id": "official-201f3574f77e09d0",
+      "title": "신림동 655-78 감정평가수수료 예치 및 사업비 대여 요청 문서 공개",
+      "source": "정비사업 정보몽땅 · 신림동 655-78",
+      "published_on": "2026-12-29",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=620900001085p85&searchCode=SJ&searchValue=%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80%EC%88%98%EC%88%98%EB%A3%8C%20%EC%98%88%EC%B9%98%20%EC%9A%94%EC%B2%AD",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-025",
+          "zone_id": "mz-seoul-11000uq120ps202505310654",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-29"
+    },
+    {
+      "id": "official-cc9042a2474948c2",
+      "title": "면목본동 3구역 제3차 사업비 대여 요청 문서 공개",
+      "source": "정비사업 정보몽땅 · 면목본동 3구역",
+      "published_on": "2026-12-29",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900001271F22&searchCode=SJ&searchValue=%EC%82%AC%EC%97%85%EB%B9%84%20%EB%8C%80%EC%97%AC%EA%B8%88%20%EC%9A%94%EC%B2%AD%EC%9D%98%20%EA%B1%B4%283%EC%B0%A8%29",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-012",
+          "zone_id": "mz-seoul-11000uq120ps202505310448",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-14"
+    },
+    {
+      "id": "official-6a3d4223e447b51f",
+      "title": "구로동 511 선거관리위원회 구성 공고 목록 공개",
+      "source": "정비사업 정보몽땅 · 구로동 511",
+      "published_on": "2026-12-29",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=530900001520w58&searchCode=SJ&searchValue=%EC%84%A0%EA%B1%B0%EA%B4%80%EB%A6%AC%EC%9C%84%EC%9B%90%ED%9A%8C%20%EA%B5%AC%EC%84%B1%20%EA%B3%B5%EA%B3%A0",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-047",
+          "zone_id": "mz-seoul-11530uq120ps202607230001",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-21"
+    },
+    {
+      "id": "official-67f08bf5e881480f",
+      "title": "관악난곡 A2구역, 12월 17일 주민대표회의 의사록 목록 공개",
+      "source": "정비사업 정보몽땅 · 관악난곡 A2구역",
+      "published_on": "2026-12-29",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=620900001519t19&searchCode=SJ&searchValue=26%EB%85%84%20%EC%A0%9C8%EC%B0%A8%20%EC%A3%BC%EB%AF%BC%EB%8C%80%ED%91%9C%ED%9A%8C%EC%9D%98%20%EC%9D%98%EC%82%AC%EB%A1%9D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-077",
+          "zone_id": "mz-plan-641915-a2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-17"
+    },
+    {
+      "id": "official-a55f2bb3b1e1fbab",
+      "title": "자양동 637 사업시행구역2, 2027년 임시총회 책자·서면결의서 정정 공개",
+      "source": "정비사업 정보몽땅 · 자양동 637 사업시행구역2",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=215900001563Q16&searchCode=SJ&searchValue=2027%EB%85%84%20%EC%9E%84%EC%8B%9C%EC%B4%9D%ED%9A%8C%20%EC%B1%85%EC%9E%90%20%EB%B0%8F%20%EC%84%9C%EB%A9%B4%EA%B2%B0%EC%9D%98%EC%84%9C%20%EC%98%A4%EA%B8%B0%20%EC%A0%95%EC%A0%95",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-079",
+          "zone_id": "mz-plan-639882-1121510500106370000",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-28"
+    },
+    {
+      "id": "official-bada06dcf614d765",
+      "title": "등촌2동 제1-3구역, 12월 19일 정기총회 의사록 목록 공개",
+      "source": "정비사업 정보몽땅 · 등촌2동 제1-3구역",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=500900001301P17&searchCode=SJ&searchValue=2026%EB%85%84%20%EC%A0%95%EA%B8%B0%EC%B4%9D%ED%9A%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-005",
+          "zone_id": "mz-seoul-11000uq120ps202503310014",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-19"
+    },
+    {
+      "id": "official-e1496770a6f5f329",
+      "title": "화곡1동 A2-2구역 조합설립동의서 전자서명 서비스 계약 목록 공개",
+      "source": "정비사업 정보몽땅 · 화곡1동 A2-2구역",
+      "published_on": "2026-12-28",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=500900001447U62&searchCode=SJ&searchValue=%EC%A1%B0%ED%95%A9%EC%84%A4%EB%A6%BD%EB%8F%99%EC%9D%98%EC%84%9C%20%EC%A0%84%EC%9E%90%EC%84%9C%EB%AA%85%EB%8F%99%EC%9D%98%20%EC%84%9C%EB%B9%84%EC%8A%A4",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-002",
+          "zone_id": "mz-seoul-11500uq120ps202603130002",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-30",
+      "event_on": "2026-12-28"
+    },
     {
       "id": "official-fe27d88e17d7e9c2",
       "title": "등촌2동 제1-3구역 통합디자인 용역 재입찰, 1월 11일 마감",
