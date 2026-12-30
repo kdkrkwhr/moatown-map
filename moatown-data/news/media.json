@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
   "source_type": "media",
-  "collected_on": "2026-12-29",
+  "collected_on": "2026-12-31",
   "items": [
+    {
+      "id": "media-8c382f4bdab7df27",
+      "title": "대림동 모아주택 1구역, 12월 19일 두산건설 시공자 선정 보도",
+      "source": "하우징헤럴드",
+      "published_on": "2026-12-29",
+      "url": "https://www.housingherald.co.kr/news/articleView.html?idxno=63811",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-070",
+          "zone_id": "mz-seoul-11000uq120ps202505310382",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "event_on": "2026-12-19"
+    },
     {
       "id": "media-809cfa0d3b038c77",
       "title": "번동 모아타운 1~5구역 1월 일반분양 658세대 예정 보도",
