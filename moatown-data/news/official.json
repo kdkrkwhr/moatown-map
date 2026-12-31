@@ -1,8 +1,133 @@
 {
   "schema_version": 1,
   "source_type": "official",
-  "collected_on": "2026-12-31",
+  "collected_on": "2027-01-01",
   "items": [
+    {
+      "id": "official-d9cb9b9766d404e",
+      "title": "번동 5구역, 임대주택 매매이행 약정 체결 요청 문서 결재 공개",
+      "source": "정비사업 정보몽땅 · 번동 5구역",
+      "published_on": "2027-01-01",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EB%A7%A4%EB%A7%A4%EC%9D%B4%ED%96%89%20%EC%95%BD%EC%A0%95%20%EC%B2%B4%EA%B2%B0%20%EC%9A%94%EC%B2%AD",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-034",
+          "zone_id": "mz-seoul-11000uq120ps202505310174",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2027-01-01",
+      "event_on": "2026-12-22",
+      "disclosure_approved_on": "2027-01-01",
+      "disclosure_registered_on": "2026-12-23"
+    },
+    {
+      "id": "official-3080fd625dd2cbb",
+      "title": "중화동 4구역(세광하니타운), 준공인가증 수신 기록 공개",
+      "source": "정비사업 정보몽땅 · 세광하니타운",
+      "published_on": "2026-12-31",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900000682e02&searchCode=SJ&searchValue=%EC%A4%80%EA%B3%B5%EC%9D%B8%EA%B0%80%EC%A6%9D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-021",
+          "zone_id": "mz-notice-public-021-4",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2027-01-01",
+      "event_on": "2026-12-30",
+      "disclosure_approved_on": "2026-12-31"
+    },
+    {
+      "id": "official-9b98a217a34228b",
+      "title": "중동 78구역, 12월 20일 제3차 조합원 총회 의사록 목록 공개",
+      "source": "정비사업 정보몽땅 · 중동 78",
+      "published_on": "2026-12-31",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%EC%A0%9C3%EC%B0%A8%20%EC%A1%B0%ED%95%A9%EC%9B%90%20%EC%B4%9D%ED%9A%8C",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-033",
+          "zone_id": "mz-seoul-11000uq120ps202505310585",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2027-01-01",
+      "event_on": "2026-12-20",
+      "disclosure_approved_on": "2026-12-31"
+    },
+    {
+      "id": "official-e58431de7f53a00",
+      "title": "관악난곡 A2, 12월 22일 제9차 주민대표회의 의사록 목록 공개",
+      "source": "정비사업 정보몽땅 · 관악난곡 A2",
+      "published_on": "2026-12-31",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=620900001519t19&searchCode=SJ&searchValue=%EC%A0%9C9%EC%B0%A8%20%EC%A3%BC%EB%AF%BC%EB%8C%80%ED%91%9C%ED%9A%8C%EC%9D%98%20%EC%9D%98%EC%82%AC%EB%A1%9D",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-077",
+          "zone_id": "mz-plan-641915-a2",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2027-01-01",
+      "event_on": "2026-12-22",
+      "disclosure_approved_on": "2026-12-31"
+    },
+    {
+      "id": "official-32a2b7e1cc7ca6a",
+      "title": "노량진역 은하맨션, 기금융자·보증 상환기일 안내 문서 공개",
+      "source": "정비사업 정보몽땅 · 노량진역 은하맨션",
+      "published_on": "2026-12-31",
+      "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=590900001204n75&searchCode=SJ&searchValue=%EA%B8%B0%EA%B8%88%EC%9C%B5%EC%9E%90.%EB%B3%B4%EC%A6%9D%20%EC%83%81%ED%99%98%EA%B8%B0%EC%9D%BC%20%EB%8F%84%EB%9E%98%20%EC%95%88%EB%82%B4",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-2026-extra-003",
+          "zone_id": "mz-linked-extra-003-01",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2027-01-01",
+      "event_on": "2026-12-22",
+      "disclosure_approved_on": "2026-12-31"
+    },
+    {
+      "id": "official-4086a563222b400",
+      "title": "홍제동 322, 총회 대행업체 입찰 공고(1월 8일 오후 1시 마감)",
+      "source": "정비사업 정보몽땅 · 홍제동 322",
+      "published_on": "2026-12-31",
+      "url": "https://cleanup.seoul.go.kr/assc/bidpblanc/vscr.do?othbcListSn=1116470",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-public-084",
+          "zone_id": "mz-plan-630320-1141011100103220000",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2027-01-01",
+      "event_on": "2026-12-31"
+    },
+    {
+      "id": "official-3ddb578cfafe83e",
+      "title": "자양1동 772-1 A-1구역, 건설사업관리(CM) 용역 입찰(1월 13일 마감)",
+      "source": "정비사업 정보몽땅 · 자양1동 1구역",
+      "published_on": "2026-12-30",
+      "url": "https://cleanup.seoul.go.kr/assc/bidpblanc/vscr.do?othbcListSn=1116197",
+      "classification": "project",
+      "related_sites": [
+        {
+          "town_id": "mt-202603-resident-005",
+          "zone_id": "mz-plan-640709-a-1",
+          "match_basis": "project_number_and_address"
+        }
+      ],
+      "verified_on": "2027-01-01",
+      "event_on": "2026-12-30"
+    },
     {
       "id": "official-d6bf58a574afd132",
       "title": "신월1동 3구역, 12월 19일 임시총회 의사록 목록 공개",

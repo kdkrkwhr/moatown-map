@@ -2,6 +2,242 @@
   "schema_version": 1,
   "runs": [
     {
+      "checked_at": "2027-01-01T07:05:32+09:00",
+      "sources": [
+        {
+          "name": "서울시 모아타운 취소현황 목록",
+          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아주택 보도자료 검색 목록",
+          "url": "https://www.seoul.go.kr/news/news_report.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 모아타운 고시공고 검색 목록",
+          "url": "https://www.seoul.go.kr/news/news_notice.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
+          "status": "checked"
+        },
+        {
+          "name": "서울시보 발행 목록 제4202호까지",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/list.do",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 입찰공고 카드 목록",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/lscr.do?pageSize=100&cpage=1&searchCode=SJ",
+          "status": "checked"
+        },
+        {
+          "name": "신월1동 3구역 조합총회 개최 공고 목록",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11470-900001596&cafeId=470900001596X74&othbcIemSn=194",
+          "status": "checked"
+        },
+        {
+          "name": "신월1동 3구역 정보공개 현황",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocSumry/lscr.do?cafeId=470900001596X74&publicManage=102",
+          "status": "checked"
+        },
+        {
+          "name": "신월1동 3구역 조합총회 의사록 목록",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11470-900001596&cafeId=470900001596X74&othbcIemSn=167",
+          "status": "checked"
+        },
+        {
+          "name": "신월1동 3구역 이사회 의사록 목록",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11470-900001596&cafeId=470900001596X74&othbcIemSn=166",
+          "status": "checked"
+        },
+        {
+          "name": "신월1동 3구역 정비사업전문관리업자 계약 목록",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11470-900001596&cafeId=470900001596X74&othbcIemSn=177",
+          "status": "checked"
+        },
+        {
+          "name": "신월1동 3구역 설계자 계약 목록",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/lscrOpen.do?bsnsPk=11470-900001596&cafeId=470900001596X74&othbcIemSn=172",
+          "status": "checked"
+        },
+        {
+          "name": "양천구 고시 · 원문/범위 대조 미완료",
+          "url": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectList.do",
+          "status": "failed"
+        },
+        {
+          "name": "정비사업 정보몽땅 사업장 목록",
+          "url": "https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?cpage=1&pageSize=2000",
+          "status": "checked"
+        },
+        {
+          "name": "DART 최근 공시 목록 · 원문/범위 대조 미완료",
+          "url": "https://dart.fss.or.kr/dsac001/mainY.do",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 모아타운 선정 명부 · 원문/범위 대조 미완료",
+          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
+          "status": "failed"
+        },
+        {
+          "name": "중랑구 새올 고시·공고 목록 · 원문/범위 대조 미완료",
+          "url": "https://eminwon.jungnang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmt&pageIndex=1&not_ancmt_se_code=01,02,04",
+          "status": "failed"
+        },
+        {
+          "name": "토지이음 고시 목록 · 원문/범위 대조 미완료",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
+          "status": "failed"
+        },
+        {
+          "name": "중랑구보 발행 목록 · 원문/범위 대조 미완료",
+          "url": "https://www.jungnang.go.kr/portal/bbs/list/B0000120.do?menuNo=200480",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 12월 3주 시·구 고시 목록",
+          "url": "https://news.seoul.go.kr/citybuild/archives/544804?listPage=1",
+          "status": "checked"
+        },
+        {
+          "name": "서울시·자치구 도시계획 열람공고 및 결정고시 목록 · 원문/범위 대조 미완료",
+          "url": "https://news.seoul.go.kr/citybuild/archives/category/urban-planning-news",
+          "status": "failed"
+        },
+        {
+          "name": "구로구 고시공고 첫 페이지",
+          "url": "https://www.guro.go.kr/www/selectBbsNttList.do?bbsNo=663&key=1790",
+          "status": "checked"
+        },
+        {
+          "name": "노원구보 발행 목록(제2365호까지, 본문 미확인)",
+          "url": "https://www.nowon.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1020",
+          "status": "checked"
+        },
+        {
+          "name": "동작구보 발행 목록(제2036호까지, 본문 미확인)",
+          "url": "https://www.dongjak.go.kr/portal/bbs/B0000031/list.do?menuNo=200108",
+          "status": "checked"
+        },
+        {
+          "name": "양천구 고시공고 추가 조회 · 원문/범위 대조 미완료",
+          "url": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolList.do",
+          "status": "failed"
+        },
+        {
+          "name": "마포구 고시공고 목록 · 원문/범위 대조 미완료",
+          "url": "https://eminwon.mapo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmt&pageIndex=1&not_ancmt_se_code=01,02,04",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 최신 보도자료 첫 페이지",
+          "url": "https://www.seoul.go.kr/news/news_report.do",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 최신 고시공고 첫 페이지",
+          "url": "https://www.seoul.go.kr/news/news_notice.do",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 입찰공고 100건",
+          "url": "https://cleanup.seoul.go.kr/assc/bidpblanc/lscr.do?cafeId=&cpage=1&searchCode=&searchValue=&signguCd=&pageSize=100",
+          "status": "checked"
+        },
+        {
+          "name": "신월1동 3구역 서면결의서 공개현황",
+          "url": "https://cleanup.seoul.go.kr/assc/bbs/lscrKyulOpenDataList.do?cafeId=470900001596X74",
+          "status": "checked"
+        },
+        {
+          "name": "중랑구 중화역2의3구역 변경인가 공람 원문 조회 · 원문/범위 대조 미완료",
+          "url": "https://www.jungnang.go.kr/portal/bbs/view/B0000117/169192.do?menuNo=200475",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 주택정책 모아타운 현황 · 원문/범위 대조 미완료",
+          "url": "https://housing.seoul.go.kr/site/main/content/sh_080003",
+          "status": "failed"
+        },
+        {
+          "name": "서울시 토지거래허가구역 지정현황 · 원문/범위 대조 미완료",
+          "url": "https://land.seoul.go.kr/land/other/appointStatusSeoul.do",
+          "status": "failed"
+        },
+        {
+          "name": "서울시보 제4201호 목차",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/detailview.do?cn_seq=27850",
+          "status": "checked"
+        },
+        {
+          "name": "서울시 12월 4주 시·구 고시 목록",
+          "url": "https://news.seoul.go.kr/citybuild/archives/544881",
+          "status": "checked"
+        },
+        {
+          "name": "마포구 망원동 456 사업시행계획인가 고시",
+          "url": "https://eminwon.mapo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=21773&subCheck=Y",
+          "status": "checked"
+        },
+        {
+          "name": "수유동 2-5구역 입찰 취소 4건 공개목록",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900001558V39&pageSize=30",
+          "status": "checked"
+        },
+        {
+          "name": "나라장터 입찰 목록 · 원문/범위 대조 미완료",
+          "url": "https://www.g2b.go.kr/",
+          "status": "failed"
+        },
+        {
+          "name": "서울시보 제4202호 목차",
+          "url": "https://www.seoul.go.kr/func/seoulsibo/detailview.do?cn_seq=27870",
+          "status": "checked"
+        },
+        {
+          "name": "정비사업 정보몽땅 연결 사업장 102곳 최근 공개자료 목록(30건씩)",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=470900001596X74&pageSize=30",
+          "status": "checked"
+        },
+        {
+          "name": "번동 5구역, 임대주택 매매이행 약정 체결 요청 문서 결재 공개",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000787k48&searchCode=SJ&searchValue=%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EB%A7%A4%EB%A7%A4%EC%9D%B4%ED%96%89%20%EC%95%BD%EC%A0%95%20%EC%B2%B4%EA%B2%B0%20%EC%9A%94%EC%B2%AD",
+          "status": "checked"
+        },
+        {
+          "name": "중화동 4구역(세광하니타운), 준공인가증 수신 기록 공개",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=260900000682e02&searchCode=SJ&searchValue=%EC%A4%80%EA%B3%B5%EC%9D%B8%EA%B0%80%EC%A6%9D",
+          "status": "checked"
+        },
+        {
+          "name": "중동 78구역, 12월 20일 제3차 조합원 총회 의사록 목록 공개",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=440900001321W99&searchCode=SJ&searchValue=%EC%A0%9C3%EC%B0%A8%20%EC%A1%B0%ED%95%A9%EC%9B%90%20%EC%B4%9D%ED%9A%8C",
+          "status": "checked"
+        },
+        {
+          "name": "관악난곡 A2, 12월 22일 제9차 주민대표회의 의사록 목록 공개",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=620900001519t19&searchCode=SJ&searchValue=%EC%A0%9C9%EC%B0%A8%20%EC%A3%BC%EB%AF%BC%EB%8C%80%ED%91%9C%ED%9A%8C%EC%9D%98%20%EC%9D%98%EC%82%AC%EB%A1%9D",
+          "status": "checked"
+        },
+        {
+          "name": "노량진역 은하맨션, 기금융자·보증 상환기일 안내 문서 공개",
+          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=590900001204n75&searchCode=SJ&searchValue=%EA%B8%B0%EA%B8%88%EC%9C%B5%EC%9E%90.%EB%B3%B4%EC%A6%9D%20%EC%83%81%ED%99%98%EA%B8%B0%EC%9D%BC%20%EB%8F%84%EB%9E%98%20%EC%95%88%EB%82%B4",
+          "status": "checked"
+        },
+        {
+          "name": "홍제동 322, 총회 대행업체 입찰 공고(1월 8일 오후 1시 마감)",
+          "url": "https://cleanup.seoul.go.kr/assc/bidpblanc/vscr.do?othbcListSn=1116470",
+          "status": "checked"
+        },
+        {
+          "name": "자양1동 772-1 A-1구역, 건설사업관리(CM) 용역 입찰(1월 13일 마감)",
+          "url": "https://cleanup.seoul.go.kr/assc/bidpblanc/vscr.do?othbcListSn=1116197",
+          "status": "checked"
+        }
+      ],
+      "published_changes": 7
+    },
+    {
       "checked_at": "2026-12-31T07:05:09+09:00",
       "sources": [
         {
@@ -2019,62 +2255,6 @@
         {
           "name": "나라장터 면목역6구역 입찰 공고 조회",
           "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891357&bidPbancOrd=001",
-          "status": "failed"
-        }
-      ],
-      "published_changes": 7
-    },
-    {
-      "checked_at": "2026-12-18T07:01:10+09:00",
-      "sources": [
-        {
-          "name": "서울시보 제4199호 원문",
-          "url": "https://www.seoul.go.kr/func/seoulsibo/fileDownload.do?fileName=seoulsibo_20261216154950_69444.pdf#page=201",
-          "status": "checked"
-        },
-        {
-          "name": "서울시 모아타운·모아주택 보도자료 목록",
-          "url": "https://www.seoul.go.kr/news/news_report.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
-          "status": "checked"
-        },
-        {
-          "name": "서울시 모아타운 공고 검색",
-          "url": "https://www.seoul.go.kr/news/news_notice.do?srchKey=sj&srchText=%EB%AA%A8%EC%95%84",
-          "status": "checked"
-        },
-        {
-          "name": "서울시 모아타운 선정 명부",
-          "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/status",
-          "status": "failed"
-        },
-        {
-          "name": "서울시 모아타운 대상지 취소현황",
-          "url": "https://cleanup.seoul.go.kr/cleanup/view/moaTown.do",
-          "status": "checked"
-        },
-        {
-          "name": "정비사업 정보몽땅 조합 입찰공고 최근 100건",
-          "url": "https://cleanup.seoul.go.kr/cleanup/bidpblanc/lscr.do?pageSize=100&cpage=1&searchCode=SJ",
-          "status": "checked"
-        },
-        {
-          "name": "정비사업 정보몽땅 연결 사업장 최근 공개 목록 111곳",
-          "url": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=305900000750u59",
-          "status": "checked"
-        },
-        {
-          "name": "토지이음 고시 목록 · 서울 대상 대조 미완료",
-          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiList.jsp",
-          "status": "failed"
-        },
-        {
-          "name": "DART 최근공시 유가증권시장",
-          "url": "https://dart.fss.or.kr/dsac001/mainY.do",
-          "status": "failed"
-        },
-        {
-          "name": "나라장터 공개 입찰공고",
-          "url": "https://www.g2b.go.kr/",
           "status": "failed"
         }
       ],
